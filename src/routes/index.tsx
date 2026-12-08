@@ -1,23 +1,60 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useState } from "react";
+import { About } from "@/components/site/About";
+import { Academy } from "@/components/site/Academy";
+import { Contact, type Topic } from "@/components/site/Contact";
+import { Divisions } from "@/components/site/Divisions";
+import { Footer } from "@/components/site/Footer";
+import { Hero } from "@/components/site/Hero";
+import { Labs } from "@/components/site/Labs";
+import { Nav } from "@/components/site/Nav";
+import { Studio } from "@/components/site/Studio";
+import { BRAND } from "@/lib/brand";
+import { LangProvider } from "@/lib/i18n";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
+const title = `${BRAND.name} — Studio, Academy & Labs | Kompani teknologjie në Kosovë`;
+const description =
+  "Uebfaqe dhe softuer për biznese, kurse praktike në Blockchain, FinTech dhe AWS, dhe produkte teknologjike nga Prishtina.";
+
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title },
+      { name: "description", content: description },
+      { property: "og:title", content: title },
+      { property: "og:description", content: description },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
+  const [topic, setTopic] = useState<Topic>("studio");
+  const [course, setCourse] = useState("");
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <LangProvider>
+      <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-card focus:p-3">
+        Kalo te përmbajtja
+      </a>
+      <Nav />
+      <main id="main">
+        <Hero />
+        <Divisions />
+        <Studio />
+        <Labs />
+        <Academy
+          onInterest={(c) => {
+            setTopic("academy");
+            setCourse(c);
+            document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
+          }}
+        />
+        <About />
+        <Contact topic={topic} setTopic={setTopic} course={course} />
+      </main>
+      <Footer />
+    </LangProvider>
   );
 }

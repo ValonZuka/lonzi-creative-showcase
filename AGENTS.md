@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Brand name, contact links, projects and courses live in `src/lib/brand.ts`, `src/lib/projects.ts`, `src/lib/courses.ts` — edit content there, not in components.
+- All copy is bilingual `{ sq, en }` via `src/lib/i18n.tsx`; Albanian is the default.
