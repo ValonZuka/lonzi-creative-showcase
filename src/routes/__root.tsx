@@ -81,11 +81,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "LONZI — Studio, Academy & Labs" },
-      { name: "description", content: "Kompani teknologjie nga Kosova: Studio, Academy dhe Labs." },
-      { name: "author", content: "LONZI" },
-      { property: "og:title", content: "LONZI — Studio, Academy & Labs" },
-      { property: "og:description", content: "Kompani teknologjie nga Kosova: Studio, Academy dhe Labs." },
+      { title: "AQUILYNX — Software Studio, Tech Academy & Labs" },
+      { name: "description", content: "AQUILYNX SH.P.K. — software studio, tech academy and security & Web3 labs in Prishtina, Kosovo." },
+      { name: "author", content: "AQUILYNX" },
+      { property: "og:title", content: "AQUILYNX — Software Studio, Tech Academy & Labs" },
+      { property: "og:description", content: "AQUILYNX SH.P.K. — software studio, tech academy and security & Web3 labs in Prishtina, Kosovo." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -98,7 +98,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap",
       },
       { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
     ],
@@ -111,7 +111,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="sq">
+    <html lang="en" suppressHydrationWarning>
       <head>
         <HeadContent />
       </head>

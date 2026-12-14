@@ -1,52 +1,98 @@
-import type { L } from "./i18n";
-
-const SOON: L = { sq: "Së shpejti", en: "Coming soon" };
-
 export type Course = {
-  id: string;
-  title: L;
-  summary: L;
-  topics: string[];
-  format: L;
-  duration: L;
-  status: L;
-};
+  id: string
+  code: string
+  title: string
+  status: "Enrolling · Jan 2027" | "Coming Next" | "Planned"
+  duration: string
+  hours: number
+  format: string
+  price: string
+  earlyBird?: string
+  summary: string
+  highlights: string[]
+}
 
-export const COURSES: Course[] = [
+export type Bundle = {
+  name: string
+  regularPrice: string
+  bundlePrice: string
+  savings: string
+}
+
+export const courses: Course[] = [
   {
-    id: "blockchain",
-    title: { sq: "Blockchain", en: "Blockchain" },
-    summary: {
-      sq: "Kontrata inteligjente, siguria e tyre dhe ndërtimi i aplikacioneve Web3 me laboratorë praktikë.",
-      en: "Smart contracts, their security and building Web3 apps through hands-on labs.",
-    },
-    topics: ["Solidity", "EVM", "Smart-contract security"],
-    format: { sq: "Online · 20 seanca teori dhe laboratorë", en: "Online · 20 theory and lab sessions" },
-    duration: { sq: "40 orë · 10 javë", en: "40 hours · 10 weeks" },
-    status: { sq: "Apliko tani · afati: 1 Janar 2027", en: "Apply now · deadline: January 1, 2027" },
+    id: "blockchain-fundamentals",
+    code: "01",
+    title: "Blockchain Fundamentals",
+    status: "Enrolling · Jan 2027",
+    duration: "10 javë · 20 seanca",
+    hours: 40,
+    format: "100% Online · Teori + Lab",
+    price: "350 €",
+    earlyBird: "297.50 € Early Bird",
+    summary:
+      "Nga kriptografia dhe UTXO te Solidity, OpenZeppelin, siguria e smart contracts dhe deploy në testnet — me platformën tonë interaktive të laboratorëve.",
+    highlights: [
+      "9 mjete interaktive live (SHA-256, Mining, Merkle, UTXO, EIP-1559, EVM ABI)",
+      "Solidity I & II, Ownable, Escrow, ERC-20 në Sepolia",
+      "Certifikatë Standard (≥50%) ose Polygon Verified Honors (≥80%)",
+    ],
   },
   {
-    id: "fintech",
-    title: { sq: "FinTech", en: "FinTech" },
-    summary: {
-      sq: "Si funksionojnë pagesat dhe sistemet financiare digjitale — nga API-të deri te projektet reale.",
-      en: "How payments and digital financial systems work — from APIs to real projects.",
-    },
-    topics: ["Payments", "APIs", "Digital finance"],
-    format: { sq: "Teori dhe praktikë gojore · pa teste të ndarë", en: "Theory and verbal practical work · no separate tests" },
-    duration: { sq: "12 seanca · pas Blockchain", en: "12 sessions · after Blockchain" },
-    status: { sq: "Pas përfundimit të Blockchain", en: "After the Blockchain course" },
+    id: "fintech-blockchain",
+    code: "02",
+    title: "FinTech & Blockchain",
+    status: "Coming Next",
+    duration: "6 javë · 12 seanca",
+    hours: 24,
+    format: "100% Online · Teori + Lab",
+    price: "250 €",
+    earlyBird: "150 € për Alumni",
+    summary:
+      "Pagesat digjitale, open banking (PSD2), stablecoins, CBDC, DeFi (AMM & lending), tokenizimi RWA, KYC/AML dhe kuadri MiCA.",
+    highlights: [
+      "Analizë e transaksioneve stablecoin & protokolleve DeFi",
+      "Simulim tokenizimi me ERC-721 dhe ERC-1155",
+      "Arkitekturë e plotë e një prototipi FinTech në provimin final",
+    ],
   },
   {
-    id: "aws",
-    title: { sq: "AWS Cloud", en: "AWS Cloud" },
-    summary: {
-      sq: "Arkitektura cloud në praktikë: rrjeti, IAM, deploy dhe monitorim, me laboratorë në AWS.",
-      en: "Practical cloud architecture: networking, IAM, deployment and monitoring, with AWS labs.",
-    },
-    topics: ["AWS", "IAM", "Terraform"],
-    format: { sq: "Online · teori dhe laboratorë", en: "Online · theory and labs" },
-    duration: { sq: "20 seanca", en: "20 sessions" },
-    status: SOON,
+    id: "aws-cloud",
+    code: "03",
+    title: "AWS Cloud",
+    status: "Planned",
+    duration: "10 javë · 20 seanca",
+    hours: 40,
+    format: "100% Online · Teori + Lab",
+    price: "400 €",
+    earlyBird: "340 € Early Bird",
+    summary:
+      "Infrastruktura AWS nga baza te produksioni: EC2, S3, VPC, IAM, RDS, Docker, GitHub Actions CI/CD dhe arkitektura Blockchain në Cloud.",
+    highlights: [
+      "VPC, Security Groups, IAM least privilege & MFA",
+      "Deploy i aplikacioneve web, Load Balancer & CloudWatch",
+      "GitHub Actions CI/CD me security scanning & secrets",
+    ],
   },
-];
+]
+
+export const bundles: Bundle[] = [
+  {
+    name: "Blockchain + FinTech",
+    regularPrice: "500 €",
+    bundlePrice: "450 €",
+    savings: "Kursen 50 €",
+  },
+  {
+    name: "Blockchain + AWS",
+    regularPrice: "750 €",
+    bundlePrice: "700 €",
+    savings: "Kursen 50 €",
+  },
+  {
+    name: "Të tre programet",
+    regularPrice: "1,000 €",
+    bundlePrice: "850 €",
+    savings: "Kursen 150 €",
+  },
+]
