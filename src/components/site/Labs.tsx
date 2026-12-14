@@ -6,7 +6,7 @@ import { Section, SectionHead, Tag } from "./ui";
 export function Labs() {
   const { t } = useLang();
   return (
-    <Section id="labs" className="bg-primary text-primary-foreground">
+    <Section id="labs" mood="tech" className="bg-primary text-primary-foreground">
       <div className="[&_p.text-muted-foreground]:text-primary-foreground/75">
         <SectionHead
           eyebrow="Labs"

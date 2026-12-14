@@ -6,7 +6,7 @@ import { Section, SectionHead, Tag } from "./ui";
 export function Academy({ onInterest }: { onInterest: (courseTitle: string) => void }) {
   const { t } = useLang();
   return (
-    <Section id="academy" className="bg-secondary/60">
+    <Section id="academy" mood="educational" className="bg-secondary/60">
       <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
         <SectionHead
           eyebrow="Academy"
@@ -36,12 +36,23 @@ export function Academy({ onInterest }: { onInterest: (courseTitle: string) => v
                 </div>
               ))}
             </dl>
-            <button
-              onClick={() => onInterest(t(c.title))}
-              className="mt-6 rounded-full border border-foreground/25 px-5 py-3 font-semibold hover:border-foreground"
-            >
-              {t({ sq: "Më njofto", en: "Notify me" })}
-            </button>
+            {c.id === "blockchain" ? (
+              <button
+                onClick={() => onInterest(t(c.title))}
+                className="mt-6 rounded-full bg-primary px-5 py-3 font-semibold text-primary-foreground hover:bg-primary/90"
+              >
+                {t({ sq: "Apliko tani", en: "Apply now" })}
+              </button>
+            ) : (
+              <button
+                disabled
+                className="mt-6 rounded-full border border-border px-5 py-3 font-semibold text-muted-foreground"
+              >
+                {c.id === "fintech"
+                  ? t({ sq: "Do fillojë pas Blockchain", en: "Starts after Blockchain" })
+                  : t({ sq: "Së shpejti", en: "Coming soon" })}
+              </button>
+            )}
           </article>
         ))}
       </div>

@@ -39,7 +39,7 @@ export function Divisions() {
     },
   ];
   return (
-    <Section id="divisions" className="bg-secondary/60">
+    <Section id="divisions" mood="cool" className="bg-secondary/60">
       <SectionHead
         eyebrow={t({ sq: "Një kompani, tri divizione", en: "One company, three divisions" })}
         title={t({ sq: "Zgjidh ku të çojmë", en: "Choose where to start" })}

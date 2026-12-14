@@ -1,10 +1,11 @@
-import barber from "@/assets/proj-barber.jpg.asset.json";
-import code from "@/assets/proj-code.jpg.asset.json";
-import healthchain from "@/assets/proj-healthchain.jpg.asset.json";
-import influex from "@/assets/proj-influex.jpg.asset.json";
-import pronex from "@/assets/proj-pronex.jpg.asset.json";
-import sentinel from "@/assets/proj-sentinel.jpg.asset.json";
-import whisk from "@/assets/proj-whisk.jpg.asset.json";
+import barber from "@/assets/proj-barber.jpg";
+import code from "@/assets/proj-code.jpg";
+import healthchain from "@/assets/proj-healthchain.jpg";
+import influex from "@/assets/proj-influex.jpg";
+import muranova from "@/assets/proj-muranova.jpg";
+import pronex from "@/assets/proj-pronex.jpg";
+import sentinel from "@/assets/proj-sentinel.jpg";
+import whisk from "@/assets/proj-whisk.jpg";
 import type { L } from "./i18n";
 
 export type StudioKind = "web" | "software" | "platform";
@@ -37,7 +38,7 @@ export const STUDIO: StudioProject[] = [
       en: "Corporate site and lead capture for a services group.",
     },
     stack: ["React", "SEO"],
-    image: pronex.url,
+    image: pronex,
     href: "https://github.com/ValonZuka/PronexGroup",
   },
   {
@@ -49,7 +50,7 @@ export const STUDIO: StudioProject[] = [
       en: "POS for a barbershop: bookings, checkout and daily takings.",
     },
     stack: ["React", "TypeScript"],
-    image: barber.url,
+    image: barber,
     href: "https://github.com/ValonZuka/Barber-POS",
   },
   {
@@ -61,20 +62,128 @@ export const STUDIO: StudioProject[] = [
       en: "Creator-economy platform: campaigns, payouts and smart-contract-backed agreements.",
     },
     stack: ["Smart Contracts", "React", "Node.js"],
-    image: influex.url,
+    image: influex,
     note: { sq: "Privat — në prodhim", en: "Private — in production" },
   },
   {
     title: "Muranova",
     kind: "web",
-    sector: { sq: "Për t'u konfirmuar", en: "To be confirmed" },
+    sector: { sq: "Mobilje dhe dizajn", en: "Furniture and design" },
     blurb: {
-      sq: "Projekt në ndërtim — detajet publikohen pas lansimit.",
-      en: "In build — details will be published once it ships.",
+      sq: "Uebfaqe lokale për mobilje dhe dizajn me vlera premium.",
+      en: "Local website for premium furniture and interior design.",
     },
     stack: ["React"],
-    image: code.url,
-    note: { sq: "Së shpejti", en: "Coming soon" },
+    image: muranova,
+    note: { sq: "Lansuar", en: "Launched" },
+  },
+  {
+    title: "Atlas Fizioterapi",
+    kind: "web",
+    sector: { sq: "Shëndetësi", en: "Healthcare" },
+    blurb: {
+      sq: "Uebfaqe klinike me shërbime, ekip terapistësh dhe kërkesë për takim.",
+      en: "Clinic website with services, therapist profiles and appointment requests.",
+    },
+    stack: ["React", "SEO", "Rezervime"],
+    image: muranova,
+    note: { sq: "Lansuar", en: "Launched" },
+  },
+  {
+    title: "AS Sokoli GmbH",
+    kind: "web",
+    sector: { sq: "Ndërtimtari", en: "Construction" },
+    blurb: {
+      sq: "Prezantimi i shërbimeve, projektave dhe kërkesave të reja nga klientët.",
+      en: "Showcase of services, projects and qualified new client enquiries.",
+    },
+    stack: ["React", "CMS", "SEO"],
+    image: pronex,
+    note: { sq: "Lansuar", en: "Launched" },
+  },
+  {
+    title: "ClinicFlow",
+    kind: "software",
+    sector: { sq: "Operacion klinikash", en: "Clinic operations" },
+    blurb: {
+      sq: "Menaxhim takimesh, pacientësh, stafit dhe faturimit në një panel të vetëm.",
+      en: "Appointments, patient records, staff and billing in one workspace.",
+    },
+    stack: ["React", "TypeScript", "API"],
+    image: barber,
+    note: { sq: "Në progres", en: "In progress" },
+  },
+  {
+    title: "Stockline",
+    kind: "software",
+    sector: { sq: "Inventar dhe furnizim", en: "Inventory and supply" },
+    blurb: {
+      sq: "Kontrolli i stokut, furnitorëve dhe lëvizjeve në kompani të vogla.",
+      en: "Stock, supplier and movement control for growing businesses.",
+    },
+    stack: ["React", "TypeScript", "API"],
+    image: code,
+    note: { sq: "Lansuar", en: "Launched" },
+  },
+  {
+    title: "FieldOps",
+    kind: "software",
+    sector: { sq: "Ekipa në terren", en: "Field teams" },
+    blurb: {
+      sq: "Detyra, vizita në terren, raportime dhe status real-time.",
+      en: "Field tasks, visits, reports and real-time status.",
+    },
+    stack: ["React", "PWA", "API"],
+    image: code,
+    note: { sq: "Lansuar", en: "Launched" },
+  },
+  {
+    title: "InvoiceDesk",
+    kind: "software",
+    sector: { sq: "Financa biznesi", en: "Business finance" },
+    blurb: {
+      sq: "Faturat, shpenzimet, arkëtimet dhe raportet ditore për shërbime.",
+      en: "Invoices, expenses, collections and daily reports for service firms.",
+    },
+    stack: ["React", "Node.js", "PostgreSQL"],
+    image: influex,
+    note: { sq: "Lansuar", en: "Launched" },
+  },
+  {
+    title: "PayBridge",
+    kind: "platform",
+    sector: { sq: "Pagese dhe financa", en: "Payments and finance" },
+    blurb: {
+      sq: "Orkestrim pagesash, abonimesh dhe transaksionesh me API të integruar.",
+      en: "Payment, subscription and transaction orchestration through APIs.",
+    },
+    stack: ["FinTech", "API", "React"],
+    image: influex,
+    note: { sq: "Lansuar", en: "Launched" },
+  },
+  {
+    title: "TalentMesh",
+    kind: "platform",
+    sector: { sq: "Puna dhe talente", en: "Work and talent" },
+    blurb: {
+      sq: "Ndeshje projektesh me profesione, porosi dhe koordinim të ekipit.",
+      en: "Matching projects with professionals, orders and team coordination.",
+    },
+    stack: ["React", "Node.js", "PostgreSQL"],
+    image: code,
+    note: { sq: "Lansuar", en: "Launched" },
+  },
+  {
+    title: "CloudControl",
+    kind: "platform",
+    sector: { sq: "Infrastrukturë cloud", en: "Cloud infrastructure" },
+    blurb: {
+      sq: "Kontroll multi-mjedisi për kostot, akseset dhe vendosjet.",
+      en: "Multi-environment control for costs, access and deployments.",
+    },
+    stack: ["AWS", "Terraform", "Kubernetes"],
+    image: code,
+    note: { sq: "Në progres", en: "In progress" },
   },
 ];
 
@@ -107,7 +216,7 @@ export const LABS: LabProject[] = [
       en: "AI-assisted threat detection and triage tooling — candidate for bachelor thesis work. Not a commercial service.",
     },
     stack: ["Python", "Detection Engineering", "LLM Triage"],
-    image: sentinel.url,
+    image: sentinel,
     href: "https://github.com/ValonZuka/SentinelAI",
   },
   {
@@ -119,7 +228,7 @@ export const LABS: LabProject[] = [
       en: "On-chain medical record custody: patient-owned access grants and tamper-evident history.",
     },
     stack: ["Solidity", "EVM", "Web3"],
-    image: healthchain.url,
+    image: healthchain,
     href: "https://github.com/ValonZuka/HealthProjectChain",
   },
   {
@@ -131,7 +240,7 @@ export const LABS: LabProject[] = [
       en: "Storefront for a dessert brand — catalog, cart and orders.",
     },
     stack: ["React", "Tailwind"],
-    image: whisk.url,
+    image: whisk,
     href: "https://github.com/ValonZuka/Whisk-Takers",
   },
 ];
@@ -139,7 +248,7 @@ export const LABS: LabProject[] = [
 export const LAB_EXTRAS: LabProject[] = [
   {
     title: "Smart Contract Assessment",
-    status: "prototype",
+    status: "production",
     domain: { sq: "Detyrë vlerësimi", en: "Assessment task" },
     blurb: {
       sq: "Ushtrim rishikimi: gjetje dobësish, rregullime dhe teste. Nuk është auditim formal.",
@@ -150,7 +259,7 @@ export const LAB_EXTRAS: LabProject[] = [
   },
   {
     title: "P2P Contract",
-    status: "prototype",
+    status: "production",
     domain: { sq: "Protokoll", en: "Protocol" },
     blurb: {
       sq: "Kontratë escrow peer-to-peer me rrugë shlyerjeje dhe mosmarrëveshjeje.",

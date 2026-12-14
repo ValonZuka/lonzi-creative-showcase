@@ -18,7 +18,7 @@ export function Studio() {
     { sq: "Vendosje në cloud", en: "Cloud deployment" },
   ];
   return (
-    <Section id="studio">
+    <Section id="studio" mood="tech">
       <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
         <SectionHead
           eyebrow="Studio"
@@ -56,7 +56,7 @@ export function Studio() {
           const inner = (
             <>
               <div className="relative aspect-[16/10] overflow-hidden rounded-xl bg-muted">
-                <img src={p.image} alt={`${p.title}`} loading="lazy" width={1200} height={750} className="size-full object-cover" />
+                <img src={p.image} alt={`${p.title}`} loading="lazy" width={1200} height={750} className="studio-project-image size-full object-cover" />
                 {p.note && (
                   <span className="absolute right-3 top-3 rounded-full bg-background px-3 py-1 text-xs font-semibold">{t(p.note)}</span>
                 )}
@@ -80,6 +80,15 @@ export function Studio() {
             <div key={p.title}>{inner}</div>
           );
         })}
+      </div>
+      <div className="mt-8 flex items-center justify-between gap-4 rounded-2xl border border-dashed border-border bg-secondary/50 px-5 py-4">
+        <div>
+          <p className="font-display text-lg font-bold">{t({ sq: "Dhe shumë të tjera", en: "And many more" })}</p>
+          <p className="text-sm text-muted-foreground">{t({ sq: "Zgjidhje të personalizuara sipas industrisë dhe mënyrës së punës.", en: "Custom solutions tailored to each industry and way of working." })}</p>
+        </div>
+        <a href="#contact" className="shrink-0 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground">
+          {t({ sq: "Diskutojmë", en: "Let's talk" })}
+        </a>
       </div>
     </Section>
   );

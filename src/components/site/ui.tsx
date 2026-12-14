@@ -12,9 +12,9 @@ export function SectionHead({ eyebrow, title, sub }: { eyebrow: string; title: s
   );
 }
 
-export function Section({ id, children, className = "" }: { id: string; children: ReactNode; className?: string }) {
+export function Section({ id, children, className = "", mood }: { id: string; children: ReactNode; className?: string; mood?: "cool" | "tech" | "educational" }) {
   return (
-    <section id={id} className={`scroll-mt-20 ${className}`}>
+    <section id={id} data-site-mood={mood} className={`scroll-mt-20 ${className}`}>
       <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 lg:py-28">{children}</div>
     </section>
   );

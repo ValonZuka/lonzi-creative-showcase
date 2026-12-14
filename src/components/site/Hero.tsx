@@ -1,4 +1,4 @@
-import prishtina from "@/assets/prishtina-blast.jpg.asset.json";
+import prishtina from "@/assets/portrait-frame.jpg";
 import { BRAND } from "@/lib/brand";
 import { useLang } from "@/lib/i18n";
 import { EagleMark, LabsMark, LynxMark } from "./Emblems";
@@ -6,7 +6,7 @@ import { EagleMark, LabsMark, LynxMark } from "./Emblems";
 export function Hero() {
   const { t } = useLang();
   return (
-    <section id="top" className="relative overflow-hidden">
+    <section id="top" data-site-mood="cool" className="relative overflow-hidden">
       <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 pb-20 pt-14 sm:px-8 lg:grid-cols-[1.15fr_1fr] lg:pb-28 lg:pt-20">
         <div>
           <p className="text-sm font-semibold uppercase tracking-[0.18em] text-accent-brand">
@@ -36,12 +36,15 @@ export function Hero() {
         </div>
         <div className="relative">
           <img
-            src={prishtina.url}
+            src={prishtina}
             alt={t({ sq: "Pamje ajrore e Prishtinës", en: "Aerial view of Prishtina" })}
             width={1200}
             height={900}
-            className="aspect-[4/3] w-full rounded-2xl object-cover shadow-[var(--shadow-soft)]"
+            className="hero-photo aspect-[4/3] w-full rounded-2xl object-cover shadow-[var(--shadow-soft)]"
           />
+          <p className="absolute right-4 top-4 rounded-full border border-white/30 bg-primary/80 px-3 py-1.5 text-xs font-semibold text-primary-foreground backdrop-blur">
+            Prishtina, Kosovo
+          </p>
           <div className="absolute -bottom-6 left-4 right-4 grid grid-cols-3 divide-x divide-border rounded-xl border border-border bg-card p-1 shadow-[var(--shadow-soft)] sm:left-8 sm:right-8">
             {[
               { Icon: LynxMark, l: "Studio" },
@@ -49,9 +52,20 @@ export function Hero() {
               { Icon: LabsMark, l: "Labs" },
             ].map(({ Icon, l }) => (
               <div key={l} className="flex flex-col items-center gap-1 py-3">
-                <Icon className="size-8 text-primary" />
-                <span className="text-sm font-semibold">{l}</span>
+                <Icon className="size-6 text-primary" />
+                <span className="text-xs font-semibold sm:text-sm">{l}</span>
               </div>
+            ))}
+          </div>
+        </div>
+        <div className="tech-ticker border-y border-border bg-card/80" aria-label="Technologies">
+          <div className="tech-ticker-track">
+            {[ "Bun", "Solidity", "Foundry", "Hardhat", "React", "TypeScript", "Node.js", "Python", "Threat Modeling", "CI/CD", "AWS", "Terraform", "Docker", "PostgreSQL", "Kubernetes", "Git", "Web3", "FinTech", "EVM", "Linux",
+               "Bun", "Solidity", "Foundry", "Hardhat", "React", "TypeScript", "Node.js", "Python", "Threat Modeling", "CI/CD", "AWS", "Terraform", "Docker", "PostgreSQL", "Kubernetes", "Git", "Web3", "FinTech", "EVM", "Linux"
+            ].map((item, i) => (
+              <span key={`${item}-${i}`}>
+                {item}<b aria-hidden>+</b>
+              </span>
             ))}
           </div>
         </div>
