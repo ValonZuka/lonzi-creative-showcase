@@ -1,8 +1,15 @@
+<<<<<<< HEAD
 import { useEffect, useRef } from "react"
 import { Container, Section } from "@/components/aq/layout"
 import { EagleArtwork, LynxArtwork } from "@/components/aq/companions"
+=======
+import { Container, Section } from "@/components/aq/layout";
+import lynxArtwork from "@/assets/companion-lynx.webp.asset.json";
+import eagleArtwork from "@/assets/companion-eagle.webp.asset.json";
+
+>>>>>>> 80d266225619d6879831c53c17da2100e21a8774
 import { Cloud, Code2, GraduationCap, Server, Shield, Zap } from "lucide-react"
-import { motion, useReducedMotion } from "motion/react"
+import { motion } from "motion/react"
 import { Reveal, RevealGroup, RevealItem, TextReveal } from "@/components/aq/reveal"
 import { brand } from "@/lib/brand"
 import { cn } from "@/lib/utils"
@@ -38,7 +45,7 @@ const services = [
   },
   {
     icon: Cloud,
-    iconBg: "bg-amber-500/10 text-amber-500",
+    iconBg: "bg-warning/10 text-warning",
     title: `${brand.subBrands.labs} — Cloud, Security & Web3`,
     description:
       "AWS & Azure infrastructure setup, application hardening, smart contract security reviews, and applied AI/Web3 product R&D.",
@@ -56,6 +63,7 @@ const FLUTE_BACKGROUND =
   "repeating-linear-gradient(90deg, color-mix(in oklab, var(--foreground) 4.5%, transparent) 0px, color-mix(in oklab, var(--foreground) 4.5%, transparent) 6px, transparent 6px, transparent 18px)"
 
 export function Services() {
+<<<<<<< HEAD
   const reduced = useReducedMotion()
   const pillarsRef = useRef<HTMLDivElement>(null)
   const firstPillarRef = useRef<HTMLDivElement>(null)
@@ -146,6 +154,8 @@ export function Services() {
     }
   }, [reduced])
 
+=======
+>>>>>>> 80d266225619d6879831c53c17da2100e21a8774
   return (
     <Section id="services" data-mood="cloud" className="relative border-b border-border">
       {/* Ambient background */}
@@ -172,6 +182,7 @@ export function Services() {
           </div>
         </Reveal>
 
+<<<<<<< HEAD
         <div ref={pillarsRef} className="relative mt-24 md:mt-28">
           <RevealGroup className="grid grid-cols-1 items-stretch gap-14 md:grid-cols-3 md:gap-7 lg:gap-10" stagger={0.1}>
             {services.map((service, index) => {
@@ -211,6 +222,15 @@ export function Services() {
               )
             })}
           </RevealGroup>
+=======
+        <div className="service-pillar-grid" data-testid="service-pillars">
+          {services.map((service, index) => {
+            const Icon = service.icon
+            return (
+              <ServiceCard key={service.title} service={service} Icon={Icon} index={index} />
+            )
+          })}
+>>>>>>> 80d266225619d6879831c53c17da2100e21a8774
         </div>
 
         {/* Cross-pillar highlight */}
@@ -240,6 +260,7 @@ export function Services() {
                   className="group p-6 border border-border bg-background/50 backdrop-blur-sm transition-colors hover:border-foreground/20 hover:bg-background"
                 >
                   <div className="flex items-center gap-3">
+<<<<<<< HEAD
                     <span
                       className={cn(
                         "size-10 flex items-center justify-center rounded-xl",
@@ -248,6 +269,9 @@ export function Services() {
                         pillar.icon === Zap && "bg-amber-500/10 text-amber-500",
                       )}
                     >
+=======
+                    <span className={cn("size-10 flex items-center justify-center rounded-xl", pillar.icon === Server && "bg-brand/10 text-brand", pillar.icon === Shield && "bg-primary/10 text-primary", pillar.icon === Zap && "bg-warning/10 text-warning")}>
+>>>>>>> 80d266225619d6879831c53c17da2100e21a8774
                       <pillar.icon className="size-5" strokeWidth={1.75} />
                     </span>
                     <div>
@@ -276,9 +300,8 @@ function ServicePillar({
   Icon: React.ElementType
   index: number
 }) {
-  const reduced = useReducedMotion()
-
   return (
+<<<<<<< HEAD
     <article className="group relative flex w-full flex-col items-stretch">
       {/* Classical Capital (Abacus + Echinus + Volute Scrolls) */}
       <div className="relative z-10 flex flex-col items-center">
@@ -347,22 +370,79 @@ function ServicePillar({
               </li>
             ))}
           </ul>
-        </div>
+=======
+    <article className="service-pillar" aria-labelledby={`service-pillar-${index}`} data-pillar={index + 1}>
+      <div className="pillar-capital" data-pillar-capital aria-hidden="true">
+        {(index === 0 || index === 2) && (
+          <div className="pillar-companion" data-pillar-companion={index === 0 ? "lynx" : "eagle"}>
+            <img
+              src={index === 0 ? lynxArtwork.url : eagleArtwork.url}
+              alt=""
+              width={160}
+              height={160}
+              loading="lazy"
+            />
+          </div>
+        )}
+        <div className="pillar-abacus" />
+        <div className="pillar-volutes"><span /><span /></div>
+        <div className="pillar-neck" />
+      </div>
 
+      <div className="pillar-shaft">
+        <div className="pillar-content">
+        <div className="flex items-center justify-between gap-4">
+        <span className="font-mono text-xs text-muted-foreground">
+          {String(index + 1).padStart(2, "0")}
+        </span>
+        <div
+          className={cn("size-12 flex items-center justify-center rounded-xl shrink-0", service.iconBg)}
+        >
+          <Icon className="size-6" strokeWidth={1.75} />
+>>>>>>> 80d266225619d6879831c53c17da2100e21a8774
+        </div>
+        </div>
+        <h3 id={`service-pillar-${index}`} className="mt-6 text-xl font-medium tracking-tight text-foreground md:text-2xl">
+          {service.title}
+        </h3>
+        <p className="mt-5 text-pretty text-sm leading-relaxed text-muted-foreground">
+          {service.description}
+        </p>
+
+        <ul className="mt-6 space-y-3 text-xs leading-relaxed text-foreground/80">
+          {service.items.map((item) => (
+            <li key={item} className="pillar-service-item">{item}</li>
+          ))}
+        </ul>
+
+<<<<<<< HEAD
         {/* Pillar metrics */}
         <div className="relative z-10 mt-6 flex flex-wrap items-center gap-x-4 gap-y-1.5 border-t border-border/70 pt-4 font-mono text-xs text-muted-foreground">
+=======
+        {/* Stats */}
+        <div className="pillar-stats mt-8 grid grid-cols-2 gap-x-3 gap-y-1 border-t border-border pt-5 text-xs font-mono text-muted-foreground">
+>>>>>>> 80d266225619d6879831c53c17da2100e21a8774
           {service.stats.map((stat, i) => (
-            <span key={i} className={i % 2 === 0 ? "font-medium text-foreground" : ""}>
+            <span key={i} className={cn(i % 2 === 0 ? "text-lg font-medium text-foreground" : "", i < 2 ? "col-start-1" : "col-start-2", i % 2 === 0 ? "row-start-1" : "row-start-2")}>
               {stat}
             </span>
           ))}
         </div>
+<<<<<<< HEAD
       </div>
 
       {/* Classical Base (Torus + Stepped Plinth) */}
       <div className="relative z-10 flex flex-col items-center">
         <div className="h-2 w-[92%] rounded-t-xs border-x border-t border-border bg-secondary/75" />
         <div className="h-3.5 w-full rounded-b-sm border border-border bg-card shadow-sm" />
+=======
+        </div>
+      </div>
+      <div className="pillar-base" data-pillar-base aria-hidden="true">
+        <div className="pillar-base-ring" />
+        <div className="pillar-base-step" />
+        <div className="pillar-plinth" />
+>>>>>>> 80d266225619d6879831c53c17da2100e21a8774
       </div>
     </article>
   )

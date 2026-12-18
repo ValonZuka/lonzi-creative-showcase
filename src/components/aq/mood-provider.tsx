@@ -4,6 +4,14 @@ import { createContext, useCallback, useContext, useEffect, useState, type React
 // lynx or eagle cycles through MOOD_CYCLE until the next section change.
 export const MOODS = ["cool", "edu", "blockchain", "cloud", "achievement"] as const;
 export type Mood = (typeof MOODS)[number];
+export type SectionTheme = "default" | "notebook" | "tron";
+
+// Keep the existing interaction moods; presentation uses three reusable themes.
+export function themeForMood(mood?: string): SectionTheme {
+  if (mood === "edu") return "notebook";
+  if (mood === "blockchain") return "tron";
+  return "default";
+}
 export const MOOD_CYCLE: Mood[] = ["edu", "blockchain", "cloud", "achievement", "cool"];
 export const MOOD_LABEL: Record<Mood, string> = {
   cool: "AQUILYNX",
@@ -46,6 +54,7 @@ export function MoodProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     document.documentElement.setAttribute("data-mood", currentMood);
+    document.documentElement.setAttribute("data-theme", themeForMood(currentMood));
   }, [currentMood]);
 
   const cycleMood = useCallback(() => {

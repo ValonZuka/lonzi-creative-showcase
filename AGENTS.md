@@ -32,4 +32,4 @@ use the editor.
 ## Project rules
 - Brand name, contact links, projects and courses live in `src/lib/brand.ts`, `src/lib/projects.ts`, `src/lib/courses.ts` — edit content there, not in components.
 - The site is a port of the AQUILYNX Next.js repo; its components live in `src/components/aq/` (next/link, next/image replaced by local shims) — keeps the port traceable to the source.
-- Page themes are `data-mood` values on sections, styled in `src/styles.css` and driven by `mood-provider.tsx` — add a theme in both places.
+- Section presentation uses `data-theme="default" | "notebook" | "tron"` and CSS variables in `src/styles.css`; `mood-provider.tsx` maps interaction moods to these themes, and `Section` supplies the attribute — keeps presentation reusable without changing content or layout.

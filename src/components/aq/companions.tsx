@@ -140,7 +140,7 @@ function Character(props: {
                 className="companion-art char-wing w-32 select-none transition-[filter,scale] duration-300 2xl:w-40"
                 style={{
                   scale: hover ? "1.08" : "1",
-                  filter: `drop-shadow(0 18px 24px color-mix(in oklab, var(--foreground) 28%, transparent)) drop-shadow(0 0 ${hover ? 22 : 0}px var(--brand))`,
+                  filter: `drop-shadow(0 18px 24px var(--companion-shadow)) drop-shadow(0 0 ${hover ? 22 : 0}px var(--brand))`,
                 }}
               />
             ) : (
@@ -148,7 +148,7 @@ function Character(props: {
                 className="companion-art char-breathe w-24 select-none transition-[filter,scale] duration-300 2xl:w-28"
                 style={{
                   scale: hover ? "1.08" : "1",
-                  filter: `drop-shadow(0 18px 24px color-mix(in oklab, var(--foreground) 28%, transparent)) drop-shadow(0 0 ${hover ? 22 : 0}px var(--brand))`,
+                  filter: `drop-shadow(0 18px 24px var(--companion-shadow)) drop-shadow(0 0 ${hover ? 22 : 0}px var(--brand))`,
                 }}
               />
             )}

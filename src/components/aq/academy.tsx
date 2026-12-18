@@ -70,7 +70,7 @@ export function Academy() {
           {[
             { value: 40, label: "hours", desc: "per course", icon: BookOpen, color: "text-brand" },
             { value: 9, label: "tools", desc: "live", icon: Users, color: "text-primary" },
-            { value: 2, label: "levels", desc: "certification", icon: Award, color: "text-amber-500" },
+            { value: 2, label: "levels", desc: "certification", icon: Award, color: "text-warning" },
           ].map((stat, i) => (
             <RevealItem key={stat.label} delay={i * 0.06} variant="scale-up">
               <motion.div
@@ -207,21 +207,21 @@ export function Academy() {
                 name: "AWS Cloud Practitioner Prep",
                 desc: "Focused prep for AWS Certified Cloud Practitioner — practice exams, lab scenarios, and exam-day strategy.",
                 status: "Coming soon",
-                statusColor: "bg-blue-500/10 text-blue-500",
+                statusColor: "bg-info/10 text-info",
                 icon: Cloud,
               },
               {
                 name: "FinTech & Blockchain",
                 desc: "Follow-up to Blockchain Fundamentals — DeFi protocols, stablecoins, tokenization, and MiCA compliance.",
                 status: "In progress",
-                statusColor: "bg-amber-500/10 text-amber-500",
+                statusColor: "bg-warning/10 text-warning",
                 icon: Globe,
               },
               {
                 name: "Certificate Verification",
                 desc: "Public verification page for on-chain credentials — Polygon soulbound tokens with employer-facing lookup.",
                 status: "Planned",
-                statusColor: "bg-purple-500/10 text-purple-500",
+                statusColor: "bg-planned/10 text-planned",
                 icon: BadgeCheck,
               },
             ].map((directory, i) => (
@@ -273,7 +273,7 @@ function CourseCard({
       className="course-card group relative flex h-full flex-col justify-between border border-border p-7 transition-all duration-300 hover:border-foreground/25 hover:shadow-xl hover:shadow-brand/5"
       whileHover={{
         y: -8,
-        boxShadow: "0 25px 50px -12px rgb(0 0 0 / 0.15)",
+        boxShadow: "var(--course-hover-shadow)",
       }}
       transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
     >
