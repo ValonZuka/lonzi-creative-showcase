@@ -1,7 +1,9 @@
 import { Container, Section } from "@/components/aq/layout";
+import lynxArtwork from "@/assets/companion-lynx.webp.asset.json";
+import eagleArtwork from "@/assets/companion-eagle.webp.asset.json";
 
 import { Cloud, Code2, GraduationCap, Server, Shield, Zap } from "lucide-react"
-import { motion, useReducedMotion } from "motion/react"
+import { motion } from "motion/react"
 import { Reveal, RevealGroup, RevealItem, TextReveal } from "@/components/aq/reveal"
 import { brand } from "@/lib/brand"
 import { cn } from "@/lib/utils"
@@ -37,8 +39,6 @@ const services = [
 ]
 
 export function Services() {
-  const reduced = useReducedMotion()
-
   return (
     <Section id="services" data-mood="cloud" className="relative border-b border-border">
       {/* Ambient background */}
@@ -65,16 +65,14 @@ export function Services() {
           </div>
         </Reveal>
 
-        <RevealGroup className="mt-14 space-y-4" stagger={0.1}>
+        <div className="service-pillar-grid" data-testid="service-pillars">
           {services.map((service, index) => {
             const Icon = service.icon
             return (
-              <RevealItem key={service.title} delay={index * 0.1} variant="fade-up" y={20}>
-                <ServiceCard service={service} Icon={Icon} index={index} />
-              </RevealItem>
+              <ServiceCard key={service.title} service={service} Icon={Icon} index={index} />
             )
           })}
-        </RevealGroup>
+        </div>
 
         {/* Cross-pillar highlight */}
         <Reveal className="mt-16" variant="fade-up" delay={0.3}>
@@ -118,78 +116,65 @@ function ServiceCard({
   Icon: React.ElementType
   index: number
 }) {
-  const reduced = useReducedMotion()
-
   return (
-    <motion.div
-      className="group relative grid grid-cols-1 gap-5 border border-border py-8 transition-colors hover:border-foreground/20"
-      whileHover={{ y: -2 }}
-      transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-    >
-      {/* Animated left accent bar */}
-      <motion.div
-        className="absolute left-0 top-0 bottom-0 w-1 bg-brand scale-y-0 origin-bottom group-hover:scale-y-100 transition-transform duration-500 ease-out"
-      />
-
-      <div className="flex items-start gap-4 md:col-span-5 md:items-baseline md:gap-6">
-        <span className="font-mono text-xs text-muted-foreground shrink-0 mt-1">
-          {String(index + 1).padStart(2, "0")}
-        </span>
-        <motion.div
-          className={cn("size-12 flex items-center justify-center rounded-xl shrink-0", service.iconBg)}
-          whileHover={{ rotate: reduced ? 0 : 6, scale: 1.1 }}
-          transition={{ type: "spring", stiffness: 400, damping: 17 }}
-        >
-          <Icon className="size-6" strokeWidth={1.75} />
-        </motion.div>
-        <h3 className="text-xl font-medium tracking-tight text-foreground mt-1 md:text-2xl group-hover:text-brand transition-colors">
-          {service.title}
-        </h3>
+    <article className="service-pillar" aria-labelledby={`service-pillar-${index}`} data-pillar={index + 1}>
+      <div className="pillar-capital" data-pillar-capital aria-hidden="true">
+        {(index === 0 || index === 2) && (
+          <div className="pillar-companion" data-pillar-companion={index === 0 ? "lynx" : "eagle"}>
+            <img
+              src={index === 0 ? lynxArtwork.url : eagleArtwork.url}
+              alt=""
+              width={160}
+              height={160}
+              loading="lazy"
+            />
+          </div>
+        )}
+        <div className="pillar-abacus" />
+        <div className="pillar-volutes"><span /><span /></div>
+        <div className="pillar-neck" />
       </div>
 
-      <div className="md:col-span-7 pt-1">
-        <motion.p
-          initial={{ opacity: 0, y: 10 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="max-w-lg text-pretty text-sm leading-relaxed text-muted-foreground md:text-base"
+      <div className="pillar-shaft">
+        <div className="pillar-content">
+        <div className="flex items-center justify-between gap-4">
+        <span className="font-mono text-xs text-muted-foreground">
+          {String(index + 1).padStart(2, "0")}
+        </span>
+        <div
+          className={cn("size-12 flex items-center justify-center rounded-xl shrink-0", service.iconBg)}
         >
-          {service.description}
-        </motion.p>
-
-        <div className="mt-5 flex flex-wrap gap-x-2 gap-y-2 text-xs text-foreground/80">
-          {service.items.map((item, i) => (
-            <motion.span
-              key={item}
-              initial={{ opacity: 0, scale: 0.9 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.1 + i * 0.04, type: "spring", stiffness: 400, damping: 17 }}
-              className="inline-flex items-center"
-            >
-              {item}
-              {i < service.items.length - 1 && (
-                <span className="mx-2 text-muted-foreground">·</span>
-              )}
-            </motion.span>
-          ))}
+          <Icon className="size-6" strokeWidth={1.75} />
         </div>
+        </div>
+        <h3 id={`service-pillar-${index}`} className="mt-6 text-xl font-medium tracking-tight text-foreground md:text-2xl">
+          {service.title}
+        </h3>
+        <p className="mt-5 text-pretty text-sm leading-relaxed text-muted-foreground">
+          {service.description}
+        </p>
+
+        <ul className="mt-6 space-y-3 text-xs leading-relaxed text-foreground/80">
+          {service.items.map((item) => (
+            <li key={item} className="pillar-service-item">{item}</li>
+          ))}
+        </ul>
 
         {/* Stats */}
-        <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.2 }}
-          className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm font-mono text-muted-foreground"
-        >
+        <div className="pillar-stats mt-8 grid grid-cols-2 gap-x-3 gap-y-1 border-t border-border pt-5 text-xs font-mono text-muted-foreground">
           {service.stats.map((stat, i) => (
-            <span key={i} className={i % 2 === 0 ? "font-medium text-foreground" : ""}>
+            <span key={i} className={cn(i % 2 === 0 ? "text-lg font-medium text-foreground" : "", i < 2 ? "col-start-1" : "col-start-2", i % 2 === 0 ? "row-start-1" : "row-start-2")}>
               {stat}
             </span>
           ))}
-        </motion.div>
+        </div>
+        </div>
       </div>
-    </motion.div>
+      <div className="pillar-base" data-pillar-base aria-hidden="true">
+        <div className="pillar-base-ring" />
+        <div className="pillar-base-step" />
+        <div className="pillar-plinth" />
+      </div>
+    </article>
   )
 }
