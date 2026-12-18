@@ -522,7 +522,6 @@ html, body { overflow-x: clip; }
 .aq-nav { isolation: isolate; background: color-mix(in srgb, var(--background) 96%, transparent); backdrop-filter: blur(18px); }
 [data-mascot="lynx"] .companion-art { color: var(--lynx-orange); }
 [data-mascot="eagle"] .companion-art { color: var(--gold); }
-<<<<<<< HEAD
 [data-mood="blockchain"] [data-mascot="lynx"] .companion-art { color: #19e6ff; filter: drop-shadow(0 0 7px #19e6ff) drop-shadow(0 0 22px #19e6ff) !important; animation: lynx-charge 2.4s ease-in-out infinite; }
 [data-mood="blockchain"] [data-mascot="eagle"] .companion-art { color: #ff254d; filter: drop-shadow(0 0 7px #ff254d) drop-shadow(0 0 24px #ff254d) !important; animation: eagle-charge 2.4s ease-in-out infinite; }
 [data-mood="blockchain"] [data-mascot="lynx"] .companion-art,
@@ -536,10 +535,6 @@ html, body { overflow-x: clip; }
     drop-shadow(0 0 18px currentColor) !important;
 }
 [data-mood="edu"]:not(.dark) { background-image: repeating-linear-gradient(0deg, transparent 0 31px, color-mix(in srgb, var(--brand) 9%, transparent) 32px), linear-gradient(var(--background),var(--background)); }
-=======
-[data-theme="tron"] [data-mascot="lynx"] .companion-art { color: var(--neon-cyan); filter: drop-shadow(var(--lynx-glow)) drop-shadow(var(--lynx-glow-wide)) !important; animation: lynx-charge 2.4s ease-in-out infinite; }
-[data-theme="tron"] [data-mascot="eagle"] .companion-art { color: var(--accent); filter: drop-shadow(var(--eagle-glow)) drop-shadow(var(--eagle-glow-wide)) !important; animation: eagle-charge 2.4s ease-in-out infinite; }
->>>>>>> 80d266225619d6879831c53c17da2100e21a8774
 .course-grid > * { height: 100%; }
 .nav-actions { align-items: center; gap: 12px; flex-shrink: 0; }
 .hero-copy { margin-left: 0; padding-left: 0; }
@@ -550,7 +545,6 @@ html, body { overflow-x: clip; }
   background-color: var(--notebook-card-bg);
   background-image: var(--notebook-card-background);
 }
-<<<<<<< HEAD
 .academy-section[data-theme="notebook"] {
   --background: #f8f1dc;
   --foreground: #30291f;
@@ -643,14 +637,6 @@ html, body { overflow-x: clip; }
   background-image:
     linear-gradient(90deg, transparent 0 1.25rem, color-mix(in srgb, #cc4b46 30%, transparent) 1.25rem 1.3rem, transparent 1.3rem),
     repeating-linear-gradient(0deg, transparent 0 31px, color-mix(in srgb, var(--brand) 10%, transparent) 31px 32px);
-=======
-.work-section { isolation: isolate; }
-[data-theme="tron"] .project-card,
-[data-theme="tron"] .featured-project-card {
-  background-color: var(--card-bg);
-  border-color: var(--project-border);
-  box-shadow: var(--project-shadow);
->>>>>>> 80d266225619d6879831c53c17da2100e21a8774
 }
 [data-theme="tron"] .project-card:hover,
 [data-theme="tron"] .featured-project-card:hover {
