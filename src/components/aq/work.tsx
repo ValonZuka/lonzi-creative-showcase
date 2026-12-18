@@ -1,4 +1,6 @@
+import { useEffect, useRef, useState } from "react"
 import { Container, Section } from "@/components/aq/layout";
+import { StudioNetworkCanvas } from "@/components/aq/studio-canvas";
 
 import Link from "@/components/aq/link"
 import Image from "@/components/aq/image"
@@ -206,9 +208,95 @@ function SectorCard({ item }: { item: { sector: string; scope: string } }) {
   )
 }
 
-export function Work() {
+function ChainLinksOverlay({ containerRef }: { containerRef: React.RefObject<HTMLDivElement | null> }) {
+  const [geometry, setGeometry] = useState<{
+    width: number
+    height: number
+    points: Array<{ x: number; y: number }>
+  }>({ width: 0, height: 0, points: [] })
+
+  useEffect(() => {
+    const el = containerRef.current
+    if (!el) return
+
+    const measure = () => {
+      const containerRect = el.getBoundingClientRect()
+      const cardEls = Array.from(el.querySelectorAll<HTMLElement>("[data-chain-node]"))
+      const points = cardEls.map((card) => {
+        const r = card.getBoundingClientRect()
+        return {
+          x: r.left - containerRect.left + r.width / 2,
+          y: r.top - containerRect.top + r.height / 2,
+        }
+      })
+      setGeometry({
+        width: containerRect.width,
+        height: containerRect.height,
+        points,
+      })
+    }
+
+    measure()
+    const ro = new ResizeObserver(measure)
+    ro.observe(el)
+    window.addEventListener("resize", measure, { passive: true })
+
+    return () => {
+      ro.disconnect()
+      window.removeEventListener("resize", measure)
+    }
+  }, [containerRef])
+
+  if (geometry.points.length < 2 || geometry.width === 0) return null
+
   return (
-    <Section id="work" data-mood="blockchain" className="work-section relative border-b border-border">
+    <svg
+      aria-hidden="true"
+      width={geometry.width}
+      height={geometry.height}
+      viewBox={`0 0 ${geometry.width} ${geometry.height}`}
+      className="pointer-events-none absolute inset-0 z-0 size-full overflow-visible"
+    >
+      {geometry.points.slice(0, -1).map((from, i) => {
+        const to = geometry.points[i + 1]
+        if (!to) return null
+        const midX = (from.x + to.x) / 2
+        const d = `M ${from.x} ${from.y} C ${midX} ${from.y}, ${midX} ${to.y}, ${to.x} ${to.y}`
+        return (
+          <path
+            key={i}
+            d={d}
+            fill="none"
+            stroke="var(--brand)"
+            strokeOpacity="0.45"
+            strokeWidth="2"
+            strokeLinecap="round"
+            className="chain-link-path"
+          />
+        )
+      })}
+      {geometry.points.map((pt, i) => (
+        <circle
+          key={i}
+          cx={pt.x}
+          cy={pt.y}
+          r="5"
+          fill="var(--background)"
+          stroke="var(--brand)"
+          strokeWidth="2"
+        />
+      ))}
+    </svg>
+  )
+}
+
+export function Work() {
+  const chainContainerRef = useRef<HTMLDivElement>(null)
+
+  return (
+    <Section id="work" data-mood="blockchain" data-theme="tron" className="work-section relative border-b border-border overflow-hidden">
+      <StudioNetworkCanvas />
+
       {/* Ambient background */}
       <div className="absolute inset-0 -z-10 pointer-events-none overflow-hidden" aria-hidden="true">
         <div className="absolute top-0 left-1/4 size-[400px] rounded-full bg-brand/5 blur-3xl" />
@@ -309,7 +397,9 @@ export function Work() {
             </p>
           </div>
 
-          <RevealGroup className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3" stagger={0.08}>
+          <div ref={chainContainerRef} className="relative mt-10">
+            <ChainLinksOverlay containerRef={chainContainerRef} />
+            <RevealGroup className="relative z-10 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3" stagger={0.08}>
             {/* Client work cards */}
             {[
               {
@@ -336,7 +426,8 @@ export function Work() {
             ].map((client, i) => (
               <RevealItem key={client.name} delay={i * 0.08} variant="fade-up" y={20}>
                 <motion.article
-                  className="project-card group relative flex h-full flex-col border border-border p-7 transition-all duration-300 hover:border-foreground/25 hover:shadow-lg hover:shadow-brand/5"
+                  data-chain-node
+                  className="project-card group relative flex h-full flex-col border border-border bg-card/85 backdrop-blur-xs p-7 transition-all duration-300 hover:border-foreground/25 hover:shadow-lg hover:shadow-brand/5"
                   whileHover={{ y: -6 }}
                   transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
                 >
@@ -390,7 +481,8 @@ export function Work() {
             ].map((product, i) => (
               <RevealItem key={product.name} delay={(i + 3) * 0.08} variant="fade-up" y={20}>
                 <motion.article
-                  className="project-card group relative flex h-full flex-col border border-border p-7 transition-all duration-300 hover:border-foreground/25 hover:shadow-lg hover:shadow-brand/5"
+                  data-chain-node
+                  className="project-card group relative flex h-full flex-col border border-border bg-card/85 backdrop-blur-xs p-7 transition-all duration-300 hover:border-foreground/25 hover:shadow-lg hover:shadow-brand/5"
                   whileHover={{ y: -6 }}
                   transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
                 >
@@ -414,7 +506,8 @@ export function Work() {
                 </motion.article>
               </RevealItem>
             ))}
-          </RevealGroup>
+            </RevealGroup>
+          </div>
         </Reveal>
 
       </Container>

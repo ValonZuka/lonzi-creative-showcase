@@ -19,7 +19,7 @@ const courseIcons = [
 
 export function Academy() {
   return (
-    <Section id="academy" data-mood="edu" className="academy-section relative border-b border-border">
+    <Section id="academy" data-mood="edu" data-theme="notebook" className="academy-section relative border-b border-border">
       {/* Ambient background */}
       <div className="absolute inset-0 -z-10 pointer-events-none overflow-hidden" aria-hidden="true">
         <div className="absolute top-0 right-1/4 size-[400px] rounded-full bg-brand/5 blur-3xl" />

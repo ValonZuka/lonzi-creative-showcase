@@ -163,7 +163,7 @@ function Character(props: {
   );
 }
 
-function LynxArtwork({
+export function LynxArtwork({
   className,
   style,
 }: {
@@ -195,7 +195,7 @@ function LynxArtwork({
   );
 }
 
-function EagleArtwork({
+export function EagleArtwork({
   className,
   style,
 }: {
