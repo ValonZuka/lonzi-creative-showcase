@@ -136,7 +136,7 @@ export function Experience() {
                           >
                             {cert.icon === "cloud" && <CloudIcon className="size-3.5 text-brand" />}
                             {cert.icon === "azure" && <AzureIcon className="size-3.5 text-primary" />}
-                            {cert.icon === "blockchain" && <BlockchainIcon className="size-3.5 text-amber-500" />}
+                            {cert.icon === "blockchain" && <BlockchainIcon className="size-3.5 text-warning" />}
                             {cert.name}
                           </motion.span>
                         </RevealItem>

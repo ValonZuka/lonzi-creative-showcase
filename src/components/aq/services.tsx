@@ -27,7 +27,7 @@ const services = [
   },
   {
     icon: Cloud,
-    iconBg: "bg-amber-500/10 text-amber-500",
+    iconBg: "bg-warning/10 text-warning",
     title: `${brand.subBrands.labs} — Cloud, Security & Web3`,
     description:
       "AWS & Azure infrastructure setup, application hardening, smart contract security reviews, and applied AI/Web3 product R&D.",
@@ -91,7 +91,7 @@ export function Services() {
                   className="group p-6 border border-border bg-background/50 backdrop-blur-sm transition-colors hover:border-foreground/20 hover:bg-background"
                 >
                   <div className="flex items-center gap-3">
-                    <span className={cn("size-10 flex items-center justify-center rounded-xl", pillar.icon === Server && "bg-brand/10 text-brand", pillar.icon === Shield && "bg-primary/10 text-primary", pillar.icon === Zap && "bg-amber-500/10 text-amber-500")}>
+                    <span className={cn("size-10 flex items-center justify-center rounded-xl", pillar.icon === Server && "bg-brand/10 text-brand", pillar.icon === Shield && "bg-primary/10 text-primary", pillar.icon === Zap && "bg-warning/10 text-warning")}>
                       <pillar.icon className="size-5" strokeWidth={1.75} />
                     </span>
                     <div>

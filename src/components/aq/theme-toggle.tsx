@@ -62,7 +62,7 @@ export function ThemeToggle() {
         ) * 1.5
 
         const isDark = newTheme === "dark" || (newTheme === "system" && resolvedTheme === "dark")
-        const bgColor = isDark ? "#000" : "#fff"
+        const bgColor = isDark ? "var(--transition-dark-bg)" : "var(--transition-light-bg)"
 
         // Create TWO overlay circles - one from each mascot
         const overlayLynx = document.createElement("div")
@@ -131,7 +131,7 @@ export function ThemeToggle() {
     // Create overlay
     const overlay = document.createElement("div")
     const isDark = newTheme === "dark" || (newTheme === "system" && window.matchMedia("(prefers-color-scheme: dark)").matches)
-    const bgColor = isDark ? "#000" : "#fff"
+    const bgColor = isDark ? "var(--transition-dark-bg)" : "var(--transition-light-bg)"
 
     overlay.style.cssText = `
       position: fixed;

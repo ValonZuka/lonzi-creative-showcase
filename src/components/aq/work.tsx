@@ -29,7 +29,7 @@ function FeaturedProject({ project, index }: { project: Project; index: number }
               fill
               className="object-cover transition-transform duration-700 group-hover:scale-105"
             />
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#080b11]/85 via-transparent to-transparent" />
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background/85 via-transparent to-transparent" />
           </div>
         )}
 
@@ -316,21 +316,21 @@ export function Work() {
                 name: "Atlas Fizioterapi",
                 desc: "Clinic management system — appointments, patient records, treatment plans, billing.",
                 status: "Launched",
-                statusColor: "bg-green-500/10 text-green-500",
+                statusColor: "bg-success/10 text-success",
                 icon: Building2,
               },
               {
                 name: "AS Sokoli GmbH",
                 desc: "Construction portfolio & procurement platform — project tracking, tender management, document vault.",
                 status: "Launched",
-                statusColor: "bg-green-500/10 text-green-500",
+                statusColor: "bg-success/10 text-success",
                 icon: Building2,
               },
               {
                 name: "And many more",
                 desc: "20+ local business websites across hospitality, healthcare, legal, and retail sectors.",
                 status: "Launched",
-                statusColor: "bg-green-500/10 text-green-500",
+                statusColor: "bg-success/10 text-success",
                 icon: Building2,
               },
             ].map((client, i) => (
@@ -367,25 +367,25 @@ export function Work() {
                 name: "Rent-A-Car",
                 desc: "Booking + fleet management system for vehicle rentals.",
                 status: "In progress",
-                statusColor: "bg-amber-500/10 text-amber-500",
+                statusColor: "bg-warning/10 text-warning",
               },
               {
                 name: "Auto Import Listings",
                 desc: "Korean vehicle listings & import management platform.",
                 status: "Prototype",
-                statusColor: "bg-blue-500/10 text-blue-500",
+                statusColor: "bg-info/10 text-info",
               },
               {
                 name: "Pharmacy & Clinic Suite",
                 desc: "Records, stock management, and appointment reminders.",
                 status: "Coming soon",
-                statusColor: "bg-purple-500/10 text-purple-500",
+                statusColor: "bg-planned/10 text-planned",
               },
               {
                 name: "Restaurant Ordering",
                 desc: "Whisk-Takers — role-based order, product, and staff workflows.",
                 status: "Release",
-                statusColor: "bg-green-500/10 text-green-500",
+                statusColor: "bg-success/10 text-success",
               },
             ].map((product, i) => (
               <RevealItem key={product.name} delay={(i + 3) * 0.08} variant="fade-up" y={20}>
