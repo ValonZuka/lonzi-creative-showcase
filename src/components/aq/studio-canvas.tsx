@@ -243,7 +243,7 @@ export function StudioNetworkCanvas() {
     <canvas
       ref={canvasRef}
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 -z-10 size-full opacity-75"
+      className="pointer-events-none absolute inset-0 z-0 size-full opacity-75"
     />
   )
 }

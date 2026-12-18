@@ -303,7 +303,7 @@ export function Work() {
         <div className="absolute bottom-0 right-1/4 size-[300px] rounded-full bg-primary/5 blur-3xl" />
       </div>
 
-      <Container>
+      <Container className="relative z-10">
         <Reveal variant="fade-up">
           <div className="max-w-xl">
             <TextReveal

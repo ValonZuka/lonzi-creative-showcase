@@ -1,11 +1,11 @@
-import { useEffect, useRef } from "react"
-import { Container, Section } from "@/components/aq/layout"
-import { EagleArtwork, LynxArtwork } from "@/components/aq/companions"
-import { Cloud, Code2, GraduationCap, Server, Shield, Zap } from "lucide-react"
-import { motion } from "motion/react"
-import { Reveal, RevealGroup, RevealItem, TextReveal } from "@/components/aq/reveal"
-import { brand } from "@/lib/brand"
-import { cn } from "@/lib/utils"
+import { useEffect, useRef } from "react";
+import { Container, Section } from "@/components/aq/layout";
+import { EagleArtwork, LynxArtwork } from "@/components/aq/companions";
+import { Cloud, Code2, GraduationCap, Server, Shield, Zap } from "lucide-react";
+import { motion, useReducedMotion } from "motion/react";
+import { Reveal, RevealGroup, RevealItem, TextReveal } from "@/components/aq/reveal";
+import { brand } from "@/lib/brand";
+import { cn } from "@/lib/utils";
 
 const services = [
   {
@@ -50,106 +50,109 @@ const services = [
     ],
     stats: ["2", "cloud providers", "29", "passing tests"],
   },
-]
+];
 
 const FLUTE_BACKGROUND =
-  "repeating-linear-gradient(90deg, color-mix(in oklab, var(--foreground) 4.5%, transparent) 0px, color-mix(in oklab, var(--foreground) 4.5%, transparent) 6px, transparent 6px, transparent 18px)"
+  "repeating-linear-gradient(90deg, color-mix(in oklab, var(--foreground) 4.5%, transparent) 0px, color-mix(in oklab, var(--foreground) 4.5%, transparent) 6px, transparent 6px, transparent 18px)";
 
 export function Services() {
-  const reduced = useReducedMotion()
-  const pillarsRef = useRef<HTMLDivElement>(null)
-  const firstPillarRef = useRef<HTMLDivElement>(null)
-  const lynxRef = useRef<HTMLDivElement>(null)
-  const eagleRef = useRef<HTMLDivElement>(null)
-  const travelDistanceRef = useRef(0)
-  const inViewRef = useRef(false)
-  const rafRef = useRef(0)
+  const reduced = useReducedMotion();
+  const pillarsRef = useRef<HTMLDivElement>(null);
+  const firstPillarRef = useRef<HTMLDivElement>(null);
+  const lynxRef = useRef<HTMLDivElement>(null);
+  const eagleRef = useRef<HTMLDivElement>(null);
+  const travelDistanceRef = useRef(0);
+  const inViewRef = useRef(false);
+  const rafRef = useRef(0);
 
   useEffect(() => {
-    const pillarsEl = pillarsRef.current
-    const firstPillarEl = firstPillarRef.current
-    if (!pillarsEl || !firstPillarEl) return
+    const pillarsEl = pillarsRef.current;
+    const firstPillarEl = firstPillarRef.current;
+    if (!pillarsEl || !firstPillarEl) return;
 
     const measureTravel = () => {
       // Measure pillar height on resize only so scroll updates animate transform with zero layout reflow.
-      const pillarHeight = firstPillarEl.offsetHeight
-      travelDistanceRef.current = Math.max(0, pillarHeight - 120)
-    }
+      const pillarHeight = firstPillarEl.offsetHeight;
+      travelDistanceRef.current = Math.max(0, pillarHeight - 120);
+    };
 
     const updateTransforms = () => {
-      rafRef.current = 0
-      const lynxEl = lynxRef.current
-      const eagleEl = eagleRef.current
-      if (!lynxEl || !eagleEl) return
+      rafRef.current = 0;
+      const lynxEl = lynxRef.current;
+      const eagleEl = eagleRef.current;
+      if (!lynxEl || !eagleEl) return;
 
       if (reduced) {
-        lynxEl.style.transform = "translate3d(0, 0, 0)"
-        eagleEl.style.transform = "translate3d(0, 0, 0)"
-        return
+        lynxEl.style.transform = "translate3d(0, 0, 0)";
+        eagleEl.style.transform = "translate3d(0, 0, 0)";
+        return;
       }
 
-      const rect = pillarsEl.getBoundingClientRect()
-      const vh = window.innerHeight || 1
+      const rect = pillarsEl.getBoundingClientRect();
+      const vh = window.innerHeight || 1;
       // Stand on the capitals while the section is entering/centered in view;
       // descend to the bases as the user scrolls past the section.
-      const startY = vh * 0.22
-      const endY = -Math.max(rect.height * 0.48, 220)
-      const raw = (startY - rect.top) / (startY - endY)
-      const progress = Math.min(1, Math.max(0, raw))
-      const y = progress * travelDistanceRef.current
+      const startY = vh * 0.22;
+      const endY = -Math.max(rect.height * 0.48, 220);
+      const raw = (startY - rect.top) / (startY - endY);
+      const progress = Math.min(1, Math.max(0, raw));
+      const y = progress * travelDistanceRef.current;
 
-      const transform = `translate3d(0, ${y.toFixed(2)}px, 0)`
-      lynxEl.style.transform = transform
-      eagleEl.style.transform = transform
-    }
+      const transform = `translate3d(0, ${y.toFixed(2)}px, 0)`;
+      lynxEl.style.transform = transform;
+      eagleEl.style.transform = transform;
+    };
 
     const scheduleUpdate = () => {
-      if (rafRef.current) return
-      rafRef.current = requestAnimationFrame(updateTransforms)
-    }
+      if (rafRef.current) return;
+      rafRef.current = requestAnimationFrame(updateTransforms);
+    };
 
-    measureTravel()
-    updateTransforms()
+    measureTravel();
+    updateTransforms();
 
     const ro = new ResizeObserver(() => {
-      measureTravel()
-      scheduleUpdate()
-    })
-    ro.observe(firstPillarEl)
+      measureTravel();
+      scheduleUpdate();
+    });
+    ro.observe(firstPillarEl);
 
     const io = new IntersectionObserver(
       (entries) => {
-        const entry = entries[0]
-        if (!entry) return
-        inViewRef.current = entry.isIntersecting
+        const entry = entries[0];
+        if (!entry) return;
+        inViewRef.current = entry.isIntersecting;
         if (entry.isIntersecting) {
-          scheduleUpdate()
+          scheduleUpdate();
         }
       },
       { threshold: [0, 0.1, 0.25, 0.5, 0.75, 1] },
-    )
-    io.observe(pillarsEl)
+    );
+    io.observe(pillarsEl);
 
     const onScroll = () => {
       if (inViewRef.current) {
-        scheduleUpdate()
+        scheduleUpdate();
       }
-    }
+    };
 
-    window.addEventListener("scroll", onScroll, { passive: true })
+    window.addEventListener("scroll", onScroll, { passive: true });
 
     return () => {
-      window.removeEventListener("scroll", onScroll)
-      io.disconnect()
-      ro.disconnect()
-      if (rafRef.current) cancelAnimationFrame(rafRef.current)
-    }
-  }, [reduced])
+      window.removeEventListener("scroll", onScroll);
+      io.disconnect();
+      ro.disconnect();
+      if (rafRef.current) cancelAnimationFrame(rafRef.current);
+    };
+  }, [reduced]);
 
   return (
     <Section id="services" data-mood="cloud" className="relative border-b border-border">
       {/* Ambient background */}
-      <div className="absolute inset-0 -z-10 pointer-events-none overflow-hidden" aria-hidden="true">
+      <div
+        className="absolute inset-0 -z-10 pointer-events-none overflow-hidden"
+        aria-hidden="true"
+      >
         <div className="absolute top-0 right-1/4 size-[400px] rounded-full bg-brand/5 blur-3xl" />
         <div className="absolute bottom-0 left-1/4 size-[300px] rounded-full bg-primary/5 blur-3xl" />
       </div>
@@ -173,9 +176,12 @@ export function Services() {
         </Reveal>
 
         <div ref={pillarsRef} className="relative mt-24 md:mt-28">
-          <RevealGroup className="grid grid-cols-1 items-stretch gap-14 md:grid-cols-3 md:gap-7 lg:gap-10" stagger={0.1}>
+          <RevealGroup
+            className="grid grid-cols-1 items-stretch gap-14 md:grid-cols-3 md:gap-7 lg:gap-10"
+            stagger={0.1}
+          >
             {services.map((service, index) => {
-              const Icon = service.icon
+              const Icon = service.icon;
               return (
                 <RevealItem
                   key={service.title}
@@ -205,10 +211,15 @@ export function Services() {
                   )}
 
                   <div ref={index === 0 ? firstPillarRef : undefined} className="flex w-full">
-                    <ServicePillar service={service} Icon={Icon} index={index} />
+                    <ServicePillar
+                      service={service}
+                      Icon={Icon}
+                      index={index}
+                      reducedMotion={reduced}
+                    />
                   </div>
                 </RevealItem>
-              )
+              );
             })}
           </RevealGroup>
         </div>
@@ -264,17 +275,19 @@ export function Services() {
         </Reveal>
       </Container>
     </Section>
-  )
+  );
 }
 
 function ServicePillar({
   service,
   Icon,
   index,
+  reducedMotion,
 }: {
-  service: (typeof services)[0]
-  Icon: React.ElementType
-  index: number
+  service: (typeof services)[0];
+  Icon: React.ElementType;
+  index: number;
+  reducedMotion: boolean | null;
 }) {
   return (
     <article className="group relative flex w-full flex-col items-stretch">
@@ -298,7 +311,7 @@ function ServicePillar({
             </span>
             <motion.div
               className={cn("flex size-9 items-center justify-center rounded-lg", service.iconBg)}
-              whileHover={{ rotate: reduced ? 0 : 6, scale: 1.08 }}
+              whileHover={{ rotate: reducedMotion ? 0 : 6, scale: 1.08 }}
               transition={{ type: "spring", stiffness: 400, damping: 17 }}
             >
               <Icon className="size-4.5" strokeWidth={1.75} />
@@ -346,28 +359,6 @@ function ServicePillar({
             ))}
           </ul>
         </div>
-        </div>
-        <h3 id={`service-pillar-${index}`} className="mt-6 text-xl font-medium tracking-tight text-foreground md:text-2xl">
-          {service.title}
-        </h3>
-        <p className="mt-5 text-pretty text-sm leading-relaxed text-muted-foreground">
-          {service.description}
-        </p>
-
-        <ul className="mt-6 space-y-3 text-xs leading-relaxed text-foreground/80">
-          {service.items.map((item) => (
-            <li key={item} className="pillar-service-item">{item}</li>
-          ))}
-        </ul>
-
-        {/* Pillar metrics */}
-        <div className="relative z-10 mt-6 flex flex-wrap items-center gap-x-4 gap-y-1.5 border-t border-border/70 pt-4 font-mono text-xs text-muted-foreground">
-          {service.stats.map((stat, i) => (
-            <span key={i} className={cn(i % 2 === 0 ? "text-lg font-medium text-foreground" : "", i < 2 ? "col-start-1" : "col-start-2", i % 2 === 0 ? "row-start-1" : "row-start-2")}>
-              {stat}
-            </span>
-          ))}
-        </div>
       </div>
 
       {/* Classical Base (Torus + Stepped Plinth) */}
@@ -376,5 +367,5 @@ function ServicePillar({
         <div className="h-3.5 w-full rounded-b-sm border border-border bg-card shadow-sm" />
       </div>
     </article>
-  )
+  );
 }
