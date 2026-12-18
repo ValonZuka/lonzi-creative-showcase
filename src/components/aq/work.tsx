@@ -1,8 +1,9 @@
+import { Container, Section } from "@/components/aq/layout";
 
 import Link from "@/components/aq/link"
 import Image from "@/components/aq/image"
-import { ArrowUpRight, ExternalLink, Building2, CheckCircle2 } from "lucide-react"
-import { motion, useScroll, useTransform, useReducedMotion } from "motion/react"
+import { ArrowUpRight, Building2, CheckCircle2 } from "lucide-react"
+import { motion, useReducedMotion } from "motion/react"
 import { Badge } from "@/components/aq/ui/badge"
 import { GithubIcon } from "@/components/aq/icons"
 import { featuredProjects, localBusinessSectors, otherProjects } from "@/lib/projects"
@@ -12,75 +13,27 @@ import { cn } from "@/lib/utils"
 
 function FeaturedProject({ project, index }: { project: Project; index: number }) {
   const reduced = useReducedMotion()
-  const { scrollY } = useScroll()
-
-  // Parallax on scroll for images
-  const imageY = useTransform(scrollY, [index * 1000 - 500, index * 1000 + 500], [-80, 80])
-  const imageScale = useTransform(scrollY, [index * 1000 - 500, index * 1000 + 500], [1.15, 1])
-
-  const reversed = index % 2 === 1
 
   return (
-    <Reveal className={cn(index > 0 && "mt-20 md:mt-28")} variant="fade-up" duration={0.8}>
-      <article className="grid grid-cols-1 items-center gap-8 md:grid-cols-12 md:gap-6">
+    <RevealItem className="h-full" variant="fade-in">
+      <motion.article
+        className="featured-project-card group relative flex h-full flex-col overflow-hidden border border-border"
+        whileHover={reduced ? {} : { y: -5 }}
+        transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+      >
         {project.image && (
-          <div
-            className={cn(
-              "relative col-span-1 aspect-[4/3] overflow-hidden border border-border md:col-span-7",
-              reversed ? "md:order-2" : "md:order-1",
-            )}
-          >
-            <motion.div
-              className="size-full"
-              initial={{ scale: 1.08, opacity: 0 }}
-              whileInView={{ scale: 1, opacity: 1 }}
-              viewport={{ once: true, margin: "-100px" }}
-              transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
-              whileHover={{ scale: 1.03 }}
-              style={{
-                y: reduced ? 0 : imageY,
-                scale: reduced ? 1 : imageScale,
-              }}
-            >
-              <Image
-                src={project.image}
-                alt={`Abstract visual representing ${project.name}`}
-                fill
-                className="object-cover transition-transform duration-700"
-              />
-            </motion.div>
-
-            {/* Overlay on hover */}
-            <motion.div
-              className="absolute inset-0 bg-gradient-to-t from-background/90 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end p-6 pointer-events-none"
-            >
-              <div className="w-full flex items-center justify-between">
-                <div>
-                  <p className="font-mono text-xs tracking-[0.18em] text-muted-foreground uppercase">
-                    {project.category}
-                  </p>
-                  <p className="mt-1 text-lg font-medium text-foreground">{project.name}</p>
-                </div>
-                {project.liveUrl && (
-                  <MagneticLink href={project.liveUrl} target="_blank" rel="noopener noreferrer">
-                    <span className="inline-flex items-center gap-2 px-4 py-2 bg-primary text-primary-foreground rounded-lg text-sm font-medium">
-                      <ExternalLink className="size-4" />
-                      Live Demo
-                    </span>
-                  </MagneticLink>
-                )}
-              </div>
-            </motion.div>
+          <div className="project-image relative aspect-[16/10] overflow-hidden border-b border-border">
+            <Image
+              src={project.image}
+              alt={`Abstract visual representing ${project.name}`}
+              fill
+              className="object-cover transition-transform duration-700 group-hover:scale-105"
+            />
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#080b11]/85 via-transparent to-transparent" />
           </div>
         )}
 
-        <div
-          className={cn(
-            "col-span-1 md:col-span-5",
-            reversed ? "md:order-1" : "md:order-2",
-            !project.image && "md:col-span-12",
-          )}
-        >
+        <div className="flex flex-1 flex-col p-6 md:p-7">
           <span className="font-mono text-xs tracking-[0.18em] text-muted-foreground">
             {String(index + 1).padStart(2, "0")}
           </span>
@@ -142,7 +95,7 @@ function FeaturedProject({ project, index }: { project: Project; index: number }
             ))}
           </div>
 
-          <div className="mt-6 flex items-center gap-5">
+          <div className="mt-auto flex flex-wrap items-center gap-5 border-t border-border pt-6">
             <MagneticLink href={project.githubUrl} target="_blank" rel="noopener noreferrer">
               <span className="inline-flex items-center gap-1.5 text-sm text-foreground underline-offset-4 hover:underline">
                 <GithubIcon className="size-4" />
@@ -159,16 +112,16 @@ function FeaturedProject({ project, index }: { project: Project; index: number }
             )}
           </div>
         </div>
-      </article>
-    </Reveal>
+      </motion.article>
+    </RevealItem>
   )
 }
 
-function CompactProject({ project, offset }: { project: Project; offset: boolean }) {
+function CompactProject({ project }: { project: Project }) {
   return (
-    <RevealItem className={cn(offset && "md:mt-8")} variant="fade-up" y={20}>
+    <RevealItem className="h-full" variant="fade-up" y={20}>
       <motion.article
-        className="group relative flex h-full flex-col border border-border p-7 transition-all duration-300 hover:border-foreground/25 hover:shadow-lg hover:shadow-brand/5"
+        className="project-card group relative flex h-full flex-col border border-border p-7 transition-all duration-300 hover:border-foreground/25 hover:shadow-lg hover:shadow-brand/5"
         whileHover={{ y: -6 }}
         transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
       >
@@ -239,7 +192,7 @@ function SectorCard({ item }: { item: { sector: string; scope: string } }) {
       <motion.div
         whileHover={{ y: -4, scale: 1.02 }}
         transition={{ type: "spring", stiffness: 400, damping: 17 }}
-        className="group border border-border p-5 transition-colors hover:border-foreground/25 hover:bg-background/50 hover:shadow-md"
+        className="project-card group relative border border-border p-5 transition-colors hover:border-foreground/25 hover:bg-background/50 hover:shadow-md"
       >
         <motion.div
           className="absolute top-0 left-0 right-0 h-1 bg-brand scale-x-0 origin-left group-hover:scale-x-100 transition-transform duration-300"
@@ -255,14 +208,14 @@ function SectorCard({ item }: { item: { sector: string; scope: string } }) {
 
 export function Work() {
   return (
-    <section id="work" data-mood="blockchain" className="relative border-b border-border py-24 md:py-32">
+    <Section id="work" data-mood="blockchain" className="work-section relative border-b border-border">
       {/* Ambient background */}
       <div className="absolute inset-0 -z-10 pointer-events-none overflow-hidden" aria-hidden="true">
         <div className="absolute top-0 left-1/4 size-[400px] rounded-full bg-brand/5 blur-3xl" />
         <div className="absolute bottom-0 right-1/4 size-[300px] rounded-full bg-primary/5 blur-3xl" />
       </div>
 
-      <div className="mx-auto max-w-6xl px-6 md:px-8">
+      <Container>
         <Reveal variant="fade-up">
           <div className="max-w-xl">
             <TextReveal
@@ -284,15 +237,15 @@ export function Work() {
           </div>
         </Reveal>
 
-        <div className="mt-16">
+        <div className="featured-project-grid mt-12 grid grid-cols-1 items-stretch gap-6 md:grid-cols-2">
           {featuredProjects.map((project, index) => (
             <FeaturedProject key={project.slug} project={project} index={index} />
           ))}
         </div>
 
-        <RevealGroup className="mt-24 grid grid-cols-1 gap-5 md:mt-32 md:grid-cols-2" stagger={0.08}>
+        <RevealGroup className="project-grid mt-24 grid grid-cols-1 items-stretch gap-5 md:mt-32 md:grid-cols-2" stagger={0.08}>
           {otherProjects.map((project, index) => (
-            <CompactProject key={project.slug} project={project} offset={index % 2 === 1} />
+            <CompactProject key={project.slug} project={project} />
           ))}
         </RevealGroup>
 
@@ -306,15 +259,15 @@ export function Work() {
                 as="p"
                 className="font-mono text-xs tracking-[0.18em] text-muted-foreground uppercase"
               >
-                20+ Webfaqe Biznesi të Dorëzuara
+                20+ Business Websites Delivered
               </TextReveal>
               <h3 className="mt-2 text-xl font-medium tracking-tight text-foreground md:text-2xl">
-                Sektorët lokalë ku kemi ndërtuar prezencë digjitale
+                Local sectors where we built a digital presence
               </h3>
             </div>
             <MagneticLink href="#contact">
               <span className="inline-flex items-center gap-1.5 text-sm text-foreground underline-offset-4 hover:underline">
-                Kërko shembuj live / ofertë
+                Request live examples / a quote
                 <ArrowUpRight className="size-3.5" />
               </span>
             </MagneticLink>
@@ -374,7 +327,7 @@ export function Work() {
                 icon: Building2,
               },
               {
-                name: "dhe shumë të tjera",
+                name: "And many more",
                 desc: "20+ local business websites across hospitality, healthcare, legal, and retail sectors.",
                 status: "Launched",
                 statusColor: "bg-green-500/10 text-green-500",
@@ -383,7 +336,7 @@ export function Work() {
             ].map((client, i) => (
               <RevealItem key={client.name} delay={i * 0.08} variant="fade-up" y={20}>
                 <motion.article
-                  className="group relative flex h-full flex-col border border-border p-7 transition-all duration-300 hover:border-foreground/25 hover:shadow-lg hover:shadow-brand/5"
+                  className="project-card group relative flex h-full flex-col border border-border p-7 transition-all duration-300 hover:border-foreground/25 hover:shadow-lg hover:shadow-brand/5"
                   whileHover={{ y: -6 }}
                   transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
                 >
@@ -437,7 +390,7 @@ export function Work() {
             ].map((product, i) => (
               <RevealItem key={product.name} delay={(i + 3) * 0.08} variant="fade-up" y={20}>
                 <motion.article
-                  className="group relative flex h-full flex-col border border-border p-7 transition-all duration-300 hover:border-foreground/25 hover:shadow-lg hover:shadow-brand/5"
+                  className="project-card group relative flex h-full flex-col border border-border p-7 transition-all duration-300 hover:border-foreground/25 hover:shadow-lg hover:shadow-brand/5"
                   whileHover={{ y: -6 }}
                   transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
                 >
@@ -464,8 +417,8 @@ export function Work() {
           </RevealGroup>
         </Reveal>
 
-      </div>
-    </section>
+      </Container>
+    </Section>
   )
 }
 

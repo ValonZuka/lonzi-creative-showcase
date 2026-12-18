@@ -1,7 +1,8 @@
+import { Container, Section } from "@/components/aq/layout";
 
 import Link from "@/components/aq/link"
 import { ArrowUpRight, CheckCircle2, ShieldCheck, Users, Award, BookOpen, Cloud, Globe, BadgeCheck } from "lucide-react"
-import { motion, useScroll, useTransform, useReducedMotion } from "motion/react"
+import { motion } from "motion/react"
 import { Badge } from "@/components/aq/ui/badge"
 import { Button } from "@/components/aq/ui/button"
 import { Reveal, RevealGroup, RevealItem, TextReveal } from "@/components/aq/reveal"
@@ -13,22 +14,19 @@ import { AnimatedCounter } from "@/components/aq/animated-counter"
 const courseIcons = [
   { icon: BookOpen, color: "text-brand" },
   { icon: Users, color: "text-primary" },
-  { icon: Award, color: "text-amber-500" },
+  { icon: Award, color: "text-foreground" },
 ]
 
 export function Academy() {
-  const reduced = useReducedMotion()
-  const { scrollY } = useScroll()
-
   return (
-    <section id="academy" data-mood="edu" className="relative border-b border-border py-24 md:py-32">
+    <Section id="academy" data-mood="edu" className="academy-section relative border-b border-border">
       {/* Ambient background */}
       <div className="absolute inset-0 -z-10 pointer-events-none overflow-hidden" aria-hidden="true">
         <div className="absolute top-0 right-1/4 size-[400px] rounded-full bg-brand/5 blur-3xl" />
         <div className="absolute bottom-0 left-1/4 size-[300px] rounded-full bg-primary/5 blur-3xl" />
       </div>
 
-      <div className="mx-auto max-w-6xl px-6 md:px-8">
+      <Container>
         <Reveal variant="fade-up">
           <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
             <div className="max-w-2xl">
@@ -44,14 +42,14 @@ export function Academy() {
 
               <Reveal delay={0.06} variant="slide-up" duration={0.7}>
                 <h2 className="mt-3 text-3xl font-medium tracking-tight text-foreground md:text-4xl">
-                  Kurse praktike online me laboratorë live &amp; certifikim në Polygon
+                  Practical online courses with live labs &amp; Polygon certification
                 </h2>
               </Reveal>
 
               <Reveal delay={0.12} variant="fade-up">
                 <p className="mt-4 text-pretty text-base leading-relaxed text-muted-foreground">
-                  Jo vetëm teori dhe slides — çdo javë ka laborator praktik në platformën tonë
-                  interaktive me 9 mjete live, detyra javore dhe projekt final të mbrojtur.
+                  Learn by building: weekly hands-on labs in our interactive platform, with nine live tools,
+                  weekly assignments, and a final project presentation.
                 </p>
               </Reveal>
             </div>
@@ -59,7 +57,7 @@ export function Academy() {
             <Reveal delay={0.18} variant="slide-up" className="shrink-0 md:mt-0">
               <MagneticButton>
                 <Button variant="outline" render={<Link href="#contact" />} nativeButton={false} ripple>
-                  Rezervo vendin (Early Bird)
+                  Reserve your place (Early Bird)
                   <ArrowUpRight className="size-4" data-icon="inline-end" />
                 </Button>
               </MagneticButton>
@@ -70,9 +68,9 @@ export function Academy() {
         {/* Course Stats Bar */}
         <RevealGroup delayChildren={0.15} stagger={0.06} className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-3">
           {[
-            { value: 40, label: "orë", desc: "per kurs", icon: BookOpen, color: "text-brand" },
-            { value: 9, label: "mjete", desc: "live", icon: Users, color: "text-primary" },
-            { value: 2, label: "nivele", desc: "certifikimi", icon: Award, color: "text-amber-500" },
+            { value: 40, label: "hours", desc: "per course", icon: BookOpen, color: "text-brand" },
+            { value: 9, label: "tools", desc: "live", icon: Users, color: "text-primary" },
+            { value: 2, label: "levels", desc: "certification", icon: Award, color: "text-amber-500" },
           ].map((stat, i) => (
             <RevealItem key={stat.label} delay={i * 0.06} variant="scale-up">
               <motion.div
@@ -98,9 +96,9 @@ export function Academy() {
           ))}
         </RevealGroup>
 
-        <RevealGroup className="mt-14 grid grid-cols-1 gap-6 lg:grid-cols-3">
+        <RevealGroup className="course-grid mt-14 grid grid-cols-1 items-stretch gap-6 lg:grid-cols-3">
           {courses.map((course, courseIndex) => (
-            <RevealItem key={course.id} delay={courseIndex * 0.08} variant="fade-up" y={20}>
+            <RevealItem key={course.id} className="h-full" delay={courseIndex * 0.08} variant="fade-in">
               <CourseCard course={course} iconConfig={courseIcons[courseIndex % courseIcons.length]!} />
             </RevealItem>
           ))}
@@ -117,7 +115,7 @@ export function Academy() {
                 as="p"
                 className="font-mono text-xs tracking-[0.18em] text-muted-foreground uppercase"
               >
-                Paketat e kombinuara
+                Course bundles
               </TextReveal>
               <div className="mt-5 divide-y divide-border">
                 {bundles.map((bundle, i) => (
@@ -163,20 +161,20 @@ export function Academy() {
               <div className="relative z-10">
                 <div className="inline-flex items-center gap-2 font-mono text-xs tracking-[0.18em] text-muted-foreground uppercase">
                   <ShieldCheck className="size-4 text-brand" />
-                  Certifikim me 2 Nivele
+                  Two-tier certification
                 </div>
                 <h3 className="mt-3 text-lg font-medium tracking-tight text-foreground">
-                  E verifikueshme në Polygon PoS
+                  Verifiable on Polygon PoS
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                  <strong>Standard (≥50%):</strong> Certifikatë përfundimi me projekt final.{" "}
-                  <strong>Polygon Verified Honors (≥80%):</strong> Soulbound smart contract në
-                  Polygon me link verifikimi publik për punëdhënësit.
+                  <strong>Standard (≥50%):</strong> Completion certificate with a final project.{" "}
+                  <strong>Polygon Verified Honors (≥80%):</strong> Soulbound smart contract on
+                  Polygon with a public verification link for employers.
                 </p>
               </div>
               <div className="relative z-10">
                 <p className="mt-5 font-mono text-xs text-muted-foreground">
-                  Prezenca min. 75% · Projekti final (40%) + Laboratorët (25%) + Provimi (15%)
+                  Min. 75% attendance · Final project (40%) + Labs (25%) + Exam (15%)
                 </p>
               </div>
             </div>
@@ -256,8 +254,8 @@ export function Academy() {
           </RevealGroup>
         </Reveal>
 
-      </div>
-    </section>
+      </Container>
+    </Section>
   )
 }
 
@@ -268,45 +266,25 @@ function CourseCard({
   course: (typeof courses)[0]
   iconConfig: { icon: React.ElementType; color: string }
 }) {
-  const reduced = useReducedMotion()
-  const { scrollY } = useScroll()
-  const tiltX = useTransform(scrollY, [-200, 200], [-3, 3])
-  const tiltY = useTransform(scrollY, [-200, 200], [3, -3])
-
   const Icon = iconConfig.icon
 
   return (
     <motion.article
-      className="group relative flex h-full flex-col justify-between border border-border p-7 transition-all duration-300 hover:border-foreground/25 hover:shadow-xl hover:shadow-brand/5"
+      className="course-card group relative flex h-full flex-col justify-between border border-border p-7 transition-all duration-300 hover:border-foreground/25 hover:shadow-xl hover:shadow-brand/5"
       whileHover={{
         y: -8,
         boxShadow: "0 25px 50px -12px rgb(0 0 0 / 0.15)",
       }}
       transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-      style={{
-        transformStyle: "preserve-3d",
-        perspective: 1000,
-        rotateX: reduced ? 0 : tiltX,
-        rotateY: reduced ? 0 : tiltY,
-      }}
     >
-      {/* Floating icon background */}
-      <motion.div
-        className="absolute top-7 right-7 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-        initial={{ scale: 0.8, opacity: 0 }}
-        whileInView={{ scale: 1, opacity: 0.05 }}
-        viewport={{ once: true }}
-        transition={{ delay: 0.3, duration: 0.5 }}
-        style={{ zIndex: -1 }}
-      >
-        <Icon className={cn("size-24", iconConfig.color)} />
-      </motion.div>
-
       <div className="relative z-10">
         <div className="flex items-center justify-between gap-3">
-          <span className="font-mono text-xs tracking-[0.18em] text-muted-foreground">
-            {course.code}
-          </span>
+          <div className="flex items-center gap-2.5">
+            <span className={cn("flex size-8 items-center justify-center rounded-full bg-brand/10", iconConfig.color)}>
+              <Icon className="size-4" />
+            </span>
+            <span className="font-mono text-xs tracking-[0.18em] text-muted-foreground">{course.code}</span>
+          </div>
           <Badge
             variant={course.status === "Enrolling · Jan 2027" ? "default" : "secondary"}
             className="font-mono text-[11px]"
@@ -319,7 +297,7 @@ function CourseCard({
           {course.title}
         </h3>
         <p className="mt-1.5 font-mono text-xs text-muted-foreground">
-          {course.duration} · {course.hours} orë · {course.format}
+          {course.duration} · {course.hours} hours · {course.format}
         </p>
 
         <p className="mt-4 text-pretty text-sm leading-relaxed text-muted-foreground">
@@ -361,7 +339,7 @@ function CourseCard({
         </div>
         <MagneticLink href={`#contact?course=${course.id}`}>
           <span className="inline-flex items-center gap-1 text-sm font-medium text-foreground underline-offset-4 hover:underline">
-            Apliko
+            Apply
             <ArrowUpRight className="size-3.5" />
           </span>
         </MagneticLink>

@@ -1,17 +1,11 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
-import eagleAsset from "@/assets/companion-eagle.webp.asset.json";
-import lynxAsset from "@/assets/companion-lynx.webp.asset.json";
 import { MOOD_LABEL, useMood } from "@/components/aq/mood-provider";
 
 /**
- * The AQUILYNX characters: a Balkan lynx (left) and a golden eagle (right).
- * They breathe, glide with the scroll, lean toward the cursor and turn to the
- * Work section when it is in view. Tapping either one cycles the page theme
- * (education → blockchain → cloud → achievements → default).
+ * A Balkan lynx and golden eagle that glide with scrolling, lean toward the
+ * pointer, and enter a neon standoff in the blockchain mood. Tapping either
+ * character cycles the page mood and triggers a hop.
  */
-const eagleImg = eagleAsset.url;
-const lynxImg = lynxAsset.url;
-
 export function Companions() {
   const { currentMood, cycleMood } = useMood();
   const [progress, setProgress] = useState(0);
@@ -56,10 +50,9 @@ export function Companions() {
 
   return (
     <>
-      <div className="pointer-events-none fixed inset-0 z-30 hidden lg:block" aria-live="polite">
+      <div className="aq-companions pointer-events-none fixed inset-0 z-30 hidden lg:block" aria-live="polite">
         <Character
           who="lynx"
-          src={lynxImg}
           alt="Lynx — tap to change the page theme"
           side="left"
           top={top}
@@ -70,7 +63,6 @@ export function Companions() {
         />
         <Character
           who="eagle"
-          src={eagleImg}
           alt="Eagle — tap to change the page theme"
           side="right"
           top={top - 18}
@@ -92,7 +84,9 @@ export function Companions() {
         className="fixed bottom-4 right-4 z-40 flex items-center gap-2 rounded-full border border-border bg-card/90 py-1 pl-1 pr-3 text-xs font-medium text-foreground shadow-lg backdrop-blur lg:hidden"
         aria-label="Change page theme"
       >
-        <img src={lynxImg} alt="" className="size-9 rounded-full bg-secondary object-cover object-top" />
+        <span className="flex size-9 items-center justify-center rounded-full bg-secondary">
+          <LynxArtwork className="companion-art size-7" />
+        </span>
         {MOOD_LABEL[currentMood]}
       </button>
     </>
@@ -101,7 +95,6 @@ export function Companions() {
 
 function Character(props: {
   who: "lynx" | "eagle";
-  src: string;
   alt: string;
   side: "left" | "right";
   top: number;
@@ -110,7 +103,7 @@ function Character(props: {
   onTap: () => void;
   onDone: () => void;
 }) {
-  const { who, src, alt, side, top, tilt, hop, onTap, onDone } = props;
+  const { who, alt, side, top, tilt, hop, onTap, onDone } = props;
   const [hover, setHover] = useState(false);
   const [rings, setRings] = useState<number[]>([]);
   const lean = side === "left" ? tilt.x : -tilt.x;
@@ -124,6 +117,8 @@ function Character(props: {
       type="button"
       aria-label={alt}
       title="Tap to change the theme"
+      data-mascot={who}
+      data-companion={who}
       onClick={() => { setRings((r) => [...r, Date.now()]); onTap(); }}
       onMouseEnter={() => setHover(true)}
       onMouseLeave={() => setHover(false)}
@@ -140,16 +135,23 @@ function Character(props: {
         ))}
         <span className={who === "eagle" ? "char-bob block" : "block"}>
           <span className={hop ? "char-hop block" : "block"} onAnimationEnd={(e) => e.target === e.currentTarget && onDone()}>
-            <img
-              src={src}
-              alt=""
-              draggable={false}
-              className={(who === "eagle" ? "char-wing w-32 2xl:w-40" : "char-breathe w-24 2xl:w-28") + " select-none transition-[filter,scale] duration-300"}
-              style={{
-                scale: hover ? "1.08" : "1",
-                filter: `drop-shadow(0 18px 24px color-mix(in oklab, var(--foreground) 28%, transparent)) drop-shadow(0 0 ${hover ? 22 : 0}px var(--brand))`,
-              }}
-            />
+            {who === "eagle" ? (
+              <EagleArtwork
+                className="companion-art char-wing w-32 select-none transition-[filter,scale] duration-300 2xl:w-40"
+                style={{
+                  scale: hover ? "1.08" : "1",
+                  filter: `drop-shadow(0 18px 24px color-mix(in oklab, var(--foreground) 28%, transparent)) drop-shadow(0 0 ${hover ? 22 : 0}px var(--brand))`,
+                }}
+              />
+            ) : (
+              <LynxArtwork
+                className="companion-art char-breathe w-24 select-none transition-[filter,scale] duration-300 2xl:w-28"
+                style={{
+                  scale: hover ? "1.08" : "1",
+                  filter: `drop-shadow(0 18px 24px color-mix(in oklab, var(--foreground) 28%, transparent)) drop-shadow(0 0 ${hover ? 22 : 0}px var(--brand))`,
+                }}
+              />
+            )}
           </span>
         </span>
         <span
@@ -158,5 +160,75 @@ function Character(props: {
         />
       </span>
     </button>
+  );
+}
+
+function LynxArtwork({
+  className,
+  style,
+}: {
+  className?: string;
+  style?: CSSProperties;
+}) {
+  return (
+    <svg
+      viewBox="0 0 160 160"
+      fill="none"
+      aria-hidden="true"
+      focusable="false"
+      className={className}
+      style={style}
+    >
+      <path
+        d="M38 54 27 16l30 28c14-8 32-8 46 0l30-28-11 38c10 14 12 34 4 51-9 19-27 31-46 31s-37-12-46-31c-8-17-6-37 4-51Z"
+        fill="currentColor"
+        fillOpacity=".12"
+        stroke="currentColor"
+        strokeWidth="3"
+        strokeLinejoin="round"
+      />
+      <path d="m38 54 11 8m73-8-11 8M58 84h.1m43 0h.1" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
+      <path d="m75 101 5 4 5-4m-5 4v7m-2-2c-12 6-20 7-30 5m31-5c12 6 20 7 30 5" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="m31 95-18-4m19 12-19 2m116-10 18-4m-19 12 19 2" stroke="currentColor" strokeWidth="2" strokeLinecap="round" opacity=".8" />
+      <path d="m46 51-7-13m75 13 7-13" stroke="currentColor" strokeWidth="2" strokeLinecap="round" opacity=".7" />
+    </svg>
+  );
+}
+
+function EagleArtwork({
+  className,
+  style,
+}: {
+  className?: string;
+  style?: CSSProperties;
+}) {
+  return (
+    <svg
+      viewBox="0 0 180 150"
+      fill="none"
+      aria-hidden="true"
+      focusable="false"
+      className={className}
+      style={style}
+    >
+      <path
+        d="M86 72C62 51 35 43 9 48c15 11 22 25 37 36 11 8 24 12 39 12m9-24c24-21 51-29 77-24-15 11-22 25-37 36-11 8-24 12-39 12"
+        fill="currentColor"
+        fillOpacity=".12"
+        stroke="currentColor"
+        strokeWidth="3"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M88 60c-9-10-10-25-3-36 7-10 23-12 32-4 8 7 8 18 2 26l21 8-20 7c-3 17-11 32-25 43-2 2-4 5-5 10-1-5-3-8-5-10-14-11-22-26-25-43"
+        fill="currentColor"
+        fillOpacity=".16"
+        stroke="currentColor"
+        strokeWidth="3"
+        strokeLinejoin="round"
+      />
+      <path d="m117 23 10 3-10 5m-18 2h.1m14 0h.1M85 114l-8 17m17-17 8 17m-25 0h35" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M25 57 47 76m-10-30 20 25m98-14-22 19m10-30-20 25" stroke="currentColor" strokeWidth="2" strokeLinecap="round" opacity=".65" />
+    </svg>
   );
 }

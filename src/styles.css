@@ -533,3 +533,103 @@ body { background-image: radial-gradient(60rem 40rem at 85% -10%, var(--mood-glo
 .char-ring { animation: ring-out 900ms ease-out forwards; }
 
 html, body { overflow-x: clip; }
+
+/* Shared page frame used by every section, navigation and footer. */
+.aq-container { box-sizing: border-box; width: 100%; max-width: 1200px; margin-inline: auto; padding-inline: 20px; }
+.aq-section { padding-block: 72px; }
+@media (min-width: 768px) { .aq-container { padding-inline: 32px; } .aq-section { padding-block: 96px; } }
+@media (min-width: 1280px) { .aq-container { padding-inline: 48px; } .aq-section { padding-block: 112px; } }
+.hero-section { padding-top: 104px; }
+@media (min-width: 768px) { .hero-section { padding-top: 128px; } }
+.aq-nav { isolation: isolate; background: color-mix(in srgb, var(--background) 96%, transparent); backdrop-filter: blur(18px); }
+[data-mood="blockchain"] { --brand: oklch(0.62 0.25 25); --brand-foreground: white; --ring: oklch(0.62 0.25 25); }
+[data-mascot="lynx"] .companion-art { color: var(--lynx-orange); }
+[data-mascot="eagle"] .companion-art { color: var(--gold); }
+[data-mood="blockchain"] [data-mascot="lynx"] .companion-art { color: #19e6ff; filter: drop-shadow(0 0 7px #19e6ff) drop-shadow(0 0 22px #19e6ff) !important; animation: lynx-charge 2.4s ease-in-out infinite; }
+[data-mood="blockchain"] [data-mascot="eagle"] .companion-art { color: #ff254d; filter: drop-shadow(0 0 7px #ff254d) drop-shadow(0 0 24px #ff254d) !important; animation: eagle-charge 2.4s ease-in-out infinite; }
+[data-mood="edu"]:not(.dark) { background-image: repeating-linear-gradient(0deg, transparent 0 31px, color-mix(in srgb, var(--brand) 9%, transparent) 32px), linear-gradient(var(--background),var(--background)); }
+.course-grid > * { height: 100%; }
+.nav-actions { align-items: center; gap: 12px; flex-shrink: 0; }
+.hero-copy { margin-left: 0; padding-left: 0; }
+.project-grid > * { margin-top: 0 !important; height: 100%; }
+
+.academy-section {
+  background-image:
+    linear-gradient(90deg, transparent 0 3.5rem, color-mix(in srgb, #cc4b46 18%, transparent) 3.5rem 3.56rem, transparent 3.56rem),
+    repeating-linear-gradient(0deg, transparent 0 31px, color-mix(in srgb, var(--brand) 8%, transparent) 31px 32px);
+}
+.academy-section .course-card {
+  border-left: 2px solid color-mix(in srgb, #cc4b46 55%, var(--border));
+  background-color: color-mix(in srgb, var(--card) 92%, #f8edcf);
+  background-image:
+    linear-gradient(90deg, transparent 0 1.25rem, color-mix(in srgb, #cc4b46 30%, transparent) 1.25rem 1.3rem, transparent 1.3rem),
+    repeating-linear-gradient(0deg, transparent 0 31px, color-mix(in srgb, var(--brand) 10%, transparent) 31px 32px);
+}
+.work-section {
+  --background: #080b11;
+  --foreground: #f3f5f8;
+  --card: #0d121b;
+  --card-foreground: #f3f5f8;
+  --muted-foreground: #a4afbd;
+  --border: rgb(25 230 255 / 22%);
+  --brand: #ff254d;
+  --brand-foreground: white;
+  --primary: #ff254d;
+  --primary-foreground: white;
+  isolation: isolate;
+  background-color: var(--background);
+  background-image:
+    radial-gradient(42rem 30rem at 12% 18%, rgb(25 230 255 / 9%), transparent 72%),
+    radial-gradient(44rem 32rem at 92% 70%, rgb(255 37 77 / 10%), transparent 70%),
+    linear-gradient(rgb(25 230 255 / 4%) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(25 230 255 / 4%) 1px, transparent 1px);
+  background-size: auto, auto, 64px 64px, 64px 64px;
+}
+.work-section .project-card,
+.work-section .featured-project-card {
+  background-color: var(--card);
+  border-color: rgb(25 230 255 / 25%);
+  box-shadow: inset 0 1px rgb(255 37 77 / 18%);
+}
+.work-section .project-card:hover,
+.work-section .featured-project-card:hover {
+  border-color: rgb(255 37 77 / 75%);
+  box-shadow: 0 0 24px rgb(255 37 77 / 10%), inset 0 1px rgb(25 230 255 / 30%);
+}
+.work-section .project-image::after {
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgb(25 230 255 / 18%);
+  content: "";
+  pointer-events: none;
+}
+.featured-project-grid > * { height: 100%; min-width: 0; }
+.course-grid > * { height: 100%; min-width: 0; }
+
+@keyframes lynx-charge {
+  0%, 100% { transform: translateX(0) scale(1); }
+  50% { transform: translateX(10px) scale(1.035); }
+}
+@keyframes eagle-charge {
+  0%, 100% { transform: translateX(0) scale(1); }
+  50% { transform: translateX(-10px) scale(1.035); }
+}
+
+.work-section,
+.academy-section {
+  scroll-margin-top: 5rem;
+}
+
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .aq-companions { display: none; }
+}
+@media (min-width: 1280px) and (max-width: 1499px) {
+  .aq-companions .companion-art { width: 56px !important; }
+}
+
+[data-mascot="eagle"] .char-wing {
+  border: 0;
+  outline: 0;
+  background: transparent;
+  box-shadow: none;
+}

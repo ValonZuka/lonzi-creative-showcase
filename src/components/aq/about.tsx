@@ -1,3 +1,4 @@
+import { Container, Section } from "@/components/aq/layout";
 
 import { motion, useReducedMotion } from "motion/react"
 import { Reveal, RevealGroup, RevealItem, TextReveal } from "@/components/aq/reveal"
@@ -22,7 +23,7 @@ export function About() {
   const reduced = useReducedMotion()
 
   return (
-    <section id="about" data-mood="edu" className="relative border-b border-border py-24 md:py-32">
+    <Section id="about" data-mood="edu" className="relative border-b border-border">
       {/* Ambient background */}
       <div className="absolute inset-0 -z-10 pointer-events-none overflow-hidden" aria-hidden="true">
         <div className="absolute top-0 left-1/4 size-[400px] rounded-full bg-brand/5 blur-3xl" />
@@ -42,7 +43,7 @@ export function About() {
         />
       </div>
 
-      <div className="mx-auto max-w-6xl px-6 md:px-8">
+      <Container>
         <Reveal variant="fade-up">
           <TextReveal
             split="words"
@@ -154,14 +155,14 @@ export function About() {
           ))}
         </RevealGroup>
 
-        {/* Return to cool mood trigger - "E themeluar në Kosovë, nga një inxhinier që ndërton dhe mëson" */}
+        {/* Return to cool mood trigger */}
         <Reveal className="mt-16 text-center" variant="fade-up" delay={0.3}>
           <p id="mood-return-cool" className="text-lg font-medium text-muted-foreground italic max-w-2xl mx-auto">
-            E themeluar në Kosovë, nga një inxhinier që ndërton dhe mëson.
+            Founded in Kosovo by an engineer who builds and teaches.
           </p>
         </Reveal>
-      </div>
-    </section>
+      </Container>
+    </Section>
   )
 }
 

@@ -5,18 +5,19 @@ import { GithubIcon, LinkedinIcon } from "@/components/aq/icons"
 import { brand } from "@/lib/brand"
 import { motion, useReducedMotion } from "motion/react"
 import { Reveal, RevealGroup, RevealItem } from "@/components/aq/reveal"
+import { Container, Section } from "@/components/aq/layout"
 
 export function Footer() {
   const reduced = useReducedMotion()
 
   return (
-    <footer className="relative border-t border-border">
+    <Section as="footer" className="relative border-t border-border">
       {/* Subtle ambient glow */}
       <div className="absolute inset-0 -z-10 pointer-events-none overflow-hidden" aria-hidden="true">
         <div className="absolute top-0 left-1/2 -translate-x-1/2 size-[600px] rounded-full bg-brand/3 blur-3xl" style={{ opacity: reduced ? 0 : 0.5 }} />
       </div>
 
-      <div className="mx-auto flex max-w-6xl flex-col gap-6 px-6 py-10 md:flex-row md:items-center md:justify-between md:px-8">
+      <Container className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
         <Reveal variant="fade-up">
           <div className="flex flex-col gap-2">
             <p className="text-sm font-medium text-foreground">
@@ -92,7 +93,7 @@ export function Footer() {
             © {new Date().getFullYear()} {brand.name} {brand.legalSuffix}
           </p>
         </Reveal>
-      </div>
-    </footer>
+      </Container>
+    </Section>
   )
 }

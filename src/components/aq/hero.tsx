@@ -1,3 +1,4 @@
+import { Container, Section } from "@/components/aq/layout";
 
 import Link from "@/components/aq/link"
 import { ArrowRight, MapPin } from "lucide-react"
@@ -20,7 +21,7 @@ export function Hero() {
   const heroOpacity = useTransform(scrollY, [0, 300], [1, 0.6])
 
   return (
-    <section id="top" data-mood="cool" className="relative overflow-hidden border-b border-border pt-36 pb-24 md:pt-44 md:pb-32">
+    <Section id="top" data-mood="cool" className="hero-section relative overflow-hidden border-b border-border">
       {/* Ambient background glow */}
       <motion.div
         className="absolute inset-0 -z-10 pointer-events-none"
@@ -104,7 +105,7 @@ export function Hero() {
         </svg>
       </motion.div>
 
-      <div className="mx-auto max-w-6xl px-6 md:px-8">
+      <Container>
         <Reveal variant="fade-up">
           <TextReveal
             split="words"
@@ -113,7 +114,7 @@ export function Hero() {
             as="p"
             className="font-mono text-xs tracking-[0.18em] text-muted-foreground uppercase"
           >
-            Prishtina, Kosova · {brand.tagline}
+            Prishtina, Kosovo · {brand.tagline}
           </TextReveal>
         </Reveal>
 
@@ -130,9 +131,9 @@ export function Hero() {
           </p>
         </Reveal>
 
-        <div className="mt-8 grid grid-cols-1 gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
+        <div className="mt-8 max-w-3xl">
           <Reveal delay={0.12} variant="fade-up">
-            <div className="lg:pl-1">
+            <div className="hero-copy">
               <TextReveal
                 split="words"
                 stagger={0.03}
@@ -192,25 +193,22 @@ export function Hero() {
             </div>
           </Reveal>
 
-          <Reveal delay={0.2} className="lg:mt-2" variant="fade-up" duration={0.8}>
-            <div className="flex h-full flex-col justify-between gap-10 border-l border-border pl-7">
-              <ul className="flex flex-col gap-5">
+          <Reveal delay={0.2} className="mt-10" variant="fade-up" duration={0.8}>
+            <div className="flex flex-col gap-8">
+              <ul className="divide-y divide-border border-y border-border">
                 {pillars.map((pillar, i) => (
-                  <RevealItem key={pillar.name} delay={i * 0.08} variant="slide-left" y={20}>
-                    <li className="group relative pl-2">
-                      <motion.div
-                        className="absolute left-0 top-1/2 -translate-y-1/2 size-1.5 rounded-full bg-brand/0 group-hover:bg-brand transition-colors duration-300"
-                      />
-                      <p className="text-base font-medium leading-snug text-foreground md:text-lg group-hover:text-brand transition-colors duration-300">
+                  <RevealItem key={pillar.name} delay={i * 0.08} variant="fade-in">
+                    <li className="group grid grid-cols-1 gap-1 py-4 transition-colors sm:grid-cols-[minmax(12rem,0.75fr)_1fr] sm:gap-8">
+                      <p className="text-base font-medium leading-snug text-foreground transition-colors group-hover:text-brand md:text-lg">
                         {pillar.name}
                       </p>
-                      <p className="mt-0.5 text-sm text-muted-foreground">{pillar.desc}</p>
+                      <p className="text-sm text-muted-foreground">{pillar.desc}</p>
                     </li>
                   </RevealItem>
                 ))}
               </ul>
 
-              <RevealItem delay={0.24} variant="scale-up">
+              <RevealItem delay={0.24} variant="fade-in">
                 <div className="flex items-center gap-2.5 text-sm text-muted-foreground">
                   <span className="relative flex size-2">
                     <motion.span
@@ -226,8 +224,8 @@ export function Hero() {
             </div>
           </Reveal>
         </div>
-      </div>
-    </section>
+      </Container>
+    </Section>
   )
 }
 

@@ -1,3 +1,4 @@
+import { Container, Section } from "@/components/aq/layout";
 
 import { Cloud, Code2, GraduationCap, Server, Shield, Zap } from "lucide-react"
 import { motion, useReducedMotion } from "motion/react"
@@ -39,14 +40,14 @@ export function Services() {
   const reduced = useReducedMotion()
 
   return (
-    <section id="services" data-mood="cloud" className="relative border-b border-border py-24 md:py-32">
+    <Section id="services" data-mood="cloud" className="relative border-b border-border">
       {/* Ambient background */}
       <div className="absolute inset-0 -z-10 pointer-events-none overflow-hidden" aria-hidden="true">
         <div className="absolute top-0 right-1/4 size-[400px] rounded-full bg-brand/5 blur-3xl" />
         <div className="absolute bottom-0 left-1/4 size-[300px] rounded-full bg-primary/5 blur-3xl" />
       </div>
 
-      <div className="mx-auto max-w-6xl px-6 md:px-8">
+      <Container>
         <Reveal variant="fade-up">
           <div className="max-w-xl">
             <TextReveal
@@ -103,8 +104,8 @@ export function Services() {
             ))}
           </div>
         </Reveal>
-      </div>
-    </section>
+      </Container>
+    </Section>
   )
 }
 

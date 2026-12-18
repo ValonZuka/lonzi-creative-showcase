@@ -7,6 +7,7 @@ import { Button } from "@/components/aq/ui/button"
 import { brand } from "@/lib/brand"
 import { cn } from "@/lib/utils"
 import { ThemeToggle } from "@/components/aq/theme-toggle"
+import { Container } from "@/components/aq/layout"
 
 const links = [
   { href: "#academy", label: "Academy" },
@@ -49,13 +50,14 @@ export function Nav() {
 
       <header
         className={cn(
-          "fixed inset-x-0 top-0 z-50 transition-colors duration-300",
+          "aq-nav fixed inset-x-0 top-0 z-50 transition-colors duration-300",
           scrolled || open
             ? "bg-background/90 backdrop-blur-md border-b border-border"
             : "bg-transparent border-b border-transparent",
         )}
       >
-        <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6 md:h-20 md:px-8">
+        <nav className="w-full">
+          <Container className="flex h-16 items-center justify-between md:h-20">
           <Link
             href="#top"
             className="inline-flex items-baseline gap-2 text-[15px] font-medium tracking-tight text-foreground"
@@ -73,7 +75,7 @@ export function Nav() {
             </span>
           </Link>
 
-          <ul className="hidden items-center gap-8 md:flex">
+          <ul className="hidden items-center gap-4 lg:flex xl:gap-8">
             {links.map((link, index) => (
               <MagneticNavItem key={link.href} index={index}>
                 <Link
@@ -86,7 +88,7 @@ export function Nav() {
             ))}
           </ul>
 
-          <div className="hidden md:block">
+          <div className="nav-actions hidden lg:flex">
             <MagneticButton>
               <Button
                 size="sm"
@@ -102,23 +104,27 @@ export function Nav() {
             <ThemeToggle />
           </div>
 
-          <motion.button
-            type="button"
-            aria-label={open ? "Close menu" : "Open menu"}
-            aria-expanded={open}
-            onClick={() => setOpen((v) => !v)}
-            className="flex size-9 items-center justify-center text-foreground md:hidden"
-            whileHover={{ scale: 1.1 }}
-            whileTap={{ scale: 0.9 }}
-            transition={{ type: "spring", stiffness: 400, damping: 17 }}
-          >
-            <motion.div
-              animate={{ rotate: open ? 180 : 0 }}
-              transition={{ type: "spring", stiffness: 400, damping: 20 }}
+          <div className="flex items-center gap-2 lg:hidden">
+            <ThemeToggle />
+            <motion.button
+              type="button"
+              aria-label={open ? "Close menu" : "Open menu"}
+              aria-expanded={open}
+              onClick={() => setOpen((v) => !v)}
+              className="flex size-9 items-center justify-center text-foreground"
+              whileHover={{ scale: 1.1 }}
+              whileTap={{ scale: 0.9 }}
+              transition={{ type: "spring", stiffness: 400, damping: 17 }}
             >
-              {open ? <X className="size-5" /> : <Menu className="size-5" />}
-            </motion.div>
-          </motion.button>
+              <motion.div
+                animate={{ rotate: open ? 180 : 0 }}
+                transition={{ type: "spring", stiffness: 400, damping: 20 }}
+              >
+                {open ? <X className="size-5" /> : <Menu className="size-5" />}
+              </motion.div>
+            </motion.button>
+          </div>
+          </Container>
         </nav>
 
         <AnimatePresence mode="wait">
@@ -128,9 +134,10 @@ export function Nav() {
               animate={{ opacity: 1, height: "auto" }}
               exit={{ opacity: 0, height: 0 }}
               transition={{ type: "spring", stiffness: 400, damping: 30, duration: 0.4 }}
-              className="border-t border-border bg-background px-6 py-6 md:hidden overflow-hidden"
+              className="overflow-hidden border-t border-border bg-background/98 backdrop-blur-md lg:hidden"
             >
-              <ul className="flex flex-col gap-1">
+              <Container className="py-6">
+                <ul className="flex flex-col gap-1">
                 {links.map((link, index) => (
                   <motion.li
                     key={link.href}
@@ -148,25 +155,26 @@ export function Nav() {
                     </Link>
                   </motion.li>
                 ))}
-              </ul>
-              <motion.div
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -10 }}
-                transition={{ delay: links.length * 0.05 + 0.1, type: "spring", stiffness: 400, damping: 25 }}
-              >
-                <MagneticButton>
-                  <Button
-                    className="mt-4 w-full gap-1.5"
-                    onClick={() => setOpen(false)}
-                    render={<Link href="#contact" />}
-                    nativeButton={false}
-                  >
-                    Let&apos;s talk
-                    <ArrowUpRight className="size-3.5" data-icon="inline-end" />
-                  </Button>
-                </MagneticButton>
-              </motion.div>
+                </ul>
+                <motion.div
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -10 }}
+                  transition={{ delay: links.length * 0.05 + 0.1, type: "spring", stiffness: 400, damping: 25 }}
+                >
+                  <MagneticButton>
+                    <Button
+                      className="mt-4 w-full gap-1.5"
+                      onClick={() => setOpen(false)}
+                      render={<Link href="#contact" />}
+                      nativeButton={false}
+                    >
+                      Let&apos;s talk
+                      <ArrowUpRight className="size-3.5" data-icon="inline-end" />
+                    </Button>
+                  </MagneticButton>
+                </motion.div>
+              </Container>
             </motion.div>
           )}
         </AnimatePresence>
@@ -181,7 +189,7 @@ function MagneticNavItem({ children, index }: { children: React.ReactNode; index
       whileHover={{ y: -2 }}
       whileTap={{ y: 0, scale: 0.98 }}
       transition={{ type: "spring", stiffness: 400, damping: 17 }}
-      className="inline-block"
+      className="inline-flex shrink-0"
       style={{ transitionDelay: `${index * 0.02}s` }}
     >
       {children}

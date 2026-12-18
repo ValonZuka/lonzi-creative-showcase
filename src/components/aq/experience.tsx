@@ -1,3 +1,4 @@
+import { Container, Section } from "@/components/aq/layout";
 
 import { motion, useReducedMotion } from "motion/react"
 import { Reveal, RevealGroup, RevealItem, TextReveal } from "@/components/aq/reveal"
@@ -33,14 +34,14 @@ export function Experience() {
   const reduced = useReducedMotion()
 
   return (
-    <section id="experience" data-mood="achievement" className="relative border-b border-border py-20 md:py-28">
+    <Section id="experience" data-mood="achievement" className="relative border-b border-border">
       {/* Ambient background */}
       <div className="absolute inset-0 -z-10 pointer-events-none overflow-hidden" aria-hidden="true">
         <div className="absolute top-0 right-1/4 size-[400px] rounded-full bg-brand/5 blur-3xl" />
         <div className="absolute bottom-0 left-1/4 size-[300px] rounded-full bg-primary/5 blur-3xl" />
       </div>
 
-      <div className="mx-auto max-w-6xl px-6 md:px-8">
+      <Container>
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
           <Reveal variant="fade-up">
             <div>
@@ -147,8 +148,8 @@ export function Experience() {
             </div>
           </Reveal>
         </div>
-      </div>
-    </section>
+      </Container>
+    </Section>
   )
 }
 

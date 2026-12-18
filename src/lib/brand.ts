@@ -2,7 +2,7 @@ export const brand = {
   name: "AQUILYNX",
   legalSuffix: "SH.P.K.",
   tagline: "Eagle Vision · Lynx Precision — Software Studio · Tech Academy · Security & Web3 Labs",
-  location: "Prishtinë, Kosovë",
+  location: "Prishtina, Kosovo",
   siteUrl: "https://aquilynx.com",
   email: "valonzuka1@gmail.com",
   github: "https://github.com/ValonZuka",

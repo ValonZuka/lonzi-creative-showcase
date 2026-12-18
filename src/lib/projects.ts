@@ -22,7 +22,7 @@ export const projects: Project[] = [
   {
     slug: "sentinelai",
     name: "SentinelAI",
-    category: "LONZI Labs · Security / ML",
+    category: "AQUILYNX Labs · Security / ML",
     problem:
       "Security teams need to classify network traffic and explain why a given flow was flagged, not just receive a black-box alert.",
     built:
@@ -37,7 +37,7 @@ export const projects: Project[] = [
   {
     slug: "smart-contract-assessment",
     name: "Smart Contract Security Assessment",
-    category: "LONZI Labs · Blockchain Security",
+    category: "AQUILYNX Labs · Blockchain Security",
     problem:
       "An ERC-20 token and vesting contract had a pricing bug that could permanently brick minting, plus a supply cap bypass via burn-and-remint cycles.",
     built:
@@ -51,11 +51,11 @@ export const projects: Project[] = [
   {
     slug: "whisk-takers",
     name: "Whisk-Takers",
-    category: "LONZI Studio · Full-Stack SaaS",
+    category: "AQUILYNX Studio · Full-Stack SaaS",
     problem:
       "Restaurants and production kitchens need role-separated order, product, and staff workflows without bloated enterprise ERP overhead.",
     built:
-      "Full-stack business management application with role-based JWT access (Admin, Staff, Kamarier, Klient), product & order CRUD, and factory-to-worker relational workflows.",
+      "Full-stack business management application with role-based JWT access (Admin, Staff, Waiter, Customer), product & order CRUD, and factory-to-worker relational workflows.",
     stack: [".NET 8", "Vue 3", "Tailwind CSS", "MySQL", "EF Core", "JWT"],
     githubUrl: "https://github.com/ValonZuka/Whisk-Takers",
     featured: false,
@@ -63,7 +63,7 @@ export const projects: Project[] = [
   {
     slug: "credchain",
     name: "CredChain Registry PoC",
-    category: "LONZI Labs · Web3 Registry",
+    category: "AQUILYNX Labs · Web3 Registry",
     problem:
       "Organizations issuing digital credentials need a verifiable on-chain registry API bridging standard REST backends with Ethereum smart contracts.",
     built:
@@ -75,7 +75,7 @@ export const projects: Project[] = [
   {
     slug: "pronex-group",
     name: "Pronex Group",
-    category: "LONZI Studio · Client Web",
+    category: "AQUILYNX Studio · Client Web",
     problem:
       "A private assets and legal consultancy needed a fast, credible web presence to present their services, team, and contact channels.",
     built:
@@ -87,7 +87,7 @@ export const projects: Project[] = [
   {
     slug: "barber-pos",
     name: "Barber POS",
-    category: "LONZI Studio · POS & Inventory",
+    category: "AQUILYNX Studio · POS & Inventory",
     problem:
       "Local barber shops need a lightweight way to track product inventory and service sales without paying for heavyweight POS software.",
     built:
@@ -99,12 +99,12 @@ export const projects: Project[] = [
 ]
 
 export const localBusinessSectors: LocalSector[] = [
-  { sector: "Ndërtimtari & Fasada", scope: "Webfaqe prezantuese & galeri projektesh" },
-  { sector: "Klinika Fizioterapie", scope: "Prezantim shërbimesh & rezervime kontakti" },
-  { sector: "Konsulencë Ligjore & Asete", scope: "Uebsajt korporativ & SEO" },
-  { sector: "Rent-a-Car & Automjete", scope: "Katalog veturash & kërkesa online" },
-  { sector: "Berberë & Sallone", scope: "POS lokal, inventar & faqe prezantuese" },
-  { sector: "Punëtori Druri & Prodhim", scope: "Katalog produktesh & lead generation" },
+  { sector: "Construction & Facades", scope: "Business websites & project galleries" },
+  { sector: "Physiotherapy Clinics", scope: "Service information & contact bookings" },
+  { sector: "Legal & Asset Consulting", scope: "Corporate website & SEO" },
+  { sector: "Car Rental & Automotive", scope: "Vehicle catalogues & online enquiries" },
+  { sector: "Barbers & Salons", scope: "Local POS, inventory & business websites" },
+  { sector: "Woodworking & Manufacturing", scope: "Product catalogue & lead generation" },
 ]
 
 export const featuredProjects = projects.filter((p) => p.featured)

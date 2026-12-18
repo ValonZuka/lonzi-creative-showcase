@@ -1,3 +1,4 @@
+import { Container, Section } from "@/components/aq/layout";
 
 import Link from "@/components/aq/link"
 import { ArrowUpRight, Mail, MapPin, Clock } from "lucide-react"
@@ -32,7 +33,7 @@ const channels = [
 ]
 
 const infoCards = [
-  { icon: MapPin, label: "Based in", value: "Prishtinë, Kosovë", desc: "Remote-friendly worldwide" },
+  { icon: MapPin, label: "Based in", value: "Prishtina, Kosovo", desc: "Remote-friendly worldwide" },
   { icon: Clock, label: "Availability", value: "UTC+1 / UTC+2", desc: "Flexible for global clients" },
   { icon: Mail, label: "Response time", value: "< 24 hours", desc: "Direct email, no bots" },
 ]
@@ -41,14 +42,14 @@ export function Contact() {
   const reduced = useReducedMotion()
 
   return (
-    <section id="contact" data-mood="cool" className="relative py-20 md:py-28">
+    <Section id="contact" data-mood="cool" className="relative">
       {/* Ambient background */}
       <div className="absolute inset-0 -z-10 pointer-events-none overflow-hidden" aria-hidden="true">
         <div className="absolute top-0 left-1/4 size-[400px] rounded-full bg-brand/5 blur-3xl" />
         <div className="absolute bottom-0 right-1/4 size-[300px] rounded-full bg-primary/5 blur-3xl" />
       </div>
 
-      <div className="mx-auto max-w-6xl px-6 md:px-8">
+      <Container>
         <div className="grid grid-cols-1 gap-14 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
           <Reveal variant="fade-up">
             <div>
@@ -107,13 +108,13 @@ export function Contact() {
                     href={href}
                     target={external ? "_blank" : undefined}
                     rel={external ? "noopener noreferrer" : undefined}
-                    className="group relative flex items-center justify-between gap-4 border border-border p-5 transition-colors hover:border-foreground/30 hover:bg-secondary/60"
+                    className="group relative flex min-w-0 flex-wrap items-center justify-between gap-4 border border-border p-5 transition-colors hover:border-foreground/30 hover:bg-secondary/60"
                   >
                     {/* Animated left border */}
                     <motion.div
                       className="absolute left-0 top-0 bottom-0 w-1 bg-brand scale-y-0 origin-bottom group-hover:scale-y-100 transition-transform duration-500"
                     />
-                    <span className="relative inline-flex items-center gap-3 text-sm font-medium text-foreground">
+                    <span className="relative inline-flex min-w-0 items-center gap-3 text-sm font-medium text-foreground">
                       <motion.span
                         className="size-10 flex items-center justify-center rounded-lg bg-secondary/50 group-hover:bg-brand group-hover:text-brand-foreground transition-colors"
                         whileHover={{ scale: 1.1, rotate: reduced ? 0 : 6 }}
@@ -121,16 +122,16 @@ export function Contact() {
                       >
                         <Icon className={cn("size-4 shrink-0", external ? "text-muted-foreground" : "text-brand")} />
                       </motion.span>
-                      {label}
+                      <span className="min-w-0 [overflow-wrap:anywhere]">{label}</span>
                     </span>
                     <motion.div
-                      className="flex items-center gap-2 text-xs text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity"
+                      className="hidden items-center gap-2 text-xs text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100 sm:flex"
                     >
                       <span>{desc}</span>
                       {external && <ArrowUpRight className="size-3.5" />}
                     </motion.div>
                     <motion.span
-                      className="size-8 flex items-center justify-center rounded-lg bg-secondary/50 text-muted-foreground group-hover:bg-brand group-hover:text-brand-foreground transition-colors"
+                      className="size-8 shrink-0 flex items-center justify-center rounded-lg bg-secondary/50 text-muted-foreground group-hover:bg-brand group-hover:text-brand-foreground transition-colors"
                       whileHover={{ scale: 1.1, rotate: reduced ? 0 : 90 }}
                       transition={{ type: "spring", stiffness: 400, damping: 17 }}
                     >
@@ -168,7 +169,7 @@ export function Contact() {
             </motion.div>
           </div>
         </Reveal>
-      </div>
-    </section>
+      </Container>
+    </Section>
   )
 }

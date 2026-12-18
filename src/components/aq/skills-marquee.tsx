@@ -1,3 +1,4 @@
+import { Container, Section } from "@/components/aq/layout";
 
 import { useReducedMotion } from "motion/react"
 import { Reveal } from "@/components/aq/reveal"
@@ -26,8 +27,8 @@ export function SkillsMarquee() {
 
   if (reduced) {
     return (
-      <section className="border-b border-border py-8 overflow-hidden" aria-label="Skills">
-        <div className="mx-auto max-w-6xl px-6 md:px-8">
+      <Section className="overflow-hidden border-b border-border" aria-label="Skills">
+        <Container>
           <div className="flex flex-wrap gap-3 justify-center" role="list">
             {skills.map((skill) => (
               <span key={skill} role="listitem" className="px-4 py-1.5 text-sm font-mono text-muted-foreground border border-border rounded-full bg-background/50 backdrop-blur-sm">
@@ -35,14 +36,14 @@ export function SkillsMarquee() {
               </span>
             ))}
           </div>
-        </div>
-      </section>
+        </Container>
+      </Section>
     )
   }
 
   return (
-    <section className="relative border-b border-border py-8 overflow-hidden" aria-label="Skills">
-      <div className="mx-auto max-w-6xl px-6 md:px-8">
+    <Section className="relative overflow-hidden border-b border-border" aria-label="Skills">
+      <Container>
         <Reveal variant="fade-up">
           <div className="overflow-hidden">
             <div
@@ -82,7 +83,7 @@ export function SkillsMarquee() {
             </div>
           </div>
         </Reveal>
-      </div>
+      </Container>
 
       <style>{`
         @keyframes marquee {
@@ -94,6 +95,6 @@ export function SkillsMarquee() {
           }
         }
       `}</style>
-    </section>
+    </Section>
   )
 }
