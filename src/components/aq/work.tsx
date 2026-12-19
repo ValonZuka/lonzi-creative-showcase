@@ -188,22 +188,37 @@ function CompactProject({ project }: { project: Project }) {
   )
 }
 
-function SectorCard({ item }: { item: { sector: string; scope: string } }) {
+// Each sector drifts inside its own grid cell. Amplitudes are smaller than half the
+// grid gaps, so neighbours can never touch while everything keeps moving.
+const SECTOR_MOTION = [
+  { dx: 22, dy: -18, dur: 9, delay: -2, r: -1.4, lift: "lg:translate-y-0" },
+  { dx: -20, dy: 22, dur: 11, delay: -6, r: 1.2, lift: "lg:-translate-y-6" },
+  { dx: 24, dy: -20, dur: 10, delay: -4, r: -1, lift: "lg:-translate-y-3" },
+  { dx: -22, dy: 18, dur: 12, delay: -9, r: 1.5, lift: "lg:translate-y-4" },
+  { dx: 20, dy: -22, dur: 8.5, delay: -1, r: -1.3, lift: "lg:translate-y-6" },
+  { dx: -24, dy: 20, dur: 13, delay: -7, r: 1, lift: "lg:translate-y-6" },
+]
+
+function SectorCard({ item, index }: { item: { sector: string; scope: string }; index: number }) {
+  const m = SECTOR_MOTION[index % SECTOR_MOTION.length]!
   return (
-    <RevealItem variant="fade-up" y={16}>
-      <motion.div
-        whileHover={{ y: -4, scale: 1.02 }}
-        transition={{ type: "spring", stiffness: 400, damping: 17 }}
-        className="project-card group relative border border-border p-5 transition-colors hover:border-foreground/25 hover:bg-background/50 hover:shadow-md"
+    <RevealItem variant="fade-up" y={16} className={cn("transition-transform duration-700", m.lift)}>
+      <div
+        className="sector-float project-card group relative border border-border p-5 transition-colors hover:border-foreground/25 hover:bg-background/50 hover:shadow-md"
+        style={
+          {
+            "--dx": `${m.dx}px`,
+            "--dy": `${m.dy}px`,
+            "--dur": `${m.dur}s`,
+            "--delay": `${m.delay}s`,
+            "--r0": `${m.r}deg`,
+          } as React.CSSProperties
+        }
       >
-        <motion.div
-          className="absolute top-0 left-0 right-0 h-1 bg-brand scale-x-0 origin-left group-hover:scale-x-100 transition-transform duration-300"
-        />
-        <p className="text-sm font-medium text-foreground group-hover:text-brand transition-colors">
-          {item.sector}
-        </p>
+        <span aria-hidden="true" className="sector-node" data-tone={index % 2 === 0 ? "blue" : "red"} />
+        <p className="text-sm font-medium text-foreground transition-colors group-hover:text-brand">{item.sector}</p>
         <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{item.scope}</p>
-      </motion.div>
+      </div>
     </RevealItem>
   )
 }
@@ -303,7 +318,7 @@ export function Work() {
         <div className="absolute bottom-0 right-1/4 size-[300px] rounded-full bg-primary/5 blur-3xl" />
       </div>
 
-      <Container className="relative z-10">
+      <Container>
         <Reveal variant="fade-up">
           <div className="max-w-xl">
             <TextReveal
@@ -361,9 +376,9 @@ export function Work() {
             </MagneticLink>
           </div>
 
-          <RevealGroup className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3" stagger={0.06}>
-            {localBusinessSectors.map((item) => (
-              <SectorCard key={item.sector} item={item} />
+          <RevealGroup className="sector-field mt-12 grid grid-cols-1 gap-x-14 gap-y-10 sm:grid-cols-2 lg:grid-cols-3 lg:gap-y-12" stagger={0.1}>
+            {localBusinessSectors.map((item, i) => (
+              <SectorCard key={item.sector} item={item} index={i} />
             ))}
           </RevealGroup>
         </Reveal>

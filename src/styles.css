@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Press+Start+2P&display=swap');
 @import 'tailwindcss';
 @import 'tw-animate-css';
 
@@ -745,10 +745,13 @@ html, body { overflow-x: clip; }
 }
 
 @media (min-width: 1024px) and (max-width: 1279px) {
-  .aq-companions { display: none; }
+  .aq-companions .companion-art { width: 64px !important; }
 }
-@media (min-width: 1280px) and (max-width: 1499px) {
-  .aq-companions .companion-art { width: 56px !important; }
+@media (min-width: 1280px) and (max-width: 1535px) {
+  .aq-companions .companion-art { width: 72px !important; }
+}
+@media (min-width: 1536px) {
+  .aq-companions .companion-art { width: 80px !important; }
 }
 
 [data-mascot="eagle"] .char-wing {
@@ -775,5 +778,175 @@ html, body { overflow-x: clip; }
 @media (prefers-reduced-motion: reduce) {
   .chain-link-path {
     animation: none;
+  }
+}
+
+/* ---- Floating sectors (Studio & Labs) ---- */
+.sector-field { --amp: 1; }
+@media (max-width: 639px) { .sector-field { --amp: 0.45; } }
+@keyframes sector-drift {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(var(--r0)); }
+  25% { transform: translate3d(calc(var(--dx) * var(--amp)), calc(var(--dy) * -0.6 * var(--amp)), 0) rotate(calc(var(--r0) * -1)); }
+  50% { transform: translate3d(calc(var(--dx) * 0.35 * var(--amp)), calc(var(--dy) * var(--amp)), 0) rotate(var(--r0)); }
+  75% { transform: translate3d(calc(var(--dx) * -1 * var(--amp)), calc(var(--dy) * 0.3 * var(--amp)), 0) rotate(calc(var(--r0) * -0.6)); }
+}
+.sector-float { animation: sector-drift var(--dur, 10s) ease-in-out var(--delay, 0s) infinite; will-change: transform; backdrop-filter: blur(2px); }
+.sector-float:hover { animation-play-state: paused; }
+.sector-node { position: absolute; top: 12px; right: 12px; width: 7px; height: 7px; border-radius: 1px; background: var(--neon-cyan); box-shadow: 0 0 8px var(--neon-cyan); animation: node-pulse 2.4s ease-in-out infinite; }
+.sector-node[data-tone="red"] { background: #ff254d; box-shadow: 0 0 8px #ff254d; animation-delay: -1.2s; }
+@keyframes node-pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .35; transform: scale(.7); } }
+@media (prefers-reduced-motion: reduce) { .sector-float, .sector-node { animation: none; } }
+
+/* ---- Arcade styling scoped to the Track Record section ---- */
+.experience-section[data-mood="achievement"] {
+  color-scheme: dark;
+  --bg: #0a0e1f;
+  --text: #f4f1de;
+  --accent: #ffd23f;
+  --font-body: 'Geist Mono', ui-monospace, monospace;
+  --font-head: 'Press Start 2P', 'Geist Mono', ui-monospace, monospace;
+  --card-bg: #121833;
+  --border: #2d3a78;
+  --surface: #182046;
+  --subtle-text: #a9b4e8;
+  --accent-text: #1a1400;
+  --mood-glow: color-mix(in srgb, var(--accent) 18%, transparent);
+  --game-green: #3ddc84;
+  --game-pink: #ff4fa3;
+  --game-blue: #4cc9f0;
+  --theme-background:
+    repeating-linear-gradient(0deg, rgba(255,255,255,.035) 0 2px, transparent 2px 4px),
+    linear-gradient(color-mix(in srgb, var(--game-blue) 7%, transparent) 2px, transparent 2px),
+    linear-gradient(90deg, color-mix(in srgb, var(--game-blue) 7%, transparent) 2px, transparent 2px);
+  --theme-background-size: auto, 32px 32px, 32px 32px;
+  position: relative;
+  image-rendering: pixelated;
+  background-color: var(--bg);
+  background-image: var(--theme-background);
+  background-size: var(--theme-background-size);
+  color: var(--text);
+  font-family: var(--font-body);
+}
+.experience-section[data-mood="achievement"] h2 { font-size: clamp(1.05rem, 2.4vw, 1.6rem); line-height: 1.6; letter-spacing: 0; color: var(--accent); text-shadow: 3px 3px 0 #000; }
+.experience-section[data-mood="achievement"] .game-hud { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; font-family: var(--font-head); font-size: 9px; line-height: 1.8; color: var(--game-green); text-shadow: 2px 2px 0 #000; }
+.experience-section[data-mood="achievement"] .game-hud span { padding: 6px 10px; border: 3px solid currentColor; background: #000a; }
+.experience-section[data-mood="achievement"] .game-blink { animation: game-blink 1s steps(2, jump-none) infinite; }
+@keyframes game-blink { 0% { opacity: 1; } 100% { opacity: 0; } }
+.experience-section[data-mood="achievement"] .game-quest { position: relative; padding: 18px 18px 18px 18px; background: var(--card-bg); border: 4px solid var(--border); box-shadow: 6px 6px 0 #000, inset 0 0 0 2px #0006; }
+.experience-section[data-mood="achievement"] .game-quest:hover { border-color: var(--accent); transform: translate(-2px, -2px); box-shadow: 8px 8px 0 #000; }
+.experience-section[data-mood="achievement"] .game-level { display: inline-block; margin-bottom: 10px; padding: 4px 8px; font-family: var(--font-head); font-size: 8px; line-height: 1.6; color: var(--accent-text); background: var(--accent); box-shadow: 3px 3px 0 #000; }
+.experience-section[data-mood="achievement"] .game-xp { height: 14px; margin-top: 12px; border: 3px solid #000; background: #05070f; }
+.experience-section[data-mood="achievement"] .game-xp > i { display: block; height: 100%; width: var(--xp, 100%); background: repeating-linear-gradient(90deg, var(--game-green) 0 8px, #1f9d5a 8px 10px); transform-origin: left; animation: game-xp 2.4s steps(14, end) both; animation-timeline: view(); animation-range: entry 10% entry 90%; }
+@keyframes game-xp { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.experience-section[data-mood="achievement"] .game-badge { border: 3px solid var(--game-pink) !important; border-radius: 0 !important; background: #1a0f2e !important; color: var(--text) !important; box-shadow: 3px 3px 0 #000; font-size: 11px; }
+.experience-section[data-mood="achievement"] .game-unlock { font-family: var(--font-head); font-size: 9px; line-height: 1.8; color: var(--game-pink); text-shadow: 2px 2px 0 #000; }
+.experience-section[data-mood="achievement"] ol > div:first-child { background: repeating-linear-gradient(0deg, var(--border) 0 6px, transparent 6px 12px) !important; width: 4px !important; }
+.experience-section[data-mood="achievement"] .absolute.rounded-full { border-radius: 0 !important; background: var(--accent) !important; border-color: #000 !important; }
+/* drifting 8-bit coins */
+.game-coin { position: absolute; bottom: -20px; width: 14px; height: 14px; background: var(--accent); border: 3px solid #000; box-shadow: inset -3px -3px 0 #c9a100; animation: game-rise var(--t, 14s) linear var(--d, 0s) infinite; opacity: 0; pointer-events: none; }
+@keyframes game-rise { 0% { transform: translateY(0) rotate(0); opacity: 0; } 10% { opacity: .9; } 90% { opacity: .9; } 100% { transform: translateY(-110vh) rotate(180deg); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .game-coin, .experience-section[data-mood="achievement"] .game-blink, .experience-section[data-mood="achievement"] .game-xp > i { animation: none; opacity: .5; } }
+
+.contact-wave {
+  transform-box: view-box;
+  transform-origin: 20px 46px;
+  animation: contact-wave 4.8s ease-in-out infinite;
+}
+@keyframes contact-wave {
+  0%, 62%, 100% { transform: rotate(0deg); }
+  66% { transform: rotate(-18deg); }
+  70% { transform: rotate(9deg); }
+  74% { transform: rotate(-16deg); }
+  78% { transform: rotate(6deg); }
+}
+
+/* ---- Prishtina portrait ---- */
+.portrait-glow {
+  position: relative;
+  isolation: isolate;
+  width: min(100%, 24rem);
+}
+.portrait-glow::before {
+  position: absolute;
+  z-index: -1;
+  inset: -1.6rem;
+  border-radius: 0.25rem;
+  background: linear-gradient(135deg, rgb(255 190 45 / 75%), transparent 55%, rgb(255 215 95 / 62%));
+  filter: blur(1.6rem);
+  opacity: 0.6;
+  content: "";
+}
+.portrait-frame {
+  position: relative;
+  overflow: hidden;
+  margin: 0;
+  aspect-ratio: 9 / 11;
+  border: 1px solid rgb(255 205 70 / 40%);
+  border-radius: 0.25rem;
+  background: #101114;
+  box-shadow: 0 0 40px -10px rgb(255 195 45 / 60%);
+}
+.portrait-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.portrait-frame::before,
+.portrait-frame::after {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  pointer-events: none;
+  content: "";
+}
+.portrait-frame::before {
+  inset: -24% 0 auto;
+  height: 24%;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgb(255 42 77 / 8%) 20%,
+    rgb(255 42 77 / 45%) 42%,
+    rgb(255 42 77 / 85%) 48%,
+    rgb(255 42 77 / 100%) 50%,
+    rgb(255 42 77 / 85%) 52%,
+    rgb(255 42 77 / 45%) 58%,
+    rgb(255 42 77 / 8%) 80%,
+    transparent
+  );
+  filter: blur(12px);
+  animation: portrait-scan 6.5s ease-in-out infinite;
+}
+.portrait-frame::after {
+  background-image:
+    linear-gradient(to right, rgb(255 220 120 / 14%) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 220 120 / 14%) 1px, transparent 1px);
+  background-size: 64px 64px;
+  opacity: 0.08;
+}
+@keyframes portrait-scan {
+  0% { transform: translateY(0); opacity: 0.15; }
+  12% { opacity: 0.85; }
+  22% { opacity: 1; }
+  48% { opacity: 0.4; }
+  52% { opacity: 1; }
+  78% { opacity: 0.65; }
+  88% { opacity: 1; }
+  100% { transform: translateY(517%); opacity: 0.15; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .contact-wave {
+    animation: none;
+  }
+  .portrait-glow::before {
+    animation: none;
+    opacity: 0.35;
+  }
+  .portrait-frame::before {
+    display: none;
+  }
+  .portrait-frame::after {
+    opacity: 0.08;
   }
 }

@@ -1,43 +1,162 @@
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useCallback, useEffect, useRef, useState, type RefObject } from "react";
 import { MOOD_LABEL, useMood } from "@/components/aq/mood-provider";
 
+type Who = "lynx" | "eagle";
+
+const clamp01 = (n: number) => Math.min(1, Math.max(0, n));
+const smooth = (t: number) => t * t * (3 - 2 * t);
+const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
+
 /**
- * A Balkan lynx and golden eagle that glide with scrolling, lean toward the
- * pointer, and enter a neon standoff in the blockchain mood. Tapping either
- * character cycles the page mood and triggers a hop.
+ * One lynx and one golden eagle for the whole page. They glide along the sides while
+ * you scroll, lean toward the pointer, and when the "Three pillars" section arrives
+ * they walk to the pillar capitals (markers: data-perch / data-perch-base in
+ * services.tsx), stand there, then descend to the bases as you scroll past.
+ * Tapping either one cycles the page theme.
+ *
+ * Motion is driven by a single rAF loop writing transforms directly to the DOM
+ * (no React state per frame), with frame-rate independent easing. The loop sleeps
+ * when nothing is moving.
  */
 export function Companions() {
-  const { currentMood, cycleMood } = useMood();
-  const [progress, setProgress] = useState(0);
-  const [tilt, setTilt] = useState({ x: 0, y: 0 });
-  const [hop, setHop] = useState<"lynx" | "eagle" | null>(null);
+  const { cycleMood } = useMood();
+  const [hop, setHop] = useState<Who | null>(null);
   const [toast, setToast] = useState<string | null>(null);
-  const frame = useRef(0);
   const toastTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
 
-  useEffect(() => {
-    const onScroll = () => {
-      cancelAnimationFrame(frame.current);
-      frame.current = requestAnimationFrame(() => {
-        const max = document.documentElement.scrollHeight - window.innerHeight;
-        setProgress(max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0);
-      });
-    };
-    const onMove = (e: PointerEvent) => {
-      setTilt({ x: e.clientX / window.innerWidth - 0.5, y: e.clientY / window.innerHeight - 0.5 });
-    };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("pointermove", onMove, { passive: true });
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("pointermove", onMove);
-      cancelAnimationFrame(frame.current);
-      clearTimeout(toastTimer.current);
-    };
+  const wrapRefs = { lynx: useRef<HTMLDivElement>(null), eagle: useRef<HTMLDivElement>(null) };
+  const leanRefs = { lynx: useRef<HTMLButtonElement>(null), eagle: useRef<HTMLButtonElement>(null) };
+
+  const sim = useRef({
+    raf: 0,
+    last: 0,
+    scrollY: -1,
+    ready: false,
+    pillarW: 0,
+    base: { lynx: { x: 0, y: 0 }, eagle: { x: 0, y: 0 } },
+    tilt: { x: 0, y: 0 },
+    tiltTarget: { x: 0, y: 0 },
+  });
+
+  const tick = useCallback((now: number) => {
+    const s = sim.current;
+    s.raf = 0;
+    const dt = Math.min(0.05, s.last ? (now - s.last) / 1000 : 1 / 60);
+    s.last = now;
+
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    const compact = vw < 1024; // bottom-corner perches instead of side rails
+    const stacked = vw < 768; // pillars stack in one column
+    const max = document.documentElement.scrollHeight - vh;
+    const p = max > 0 ? clamp01(window.scrollY / max) : 0;
+
+    // How engaged the pillars section is (0 = away, 1 = standing on capitals) and how far down the shafts we are.
+    let wTarget = 0;
+    let descend = 0;
+    const pillars = document.querySelector<HTMLElement>("[data-pillars]");
+    if (pillars) {
+      const r = pillars.getBoundingClientRect();
+      const enter = clamp01((vh * 0.9 - r.top) / (vh * 0.3));
+      const exit = clamp01((r.bottom - vh * 0.1) / (vh * 0.3));
+      wTarget = smooth(Math.min(enter, exit));
+      descend = smooth(clamp01((vh * 0.3 - r.top) / (r.height * 0.6)));
+    }
+
+    const ease = (rate: number) => (reduced || !s.ready ? 1 : 1 - Math.exp(-dt * rate));
+    s.pillarW += (wTarget - s.pillarW) * ease(5);
+    s.tilt.x += (s.tiltTarget.x - s.tilt.x) * ease(8);
+    s.tilt.y += (s.tiltTarget.y - s.tilt.y) * ease(8);
+
+    let moving = Math.abs(wTarget - s.pillarW) > 0.002 || Math.abs(s.tiltTarget.x - s.tilt.x) > 0.001 || Math.abs(s.tiltTarget.y - s.tilt.y) > 0.001;
+
+    (["lynx", "eagle"] as Who[]).forEach((who) => {
+      const wrap = wrapRefs[who].current;
+      const lean = leanRefs[who].current;
+      if (!wrap || !lean) return;
+      const w = wrap.offsetWidth;
+      const h = wrap.offsetHeight;
+
+      // Side / corner resting position
+      let bx: number;
+      let by: number;
+      if (compact) {
+        bx = who === "lynx" ? 8 : vw - w - 8;
+        by = vh - h - 14;
+      } else {
+        bx = who === "lynx" ? 20 : vw - w - 20;
+        by = vh * ((who === "lynx" ? 0.52 : 0.34) + 0.22 * p) - h / 2;
+      }
+      const b = s.base[who];
+      if (!s.ready) {
+        b.x = bx;
+        b.y = by;
+      }
+      const k = ease(6);
+      b.x += (bx - b.x) * k;
+      b.y += (by - b.y) * k;
+      if (Math.abs(bx - b.x) > 0.1 || Math.abs(by - b.y) > 0.1) moving = true;
+
+      // Pillar perch (rigidly attached to the page so it never slips while scrolling)
+      let x = b.x;
+      let y = b.y;
+      const key = who === "lynx" ? "lynx" : stacked ? "eagle-m" : "eagle";
+      const cap = document.querySelector<HTMLElement>(`[data-perch="${key}"]`);
+      const base = document.querySelector<HTMLElement>(`[data-perch-base="${key}"]`);
+      if (cap && base && s.pillarW > 0.001) {
+        const cr = cap.getBoundingClientRect();
+        const br = base.getBoundingClientRect();
+        const px = cr.left - w / 2;
+        const py = lerp(cr.top, br.top, descend) - h + 6;
+        x = lerp(b.x, px, s.pillarW);
+        y = lerp(b.y, py, s.pillarW);
+      }
+
+      wrap.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0)`;
+      wrap.style.opacity = "1";
+      const lx = who === "lynx" ? s.tilt.x : -s.tilt.x;
+      lean.style.transform = reduced ? "" : `perspective(600px) rotateY(${(lx * 14).toFixed(2)}deg) rotateX(${(-s.tilt.y * 6).toFixed(2)}deg)`;
+    });
+
+    s.ready = true;
+    const scrolled = s.scrollY !== window.scrollY;
+    s.scrollY = window.scrollY;
+    if (moving || scrolled) s.raf = requestAnimationFrame(tick);
+    else s.last = 0;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const tap = (who: "lynx" | "eagle") => {
+  useEffect(() => {
+    const kick = () => {
+      if (!sim.current.raf) sim.current.raf = requestAnimationFrame(tick);
+    };
+    const onMove = (e: PointerEvent) => {
+      if (e.pointerType === "touch") return;
+      sim.current.tiltTarget = { x: e.clientX / window.innerWidth - 0.5, y: e.clientY / window.innerHeight - 0.5 };
+      kick();
+    };
+    kick();
+    window.addEventListener("scroll", kick, { passive: true });
+    window.addEventListener("resize", kick);
+    window.addEventListener("load", kick);
+    window.addEventListener("pointermove", onMove, { passive: true });
+    const settle = setTimeout(kick, 600); // images/fonts can shift the pillar markers after first paint
+    const s = sim.current;
+    return () => {
+      window.removeEventListener("scroll", kick);
+      window.removeEventListener("resize", kick);
+      window.removeEventListener("load", kick);
+      window.removeEventListener("pointermove", onMove);
+      clearTimeout(settle);
+      clearTimeout(toastTimer.current);
+      if (s.raf) cancelAnimationFrame(s.raf);
+      s.raf = 0;
+      s.last = 0;
+    };
+  }, [tick]);
+
+  const tap = (who: Who) => {
     const m = cycleMood();
     setHop(null);
     requestAnimationFrame(() => setHop(who));
@@ -46,122 +165,80 @@ export function Companions() {
     toastTimer.current = setTimeout(() => setToast(null), 1600);
   };
 
-  const top = 52 + progress * 22;
-
   return (
-    <>
-      <div className="aq-companions pointer-events-none fixed inset-0 z-30 hidden lg:block" aria-live="polite">
-        <Character
-          who="lynx"
-          alt="Lynx — tap to change the page theme"
-          side="left"
-          top={top}
-          tilt={tilt}
-          hop={hop === "lynx"}
-          onTap={() => tap("lynx")}
-          onDone={() => setHop(null)}
-        />
-        <Character
-          who="eagle"
-          alt="Eagle — tap to change the page theme"
-          side="right"
-          top={top - 18}
-          tilt={tilt}
-          hop={hop === "eagle"}
-          onTap={() => tap("eagle")}
-          onDone={() => setHop(null)}
-        />
-        {toast && (
-          <div className="absolute bottom-6 left-1/2 -translate-x-1/2 rounded-full border border-border bg-card/90 px-4 py-2 text-sm font-medium text-foreground shadow-lg backdrop-blur animate-slide-up">
-            {toast}
-          </div>
-        )}
-      </div>
-      {/* Phones/tablets: compact tap target so the theme cycle still works */}
-      <button
-        type="button"
-        onClick={() => tap("lynx")}
-        className="fixed bottom-4 right-4 z-40 flex items-center gap-2 rounded-full border border-border bg-card/90 py-1 pl-1 pr-3 text-xs font-medium text-foreground shadow-lg backdrop-blur lg:hidden"
-        aria-label="Change page theme"
-      >
-        <span className="flex size-9 items-center justify-center rounded-full bg-secondary">
-          <LynxArtwork className="companion-art size-7" />
-        </span>
-        {MOOD_LABEL[currentMood]}
-      </button>
-    </>
+    <div className="aq-companions pointer-events-none fixed inset-0 z-30" aria-live="polite">
+      <Character who="lynx" wrapRef={wrapRefs.lynx} leanRef={leanRefs.lynx} alt="Lynx — tap to change the page theme" hop={hop === "lynx"} onTap={() => tap("lynx")} onDone={() => setHop(null)} />
+      <Character who="eagle" wrapRef={wrapRefs.eagle} leanRef={leanRefs.eagle} alt="Eagle — tap to change the page theme" hop={hop === "eagle"} onTap={() => tap("eagle")} onDone={() => setHop(null)} />
+      {toast && (
+        <div className="absolute bottom-6 left-1/2 -translate-x-1/2 rounded-full border border-border bg-card/90 px-4 py-2 text-sm font-medium text-foreground shadow-lg backdrop-blur animate-slide-up">
+          {toast}
+        </div>
+      )}
+    </div>
   );
 }
 
 function Character(props: {
-  who: "lynx" | "eagle";
+  who: Who;
   alt: string;
-  side: "left" | "right";
-  top: number;
-  tilt: { x: number; y: number };
+  wrapRef: RefObject<HTMLDivElement | null>;
+  leanRef: RefObject<HTMLButtonElement | null>;
   hop: boolean;
   onTap: () => void;
   onDone: () => void;
 }) {
-  const { who, alt, side, top, tilt, hop, onTap, onDone } = props;
+  const { who, alt, wrapRef, leanRef, hop, onTap, onDone } = props;
   const [hover, setHover] = useState(false);
   const [rings, setRings] = useState<number[]>([]);
-  const lean = side === "left" ? tilt.x : -tilt.x;
-  const style: CSSProperties = {
-    top: `${top}vh`,
-    [side]: "1.25rem",
-    transform: `translateY(-50%) perspective(600px) rotateY(${lean * 14}deg) rotateX(${-tilt.y * 6}deg)`,
-  };
+  const glow = `drop-shadow(0 18px 24px var(--companion-shadow)) drop-shadow(0 0 ${hover ? 22 : 0}px var(--brand))`;
   return (
-    <button
-      type="button"
-      aria-label={alt}
-      title="Tap to change the theme"
-      data-mascot={who}
-      data-companion={who}
-      onClick={() => { setRings((r) => [...r, Date.now()]); onTap(); }}
-      onMouseEnter={() => setHover(true)}
-      onMouseLeave={() => setHover(false)}
-      className="pointer-events-auto absolute cursor-pointer transition-[top,transform] duration-700 ease-out focus-visible:outline-none"
-      style={style}
-    >
-      <span className="relative block">
-        {rings.map((id) => (
-          <span
-            key={id}
-            onAnimationEnd={() => setRings((r) => r.filter((x) => x !== id))}
-            className="char-ring absolute inset-0 m-auto size-28 rounded-full border-2 border-brand"
-          />
-        ))}
-        <span className={who === "eagle" ? "char-bob block" : "block"}>
-          <span className={hop ? "char-hop block" : "block"} onAnimationEnd={(e) => e.target === e.currentTarget && onDone()}>
-            {who === "eagle" ? (
-              <EagleArtwork
-                className="companion-art char-wing w-32 select-none transition-[filter,scale] duration-300 2xl:w-40"
-                style={{
-                  scale: hover ? "1.08" : "1",
-                  filter: `drop-shadow(0 18px 24px var(--companion-shadow)) drop-shadow(0 0 ${hover ? 22 : 0}px var(--brand))`,
-                }}
-              />
-            ) : (
-              <LynxArtwork
-                className="companion-art char-breathe w-24 select-none transition-[filter,scale] duration-300 2xl:w-28"
-                style={{
-                  scale: hover ? "1.08" : "1",
-                  filter: `drop-shadow(0 18px 24px var(--companion-shadow)) drop-shadow(0 0 ${hover ? 22 : 0}px var(--brand))`,
-                }}
-              />
-            )}
+    <div ref={wrapRef} className="fixed top-0 left-0 will-change-transform" style={{ opacity: 0 }}>
+      <button
+        ref={leanRef}
+        type="button"
+        aria-label={alt}
+        title="Tap to change the theme"
+        data-mascot={who}
+        data-companion={who}
+        onClick={() => {
+          setRings((r) => [...r, Date.now()]);
+          onTap();
+        }}
+        onMouseEnter={() => setHover(true)}
+        onMouseLeave={() => setHover(false)}
+        className="pointer-events-auto block cursor-pointer focus-visible:outline-none"
+      >
+        <span className="relative block">
+          {rings.map((id) => (
+            <span
+              key={id}
+              onAnimationEnd={() => setRings((r) => r.filter((x) => x !== id))}
+              className="char-ring absolute inset-0 m-auto size-16 rounded-full border-2 border-brand md:size-28"
+            />
+          ))}
+          <span className={who === "eagle" ? "char-bob block" : "block"}>
+            <span className={hop ? "char-hop block" : "block"} onAnimationEnd={(e) => e.target === e.currentTarget && onDone()}>
+              {who === "eagle" ? (
+                <EagleArtwork
+                  className="companion-art char-wing w-16 select-none transition-[filter,scale] duration-300 md:w-24 lg:w-32 2xl:w-40"
+                  style={{ scale: hover ? "1.08" : "1", filter: glow }}
+                />
+              ) : (
+                <LynxArtwork
+                  className="companion-art char-breathe w-14 select-none transition-[filter,scale] duration-300 md:w-20 lg:w-24 2xl:w-28"
+                  style={{ scale: hover ? "1.08" : "1", filter: glow }}
+                />
+              )}
+            </span>
           </span>
+          <span className="absolute -bottom-1 left-1/2 h-2 w-3/4 -translate-x-1/2 rounded-full bg-foreground/20 blur-md" aria-hidden />
         </span>
-        <span
-          className="absolute -bottom-1 left-1/2 h-3 w-3/4 -translate-x-1/2 rounded-full bg-foreground/20 blur-md"
-          aria-hidden
-        />
-      </span>
-    </button>
+      </button>
+    </div>
   );
 }
+
+import type { CSSProperties } from "react";
 
 export function LynxArtwork({
   className,

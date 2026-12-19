@@ -12,9 +12,9 @@ import { cn } from "@/lib/utils"
 import { AnimatedCounter } from "@/components/aq/animated-counter"
 
 const courseIcons = [
-  { icon: BookOpen, color: "text-brand" },
-  { icon: Users, color: "text-primary" },
-  { icon: Award, color: "text-foreground" },
+  { icon: BookOpen, color: "text-brand", note: "Get Certified" },
+  { icon: Users, color: "text-primary", note: "Build FinTech" },
+  { icon: Award, color: "text-foreground", note: "Build Infrastructure" },
 ]
 
 export function Academy() {
@@ -117,19 +117,19 @@ export function Academy() {
               >
                 Course bundles
               </TextReveal>
-              <div className="mt-5 divide-y divide-border">
+              <RevealGroup className="mt-6 flex flex-col gap-6" stagger={0.08}>
                 {bundles.map((bundle, i) => (
                   <RevealItem key={bundle.name} delay={i * 0.05} variant="slide-left" y={10}>
                     <motion.div
-                      whileHover={{ x: 4 }}
+                      whileHover={{ x: 4, y: -2 }}
                       transition={{ type: "spring", stiffness: 400, damping: 17 }}
-                      className="flex flex-wrap items-center justify-between gap-4 py-3.5 first:pt-0 last:pb-0 group"
+                      className="flex flex-wrap items-center justify-between gap-4 rounded-lg border border-border/80 bg-background/50 p-4 transition-colors hover:border-foreground/25 hover:bg-background group"
                     >
                       <div>
                         <p className="text-sm font-medium text-foreground group-hover:text-brand transition-colors">
                           {bundle.name}
                         </p>
-                        <p className="font-mono text-xs text-muted-foreground">{bundle.savings}</p>
+                        <p className="mt-1 font-mono text-xs text-muted-foreground">{bundle.savings}</p>
                       </div>
                       <div className="flex items-baseline gap-2.5">
                         <span className="font-mono text-xs text-muted-foreground line-through transition-opacity group-hover:opacity-50">
@@ -147,7 +147,7 @@ export function Academy() {
                     </motion.div>
                   </RevealItem>
                 ))}
-              </div>
+              </RevealGroup>
             </div>
           </Reveal>
 
@@ -264,19 +264,37 @@ function CourseCard({
   iconConfig,
 }: {
   course: (typeof courses)[0]
-  iconConfig: { icon: React.ElementType; color: string }
+  iconConfig: { icon: React.ElementType; color: string; note: string }
 }) {
   const Icon = iconConfig.icon
 
   return (
     <motion.article
-      className="course-card group relative flex h-full flex-col justify-between border border-border p-7 transition-all duration-300 hover:border-foreground/25 hover:shadow-xl hover:shadow-brand/5"
+      className="course-card group relative flex h-full flex-col justify-between overflow-hidden border border-border p-7 transition-all duration-300 hover:border-foreground/25 hover:shadow-xl hover:shadow-brand/5"
       whileHover={{
         y: -8,
         boxShadow: "var(--course-hover-shadow)",
       }}
       transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
     >
+      {/* Bottom-right notebook pull-up on hover */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute bottom-3 right-3 z-20 translate-y-10 rotate-6 scale-95 opacity-0 transition-all duration-500 ease-out group-hover:translate-y-0 group-hover:rotate-0 group-hover:scale-100 group-hover:opacity-100"
+      >
+        <div className="relative rounded-tl-xl border border-amber-900/20 bg-[#fffaf0] px-3 py-2 text-[#30291f] shadow-lg">
+          <div className="mb-1 flex items-center gap-1.5">
+            <span className="size-1.5 rounded-full bg-brand" />
+            <span className="font-mono text-[10px] uppercase tracking-wider text-amber-800/70">
+              Lab Note
+            </span>
+          </div>
+          <p className="font-mono text-xs font-semibold tracking-tight text-[#30291f]">
+            {iconConfig.note} →
+          </p>
+          <div className="mt-1.5 h-0.5 w-full bg-sky-700/20" />
+        </div>
+      </div>
       <div className="relative z-10">
         <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
@@ -328,7 +346,7 @@ function CourseCard({
         </ul>
       </div>
 
-      <div className="mt-7 flex items-baseline justify-between border-t border-border pt-5 relative z-10">
+      <div className="relative z-10 mt-7 flex flex-col items-start gap-2 border-t border-border pt-5">
         <div>
           <p className="text-2xl font-medium tracking-tight text-foreground">
             {course.price}

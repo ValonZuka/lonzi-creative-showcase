@@ -3,6 +3,10 @@ import type { ReactNode } from "react"
 import { motion, useReducedMotion } from "motion/react"
 import { cn } from "@/lib/utils"
 
+/** Global pacing knob: >1 slows every entrance animation (durations, delays, staggers). */
+export const MOTION_SLOWDOWN = 1.6
+const IN_VIEW = { once: true, margin: "0px 0px -14% 0px" } as const
+
 type RevealProps = {
   children: ReactNode
   className?: string
@@ -12,7 +16,6 @@ type RevealProps = {
   ease?: [number, number, number, number]
   as?: "div" | "span"
   variant?: "fade-up" | "fade-in" | "slide-up" | "scale-up" | "slide-left" | "slide-right"
-  viewportMargin?: string
 }
 
 /**
@@ -24,11 +27,10 @@ export function Reveal({
   className,
   delay = 0,
   y = 18,
-  duration = 0.7,
-  ease = [0.16, 1, 0.3, 1],
+  duration = 0.9,
+  ease = [0.22, 1, 0.36, 1],
   as: Component = "div",
   variant = "fade-up",
-  viewportMargin = "-80px",
 }: RevealProps) {
   const reduced = useReducedMotion()
 
@@ -51,9 +53,9 @@ export function Reveal({
     <motion.div
       className={cn(className)}
       initial={initial}
-      animate={animate}
-      viewport={{ once: true, margin: viewportMargin }}
-      transition={{ duration, delay, ease }}
+      whileInView={animate}
+      viewport={IN_VIEW}
+      transition={{ duration: duration * MOTION_SLOWDOWN, delay: delay * MOTION_SLOWDOWN, ease }}
     >
       {children}
     </motion.div>
@@ -86,10 +88,10 @@ export function RevealGroup({
       className={cn(className)}
       initial="hidden"
       whileInView="visible"
-      viewport={{ once: true, margin: "-80px" }}
+      viewport={IN_VIEW}
       variants={{
         hidden: {},
-        visible: { transition: { staggerChildren: stagger, delayChildren } },
+        visible: { transition: { staggerChildren: stagger * MOTION_SLOWDOWN, delayChildren: delayChildren * MOTION_SLOWDOWN } },
       }}
     >
       {children}
@@ -195,14 +197,14 @@ export function TextReveal({
       <motion.span
         variants={{
           hidden: {},
-          visible: { transition: { staggerChildren: stagger, delayChildren: delay } },
+          visible: { transition: { staggerChildren: stagger * MOTION_SLOWDOWN, delayChildren: delay * MOTION_SLOWDOWN } },
         }}
         initial="hidden"
         whileInView="visible"
-        viewport={{ once: true, margin: "-50px" }}
+        viewport={IN_VIEW}
       >
         {parts.map((part, i) => (
-          <motion.span key={i} variants={variants[variant]} transition={{ duration, ease: [0.16, 1, 0.3, 1] }}>
+          <motion.span key={i} variants={variants[variant]} transition={{ duration: duration * MOTION_SLOWDOWN, ease: [0.22, 1, 0.36, 1] }}>
             {part}
           </motion.span>
         ))}

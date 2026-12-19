@@ -1,5 +1,6 @@
 import { Container, Section } from "@/components/aq/layout";
 
+import { useState } from "react"
 import { motion, useReducedMotion } from "motion/react"
 import { Reveal, RevealGroup, RevealItem, TextReveal } from "@/components/aq/reveal"
 import { brand } from "@/lib/brand"
@@ -44,95 +45,76 @@ export function About() {
       </div>
 
       <Container>
-        <Reveal variant="fade-up">
-          <TextReveal
-            split="words"
-            stagger={0.05}
-            duration={0.5}
-            as="p"
-            className="font-mono text-xs tracking-[0.18em] text-muted-foreground uppercase"
-          >
-            About {brand.name}
-          </TextReveal>
-        </Reveal>
-
-        <Reveal delay={0.06} variant="slide-up" duration={0.8}>
-          <p className="mt-6 max-w-3xl text-balance text-3xl font-medium leading-[1.15] tracking-tight text-foreground md:text-5xl">
-            Engineering-first software studio and tech academy built in Prishtina.
-          </p>
-        </Reveal>
-
-        <div className="mt-14 grid grid-cols-1 gap-12 lg:grid-cols-[0.62fr_0.38fr] lg:gap-20">
-          <Reveal delay={0.1} variant="fade-up">
-            <div className="max-w-2xl space-y-5 text-pretty text-[15px] leading-relaxed text-muted-foreground md:text-base">
-              <motion.p
-                initial={{ opacity: 0, y: 10 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-              >
-                Led by <span className="text-foreground">{brand.founder.name}</span> (
-                {brand.founder.currentRole} &amp; Master&apos;s student in Software and Computer
-                Engineering at UBT), {brand.name} brings practical production engineering to local
-                businesses and aspiring developers alike.
-              </motion.p>
-              <motion.p
-                initial={{ opacity: 0, y: 10 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: 0.1 }}
-              >
-                On the studio side, we have shipped 20+ websites and custom software systems for
-                local companies — from construction and clinics to barbershops, restaurants, and
-                legal consultancies.
-              </motion.p>
-              <motion.p
-                initial={{ opacity: 0, y: 10 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: 0.2 }}
-              >
-                On the academy side, we teach only what we build in production: practical
-                Blockchain, FinTech, and AWS Cloud cohorts with live browser labs, real testnet
-                and mainnet deployments, and verifiable on-chain credentials.
-              </motion.p>
-            </div>
-          </Reveal>
-
-          <Reveal delay={0.16} variant="fade-up">
-            <div className="flex flex-col gap-5 border-l border-border pl-7">
+        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
+          <div>
+            <Reveal variant="fade-up">
               <TextReveal
                 split="words"
-                stagger={0.04}
-                duration={0.4}
+                stagger={0.05}
+                duration={0.5}
                 as="p"
                 className="font-mono text-xs tracking-[0.18em] text-muted-foreground uppercase"
               >
-                Core stack &amp; focus
+                About {brand.name}
               </TextReveal>
-              <ul className="flex flex-col gap-3.5 text-sm leading-relaxed text-foreground">
-                {stackItems.map((item, i) => (
-                  <RevealItem key={item.text} delay={i * 0.06} variant="slide-left" y={10}>
-                    <motion.li
-                      whileHover={{ x: 4 }}
-                      transition={{ type: "spring", stiffness: 400, damping: 17 }}
-                      className="group flex items-center gap-3"
-                    >
-                      <motion.span
-                        className="size-8 flex items-center justify-center rounded-lg bg-brand/10 text-brand group-hover:bg-brand group-hover:text-brand-foreground transition-colors"
-                      >
-                        {item.icon === "code" && <CodeIcon className="size-4" />}
-                        {item.icon === "cloud" && <CloudIcon className="size-4" />}
-                        {item.icon === "shield" && <ShieldIcon className="size-4" />}
-                        {item.icon === "cpu" && <CpuIcon className="size-4" />}
-                      </motion.span>
-                      <span>{item.text}</span>
-                    </motion.li>
-                  </RevealItem>
-                ))}
-              </ul>
-            </div>
-          </Reveal>
+            </Reveal>
+
+            <Reveal delay={0.06} variant="slide-up" duration={0.8}>
+              <p className="mt-6 max-w-3xl text-balance text-3xl font-medium leading-[1.15] tracking-tight text-foreground md:text-5xl">
+                Engineering-first software studio and tech academy built in Prishtina.
+              </p>
+            </Reveal>
+
+            <Reveal delay={0.1} variant="fade-up">
+              <div className="mt-8 max-w-2xl space-y-5 text-pretty text-[15px] leading-relaxed text-muted-foreground md:text-base">
+                <p>
+                  Led by <span className="text-foreground">{brand.founder.name}</span> (
+                  {brand.founder.currentRole} &amp; Master&apos;s student in Software and Computer
+                  Engineering at UBT), {brand.name} brings practical production engineering to local
+                  businesses and aspiring developers alike.
+                </p>
+                <p>
+                  On the studio side, we have shipped 20+ websites and custom software systems for
+                  local companies — from construction and clinics to barbershops, restaurants, and
+                  legal consultancies.
+                </p>
+                <p>
+                  On the academy side, we teach only what we build in production: practical
+                  Blockchain, FinTech, and AWS Cloud cohorts with live browser labs, real testnet
+                  and mainnet deployments, and verifiable on-chain credentials.
+                </p>
+              </div>
+            </Reveal>
+          </div>
+
+          <PrishtinaPhoto />
         </div>
+
+        <Reveal delay={0.1} variant="fade-up" className="mt-16">
+          <div className="border-t border-border pt-8">
+            <p className="font-mono text-xs tracking-[0.18em] text-muted-foreground uppercase">
+              Core stack &amp; focus
+            </p>
+            <ul className="mt-5 grid grid-cols-1 gap-x-10 gap-y-4 text-sm leading-relaxed text-foreground md:grid-cols-2">
+              {stackItems.map((item) => (
+                <motion.li
+                  key={item.text}
+                  whileHover={{ x: 4 }}
+                  transition={{ type: "spring", stiffness: 300, damping: 22 }}
+                  className="group flex items-center gap-3"
+                >
+                  <span className="flex size-8 items-center justify-center rounded-lg bg-brand/10 text-brand transition-colors group-hover:bg-brand group-hover:text-brand-foreground">
+                    {item.icon === "code" && <CodeIcon className="size-4" />}
+                    {item.icon === "cloud" && <CloudIcon className="size-4" />}
+                    {item.icon === "shield" && <ShieldIcon className="size-4" />}
+                    {item.icon === "cpu" && <CpuIcon className="size-4" />}
+                  </span>
+                  <span>{item.text}</span>
+                </motion.li>
+              ))}
+            </ul>
+          </div>
+        </Reveal>
 
         {/* Values section */}
         <RevealGroup className="mt-20 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4" stagger={0.08}>
@@ -163,6 +145,84 @@ export function About() {
         </Reveal>
       </Container>
     </Section>
+  )
+}
+
+/**
+ * Prishtina photo: revealed top-to-bottom (clip-path wipe + slow settle zoom) with a
+ * scanning accent line. Drop the file at public/images/prishtina.jpg; if it is missing
+ * the block falls back to a drawn skyline so the layout never breaks.
+ */
+function PrishtinaPhoto() {
+  const reduced = useReducedMotion()
+  const [failed, setFailed] = useState(false)
+  const wipe = reduced
+    ? {}
+    : {
+        initial: { clipPath: "inset(0 0 100% 0)" },
+        whileInView: { clipPath: "inset(0 0 0% 0)" },
+        viewport: { once: true, margin: "0px 0px -15% 0px" },
+        transition: { duration: 2.2, ease: [0.22, 1, 0.36, 1] as [number, number, number, number], delay: 0.2 },
+      }
+  const settle = reduced
+    ? {}
+    : {
+        initial: { scale: 1.18 },
+        whileInView: { scale: 1 },
+        viewport: { once: true },
+        transition: { duration: 3, ease: [0.22, 1, 0.36, 1] as [number, number, number, number], delay: 0.2 },
+      }
+  return (
+    <figure className="portrait-glow mx-auto">
+      <motion.div {...wipe} className="portrait-frame">
+        <motion.div
+          className="absolute inset-0"
+          {...settle}
+        >
+          {failed ? (
+            <SkylineFallback />
+          ) : (
+            <img
+              src="/images/prishtina.jpg"
+              alt="Aerial view of Prishtina, Kosovo"
+              width={1200}
+              height={1500}
+              loading="lazy"
+              decoding="async"
+              onError={() => setFailed(true)}
+              className="size-full object-cover"
+            />
+          )}
+        </motion.div>
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background/70 via-transparent to-transparent" />
+      </motion.div>
+      <figcaption className="mt-3 font-mono text-xs tracking-[0.18em] text-muted-foreground uppercase">
+        Prishtina, Kosovo — where we build
+      </figcaption>
+    </figure>
+  )
+}
+
+function SkylineFallback() {
+  return (
+    <svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMax slice" className="size-full" aria-hidden="true">
+      <defs>
+        <linearGradient id="aq-sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="var(--brand)" stopOpacity=".25" />
+          <stop offset="1" stopColor="var(--background)" stopOpacity="1" />
+        </linearGradient>
+      </defs>
+      <rect width="400" height="500" fill="url(#aq-sky)" />
+      <g fill="currentColor" className="text-foreground/25">
+        <rect x="20" y="330" width="46" height="170" />
+        <rect x="74" y="290" width="38" height="210" />
+        <rect x="120" y="350" width="60" height="150" />
+        <rect x="188" y="250" width="34" height="250" />
+        <rect x="230" y="320" width="52" height="180" />
+        <rect x="292" y="280" width="40" height="220" />
+        <rect x="340" y="340" width="50" height="160" />
+      </g>
+    </svg>
   )
 }
 

@@ -70,6 +70,61 @@ export function Contact() {
                 fastest way to reach me is a direct email — I read and respond to every message
                 myself.
               </p>
+
+              {/* Animated 2D Valon developer presence card */}
+              <motion.div
+                whileHover={reduced ? {} : { y: -3, scale: 1.01 }}
+                transition={{ type: "spring", stiffness: 360, damping: 20 }}
+                className="mt-7 max-w-sm overflow-hidden rounded-xl border border-border bg-card/80 p-4 backdrop-blur-xs"
+              >
+                <div className="flex items-center gap-4">
+                  <motion.div
+                    animate={reduced ? undefined : { y: [0, -3, 0] }}
+                    transition={{ duration: 3.2, repeat: Infinity, ease: "easeInOut" }}
+                    className="relative flex size-14 shrink-0 items-center justify-center rounded-xl border border-border bg-secondary/70"
+                    aria-hidden="true"
+                  >
+                    <svg viewBox="0 0 64 64" className="size-11 text-foreground" fill="none">
+                      {/* 2D minimalist developer portrait */}
+                      <circle cx="32" cy="24" r="11" stroke="currentColor" strokeWidth="2.5" fill="currentColor" fillOpacity="0.1" />
+                      <g className={reduced ? undefined : "contact-wave"}>
+                        <path d="M20 46 14 35v-6m0 4-4-3m4 3 4-4" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+                      </g>
+                      {/* Glasses */}
+                      <rect x="23" y="21" width="7" height="5" rx="1.5" stroke="currentColor" strokeWidth="2" />
+                      <rect x="34" y="21" width="7" height="5" rx="1.5" stroke="currentColor" strokeWidth="2" />
+                      <path d="M30 23.5h4" stroke="currentColor" strokeWidth="2" />
+                      {/* Shoulders & laptop */}
+                      <path d="M16 50c2-9 9-13 16-13s14 4 16 13" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
+                      <rect x="20" y="45" width="24" height="10" rx="2" fill="currentColor" fillOpacity="0.15" stroke="currentColor" strokeWidth="2" />
+                      <circle cx="32" cy="50" r="1.5" fill="currentColor" />
+                    </svg>
+                    <span className="absolute -top-1 -right-1 flex size-3">
+                      <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-500/70" />
+                      <span className="relative inline-flex size-3 rounded-full border-2 border-card bg-emerald-500" />
+                    </span>
+                  </motion.div>
+
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-center justify-between gap-2">
+                      <p className="text-sm font-medium text-foreground">{brand.founder.name}</p>
+                      <span className="font-mono text-[10px] uppercase tracking-wider text-emerald-500">
+                        Online
+                      </span>
+                    </div>
+                    <p className="mt-0.5 truncate font-mono text-[11px] text-muted-foreground">
+                      &gt; ready_to_build --stack=cloud,web3
+                      <motion.span
+                        animate={reduced ? undefined : { opacity: [1, 0, 1] }}
+                        transition={{ duration: 1, repeat: Infinity }}
+                        className="ml-0.5 inline-block text-brand"
+                      >
+                        _
+                      </motion.span>
+                    </p>
+                  </div>
+                </div>
+              </motion.div>
             </div>
           </Reveal>
 
