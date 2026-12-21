@@ -1,8 +1,9 @@
 
 import Link from "@/components/aq/link"
-import { Mail } from "lucide-react"
+import { Mail, Phone } from "lucide-react"
 import { GithubIcon, LinkedinIcon } from "@/components/aq/icons"
 import { brand } from "@/lib/brand"
+import { BrandWordmark } from "@/components/aq/brand-wordmark"
 import { motion, useReducedMotion } from "motion/react"
 import { Reveal, RevealGroup, RevealItem } from "@/components/aq/reveal"
 import { Container, Section } from "@/components/aq/layout"
@@ -21,7 +22,7 @@ export function Footer() {
         <Reveal variant="fade-up">
           <div className="flex flex-col gap-2">
             <p className="text-sm font-medium text-foreground">
-              {brand.name} {brand.legalSuffix}
+              <BrandWordmark /> {brand.legalSuffix}
             </p>
             <p className="text-sm text-muted-foreground">{brand.tagline}</p>
             <motion.p
@@ -86,11 +87,26 @@ export function Footer() {
               <span className="hidden sm:inline">Email</span>
             </Link>
           </RevealItem>
+          <RevealItem variant="slide-up" y={10}>
+            <Link
+              href={brand.phoneHref}
+              className="group inline-flex items-center gap-1.5 transition-colors hover:text-foreground"
+            >
+              <motion.span
+                whileHover={{ scale: 1.1, rotate: reduced ? 0 : 6 }}
+                transition={{ type: "spring", stiffness: 400, damping: 17 }}
+                className="size-8 flex items-center justify-center rounded-lg bg-secondary/50 group-hover:bg-brand group-hover:text-brand-foreground transition-colors"
+              >
+                <Phone className="size-4" />
+              </motion.span>
+              <span className="hidden sm:inline">Call</span>
+            </Link>
+          </RevealItem>
         </RevealGroup>
 
         <Reveal variant="fade-up" delay={0.2}>
           <p className="text-sm text-muted-foreground text-right md:text-left">
-            © {new Date().getFullYear()} {brand.name} {brand.legalSuffix}
+            © {new Date().getFullYear()} <BrandWordmark /> {brand.legalSuffix}
           </p>
         </Reveal>
       </Container>

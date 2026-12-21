@@ -3,7 +3,6 @@ import { About } from "@/components/aq/about";
 import { Academy } from "@/components/aq/academy";
 import { Companions } from "@/components/aq/companions";
 import { Contact } from "@/components/aq/contact";
-import { CursorFollower, CursorGlow } from "@/components/aq/cursor-glow";
 import { Experience } from "@/components/aq/experience";
 import { Footer } from "@/components/aq/footer";
 import { Hero } from "@/components/aq/hero";
@@ -51,8 +50,6 @@ function Index() {
           <Contact />
         </main>
         <Footer />
-        <CursorGlow />
-        <CursorFollower />
       </MoodProvider>
     </ThemeProvider>
   );

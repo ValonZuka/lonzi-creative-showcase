@@ -51,17 +51,22 @@ export function Companions() {
     const stacked = vw < 768; // pillars stack in one column
     const max = document.documentElement.scrollHeight - vh;
     const p = max > 0 ? clamp01(window.scrollY / max) : 0;
+    const inExperience = document.documentElement.dataset["experienceDomain"] === "true";
+    const experience = inExperience ? document.getElementById("experience") : null;
+    const experienceProgress = experience
+      ? clamp01((vh - experience.getBoundingClientRect().top) / (vh + experience.offsetHeight))
+      : 0;
 
     // How engaged the pillars section is (0 = away, 1 = standing on capitals) and how far down the shafts we are.
     let wTarget = 0;
     let descend = 0;
     const pillars = document.querySelector<HTMLElement>("[data-pillars]");
-    if (pillars) {
+    if (pillars && pillars.dataset["landed"] === "true") {
       const r = pillars.getBoundingClientRect();
       const enter = clamp01((vh * 0.9 - r.top) / (vh * 0.3));
       const exit = clamp01((r.bottom - vh * 0.1) / (vh * 0.3));
       wTarget = smooth(Math.min(enter, exit));
-      descend = smooth(clamp01((vh * 0.3 - r.top) / (r.height * 0.6)));
+      descend = smooth(clamp01((vh * 0.08 - r.top) / (r.height * 0.6)));
     }
 
     const ease = (rate: number) => (reduced || !s.ready ? 1 : 1 - Math.exp(-dt * rate));
@@ -81,7 +86,13 @@ export function Companions() {
       // Side / corner resting position
       let bx: number;
       let by: number;
-      if (compact) {
+      if (inExperience && !reduced) {
+        const drift = Math.sin(experienceProgress * Math.PI) * Math.min(vw * 0.055, 72);
+        bx = who === "lynx" ? 20 + drift : vw - w - 20 - drift;
+        const verticalProgress =
+          who === "lynx" ? 0.76 - 0.54 * experienceProgress : 0.2 + 0.54 * experienceProgress;
+        by = vh * verticalProgress - h / 2;
+      } else if (compact) {
         bx = who === "lynx" ? 8 : vw - w - 8;
         by = vh - h - 14;
       } else {
@@ -108,7 +119,7 @@ export function Companions() {
         const cr = cap.getBoundingClientRect();
         const br = base.getBoundingClientRect();
         const px = cr.left - w / 2;
-        const py = lerp(cr.top, br.top, descend) - h + 6;
+        const py = lerp(cr.top, br.top, descend) - h + 12;
         x = lerp(b.x, px, s.pillarW);
         y = lerp(b.y, py, s.pillarW);
       }
@@ -140,6 +151,8 @@ export function Companions() {
     window.addEventListener("scroll", kick, { passive: true });
     window.addEventListener("resize", kick);
     window.addEventListener("load", kick);
+    window.addEventListener("aq:landed", kick);
+    window.addEventListener("aq:experience-domain", kick);
     window.addEventListener("pointermove", onMove, { passive: true });
     const settle = setTimeout(kick, 600); // images/fonts can shift the pillar markers after first paint
     const s = sim.current;
@@ -147,6 +160,8 @@ export function Companions() {
       window.removeEventListener("scroll", kick);
       window.removeEventListener("resize", kick);
       window.removeEventListener("load", kick);
+      window.removeEventListener("aq:landed", kick);
+      window.removeEventListener("aq:experience-domain", kick);
       window.removeEventListener("pointermove", onMove);
       clearTimeout(settle);
       clearTimeout(toastTimer.current);

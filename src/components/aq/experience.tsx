@@ -1,10 +1,10 @@
 import { Container, Section } from "@/components/aq/layout";
 
-import { motion, useReducedMotion } from "motion/react"
+import { motion } from "motion/react"
+import { Gamepad2, ShieldCheck } from "lucide-react"
 import { Reveal, RevealGroup, RevealItem, TextReveal } from "@/components/aq/reveal"
-import { brand } from "@/lib/brand"
 
-import { EagleArtwork, LynxArtwork } from "@/components/aq/companions";
+import { ExperienceScenery } from "@/components/aq/scenery";
 
 const experience = [
   {
@@ -41,27 +41,28 @@ const experience = [
     location: "Certified",
     xp: "88%",
     description:
-      "AWS Cloud Practitioner, Azure AZ-900, Windows Server Hybrid Admin (AZ-800 & AZ-801), and Compellio / Luxembourg Blockchain Lab credentials.",
+      "AWS Cloud Practitioner, Microsoft Azure Fundamentals, Microsoft Azure Windows Server Hybrid Administrator, ICT Cybersecurity, and Compellio / Luxembourg Blockchain Lab credentials.",
   },
 ]
 
 const certifications = [
   { name: "AWS Certified Cloud Practitioner", icon: "cloud" },
-  { name: "Microsoft Azure Fundamentals (AZ-900)", icon: "azure" },
-  { name: "Microsoft Azure Windows Server Hybrid Administrator (AZ-800 & AZ-801)", icon: "azure" },
+  { name: "Microsoft Azure Fundamentals", icon: "azure" },
+  { name: "Microsoft Azure Windows Server Hybrid Administrator", icon: "azure" },
+  { name: "ICT Cybersecurity", icon: "cybersecurity" },
   { name: "Compellio & Luxembourg Blockchain Lab", icon: "blockchain" },
+  { name: "Parody Achievement: Gamer Addiction", icon: "parody" },
 ]
 
 export function Experience() {
-  const reduced = useReducedMotion()
-
   return (
-    <Section id="experience" data-mood="achievement" className="experience-section relative border-b border-border overflow-hidden">
+    <Section id="experience" data-mood="achievement" className="experience-section relative isolate border-b border-border overflow-hidden">
+      <ExperienceScenery />
       {/* Ambient background */}
       <div className="absolute inset-0 -z-10 pointer-events-none overflow-hidden" aria-hidden="true">
         <div className="absolute top-0 right-1/4 size-[400px] rounded-full bg-brand/5 blur-3xl" />
         <div className="absolute bottom-0 left-1/4 size-[300px] rounded-full bg-primary/5 blur-3xl" />
-        {[8, 22, 37, 52, 66, 81, 93].map((left, i) => (
+        {[18, 50, 82].map((left, i) => (
           <span key={left} className="game-coin" style={{ left: `${left}%`, "--t": `${12 + (i % 4) * 3}s`, "--d": `${-i * 2.3}s` } as React.CSSProperties} />
         ))}
       </div>
@@ -72,84 +73,18 @@ export function Experience() {
             <div>
               <div className="game-hud" aria-hidden="true">
                 <span>PLAYER 1</span>
-                <span>20+ SITES</span>
+                <span>163+ SITES</span>
                 <span className="game-blink">▮ PRESS START</span>
               </div>
-              <TextReveal
-                split="words"
-                stagger={0.05}
-                duration={0.5}
-                as="p"
-                className="font-mono text-xs tracking-[0.18em] text-muted-foreground uppercase"
-              >
-                Track Record
-              </TextReveal>
+              <div className="mb-1 flex items-center gap-2 font-mono text-xs tracking-[0.18em] text-muted-foreground uppercase">
+                <TextReveal split="words" stagger={0.05} duration={0.5} as="p">
+                  Track Record
+                </TextReveal>
+              </div>
               <h2 className="mt-3 text-3xl font-medium tracking-tight text-foreground md:text-4xl">
                 Experience &amp; credentials
               </h2>
 
-              {/* 2D Lynx & Eagle perched on stones and trees */}
-              <div className="mt-8 overflow-hidden rounded-xl border border-border bg-card/60 p-4 backdrop-blur-xs">
-                <svg
-                  viewBox="0 0 360 190"
-                  className="w-full h-auto"
-                  role="img"
-                  aria-label="2D Balkan lynx sitting on a stone and eagle perched on a tree"
-                >
-                  {/* Soft sky & hills */}
-                  <path
-                    d="M0 165 Q90 135 185 155 T360 148 L360 190 L0 190 Z"
-                    fill="currentColor"
-                    className="text-muted/60"
-                  />
-
-                  {/* Left stylized pine tree */}
-                  <g className="text-emerald-700/70 dark:text-emerald-400/50">
-                    <rect x="34" y="128" width="8" height="36" rx="2" fill="currentColor" opacity="0.55" />
-                    <polygon points="38,68 16,108 60,108" fill="currentColor" />
-                    <polygon points="38,90 12,132 64,132" fill="currentColor" />
-                  </g>
-
-                  {/* Right oak/pine tree where the 2D Eagle sits */}
-                  <g className="text-emerald-700/75 dark:text-emerald-400/55">
-                    <rect x="276" y="110" width="12" height="58" rx="3" fill="currentColor" opacity="0.6" />
-                    <path d="M282 125 L245 104" stroke="currentColor" strokeWidth="6" strokeLinecap="round" opacity="0.6" />
-                    <circle cx="282" cy="84" r="34" fill="currentColor" />
-                    <circle cx="255" cy="96" r="22" fill="currentColor" />
-                    <circle cx="308" cy="98" r="24" fill="currentColor" />
-                  </g>
-
-                  {/* Stones on the ground (Lynx sits on the main stone) */}
-                  <g className="text-muted-foreground/40">
-                    <path d="M58 172 C58 144, 88 134, 124 138 C148 140, 162 154, 166 172 Z" fill="currentColor" />
-                    <path d="M148 172 C152 156, 174 150, 194 158 C206 162, 212 168, 214 172 Z" fill="currentColor" opacity="0.7" />
-                    <path d="M214 172 C222 158, 246 156, 260 172 Z" fill="currentColor" opacity="0.55" />
-                  </g>
-
-                  {/* 2D Lynx sitting on the stone */}
-                  <g transform="translate(76, 68) scale(0.46)">
-                    <motion.g
-                      animate={reduced ? undefined : { y: [0, -2, 0] }}
-                      transition={{ duration: 3.2, repeat: Infinity, ease: "easeInOut" }}
-                    >
-                      <LynxArtwork className="text-foreground" style={{ width: 160, height: 160 }} />
-                    </motion.g>
-                  </g>
-
-                  {/* 2D Eagle perched on the right tree */}
-                  <g transform="translate(230, 18) scale(0.48)">
-                    <motion.g
-                      animate={reduced ? undefined : { y: [0, -2, 0] }}
-                      transition={{ duration: 3.8, repeat: Infinity, repeatDelay: 0.4, ease: "easeInOut" }}
-                    >
-                      <EagleArtwork className="text-foreground" style={{ width: 180, height: 150 }} />
-                    </motion.g>
-                  </g>
-                </svg>
-                <p className="mt-2 font-mono text-[11px] text-muted-foreground">
-                  2D Guardians · Lynx on stone · Eagle in the canopy
-                </p>
-              </div>
             </div>
           </Reveal>
 
@@ -223,15 +158,32 @@ export function Experience() {
                     </p>
                     <div className="flex flex-wrap gap-2">
                       {certifications.map((cert, i) => (
-                        <RevealItem key={cert.name} delay={i * 0.04} variant="scale-up" duration={0.3}>
+                        <RevealItem
+                          key={cert.name}
+                          className={cert.icon === "parody" ? "basis-full" : undefined}
+                          delay={i * 0.04}
+                          variant="scale-up"
+                          duration={0.3}
+                        >
                           <motion.span
                             whileHover={{ y: -2, scale: 1.02 }}
                             transition={{ type: "spring", stiffness: 400, damping: 17 }}
-                            className="game-badge inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-muted-foreground bg-secondary/50 rounded-lg hover:bg-secondary hover:text-foreground transition-colors"
+                            className={`game-badge inline-flex items-center gap-1.5 rounded-lg bg-secondary/50 px-3 py-1.5 text-xs font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground ${cert.icon === "parody" ? "game-badge-glitch" : ""}`}
+                            title={cert.icon === "parody" ? "Joke award, not an official certification" : undefined}
+                            aria-label={
+                              cert.icon === "parody"
+                                ? `${cert.name}, a joke award and not an official certification`
+                                : cert.name
+                            }
                           >
                             {cert.icon === "cloud" && <CloudIcon className="size-3.5 text-brand" />}
                             {cert.icon === "azure" && <AzureIcon className="size-3.5 text-primary" />}
+                            {cert.icon === "cybersecurity" && <ShieldCheck className="size-3.5 text-primary" />}
                             {cert.icon === "blockchain" && <BlockchainIcon className="size-3.5 text-warning" />}
+                            {cert.icon === "parody" && <Gamepad2 className="size-3.5 text-warning" />}
+                            {cert.icon === "parody" && (
+                              <span aria-hidden="true" className="game-badge-joke">Joke</span>
+                            )}
                             {cert.name}
                           </motion.span>
                         </RevealItem>

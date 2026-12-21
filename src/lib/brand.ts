@@ -1,10 +1,13 @@
 export const brand = {
   name: "AQUILYNX",
-  legalSuffix: "SH.P.K.",
+  legalSuffix: "L.L.C.",
   tagline: "Eagle Vision · Lynx Precision — Software Studio · Tech Academy · Security & Web3 Labs",
+  heroSlogan: "Vision from above, precision in code",
   location: "Prishtina, Kosovo",
   siteUrl: "https://aquilynx.com",
-  email: "valonzuka1@gmail.com",
+  email: "contact@aquilync.tech",
+  phone: "+383 45 99 43 23",
+  phoneHref: "tel:+38345994323",
   github: "https://github.com/ValonZuka",
   linkedin: "https://www.linkedin.com/in/valonzuka",
   founder: {

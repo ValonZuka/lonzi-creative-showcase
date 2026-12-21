@@ -4,6 +4,12 @@ import { useTheme } from "@/components/aq/theme-provider"
 import { Sun, Moon, Monitor } from "lucide-react"
 import { useState, useCallback } from "react"
 
+const themeIconCracks: Record<"light" | "dark" | "system", string[]> = {
+  light: ["M12 2 10 8 14 11 9 16 13 22", "M14 11 19 9 21 6", "M9 16 5 17 3 21"],
+  dark: ["M16 3 12 8 16 12 11 16 13 21", "M12 8 8 7 6 4", "M11 16 7 18 5 21"],
+  system: ["M4 5 11 5 9 10 14 13 10 18 13 20", "M9 10 5 12 4 16", "M10 18 7 20"],
+}
+
 export function ThemeToggle() {
   const { theme, setTheme, resolvedTheme } = useTheme()
   const reduced = useReducedMotion()
@@ -183,7 +189,7 @@ export function ThemeToggle() {
     <div className="relative flex items-center gap-1.5">
       <span className="sr-only">Theme</span>
       <div
-        className="flex items-center gap-1 bg-background/50 backdrop-blur-sm border border-border rounded-lg p-1"
+        className="relative flex items-center gap-1 bg-background/50 backdrop-blur-sm border border-border rounded-lg p-1"
         role="radiogroup"
         aria-label="Color theme"
       >
@@ -201,7 +207,14 @@ export function ThemeToggle() {
                 : "text-muted-foreground hover:text-foreground hover:bg-background"
             }`}
           >
-            <Icon className="size-4" />
+            <span className="theme-icon">
+              <Icon className="size-4" />
+              <svg aria-hidden="true" className="theme-icon-fracture" viewBox="0 0 24 24" fill="none" strokeLinecap="round" strokeLinejoin="round">
+                {themeIconCracks[value].map((path, index) => (
+                  <path key={path} d={path} pathLength="1" data-stage={index + 1} />
+                ))}
+              </svg>
+            </span>
           </button>
         ))}
       </div>

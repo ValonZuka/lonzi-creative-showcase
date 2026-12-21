@@ -79,20 +79,20 @@ export const courses: Course[] = [
 export const bundles: Bundle[] = [
   {
     name: "Blockchain + FinTech",
-    regularPrice: "500 €",
-    bundlePrice: "450 €",
-    savings: "Save 50 €",
+    regularPrice: "600 €",
+    bundlePrice: "530 €",
+    savings: "Save 70 €",
   },
   {
     name: "Blockchain + AWS",
     regularPrice: "750 €",
-    bundlePrice: "700 €",
-    savings: "Save 50 €",
+    bundlePrice: "690 €",
+    savings: "Save 60 €",
   },
   {
     name: "All three programs",
     regularPrice: "1,000 €",
-    bundlePrice: "850 €",
-    savings: "Save 150 €",
+    bundlePrice: "845 €",
+    savings: "Save 155 €",
   },
 ]

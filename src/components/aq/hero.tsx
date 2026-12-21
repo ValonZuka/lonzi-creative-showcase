@@ -6,12 +6,13 @@ import { motion, useScroll, useTransform, useReducedMotion } from "motion/react"
 import { Button } from "@/components/aq/ui/button"
 import { GithubIcon, LinkedinIcon } from "@/components/aq/icons"
 import { Reveal, TextReveal } from "@/components/aq/reveal"
+import { BrandWordmark } from "@/components/aq/brand-wordmark"
 import { brand } from "@/lib/brand"
 
 const pillars = [
-  { name: brand.subBrands.studio, desc: "Websites, POS & Full-Stack Systems" },
-  { name: brand.subBrands.academy, desc: "Blockchain, FinTech & AWS Online Cohorts" },
-  { name: brand.subBrands.labs, desc: "Cloud, Security & Web3 Products" },
+  { suffix: " Studio", desc: "Websites, POS & Full-Stack Systems" },
+  { suffix: " Academy", desc: "Blockchain, FinTech & AWS Online Cohorts" },
+  { suffix: " Labs", desc: "Cloud, Security & Web3 Products" },
 ]
 
 export function Hero() {
@@ -114,13 +115,15 @@ export function Hero() {
             as="p"
             className="font-mono text-xs tracking-[0.18em] text-muted-foreground uppercase"
           >
-            Prishtina, Kosovo · {brand.tagline}
+            {`Prishtina, Kosovo · ${brand.tagline}`}
           </TextReveal>
         </Reveal>
 
+        <div className="hero-intro-grid">
+        <div className="min-w-0">
         <Reveal delay={0.06} variant="slide-up" duration={0.9}>
           <h1 className="mt-6 text-balance text-[16vw] font-medium leading-[0.95] tracking-tight text-foreground sm:text-7xl md:text-8xl lg:text-[7.5rem]">
-            {brand.name}
+            <BrandWordmark />
           </h1>
         </Reveal>
 
@@ -132,7 +135,7 @@ export function Hero() {
         </Reveal>
 
         <div className="mt-8 max-w-3xl">
-          <Reveal delay={0.12} variant="fade-up">
+          <Reveal delay={0.12} variant="fade-up" className="hero-copy-reveal">
             <div className="hero-copy">
               <TextReveal
                 split="words"
@@ -140,12 +143,12 @@ export function Hero() {
                 duration={0.5}
                 delay={0.1}
                 as="p"
-                className="max-w-xl text-balance text-2xl font-medium leading-tight text-muted-foreground md:text-3xl"
+                className="hero-lead max-w-xl text-balance text-2xl font-medium leading-tight text-muted-foreground md:text-3xl"
               >
                 Software engineering, cloud &amp; security systems — and practical tech education.
               </TextReveal>
 
-              <Reveal delay={0.2} variant="fade-up" y={12}>
+              <Reveal delay={0.2} variant="fade-up" y={12} className="hero-description">
                 <p className="mt-6 max-w-lg text-pretty text-base leading-relaxed text-muted-foreground md:text-lg">
                   We build production web applications and business software for local and
                   international teams, and train the next wave of engineers through hands-on online
@@ -153,7 +156,7 @@ export function Hero() {
                 </p>
               </Reveal>
 
-              <Reveal delay={0.28} variant="slide-up" y={8}>
+              <Reveal delay={0.28} variant="slide-up" y={8} className="hero-cta">
                 <div className="mt-9 flex flex-wrap items-center gap-3">
                   <MagneticButton>
                     <Button size="lg" render={<Link href="#academy" />} nativeButton={false}>
@@ -168,13 +171,13 @@ export function Hero() {
                       render={<Link href="#work" />}
                       nativeButton={false}
                     >
-                      20+ Client Sites &amp; Labs
+                      163+ Websites Made
                     </Button>
                   </MagneticButton>
                 </div>
               </Reveal>
 
-              <Reveal delay={0.36} variant="fade-up" y={6}>
+              <Reveal delay={0.36} variant="fade-up" y={6} className="hero-social">
                 <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-muted-foreground">
                   <span className="inline-flex items-center gap-1.5">
                     <MapPin className="size-4" />
@@ -193,14 +196,14 @@ export function Hero() {
             </div>
           </Reveal>
 
-          <Reveal delay={0.2} className="mt-10" variant="fade-up" duration={0.8}>
+          <Reveal delay={0.2} className="hero-pillars mt-10" variant="fade-up" duration={0.8}>
             <div className="flex flex-col gap-8">
               <ul className="divide-y divide-border border-y border-border">
                 {pillars.map((pillar, i) => (
-                  <RevealItem key={pillar.name} delay={i * 0.08} variant="fade-in">
+                  <RevealItem key={pillar.suffix} delay={i * 0.08} variant="fade-in">
                     <li className="group grid grid-cols-1 gap-1 py-4 transition-colors sm:grid-cols-[minmax(12rem,0.75fr)_1fr] sm:gap-8">
                       <p className="text-base font-medium leading-snug text-foreground transition-colors group-hover:text-brand md:text-lg">
-                        {pillar.name}
+                        <BrandWordmark suffix={pillar.suffix} />
                       </p>
                       <p className="text-sm text-muted-foreground">{pillar.desc}</p>
                     </li>
@@ -223,6 +226,27 @@ export function Hero() {
               </RevealItem>
             </div>
           </Reveal>
+        </div>
+        </div>
+        <motion.figure
+          className="hero-art"
+          initial={reduced ? false : { opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.9, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
+        >
+          <video
+            className="hero-brand-video"
+            aria-label={`${brand.name} logo animation`}
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="metadata"
+          >
+            <source src="/images/VIDEO.mp4" type="video/mp4" />
+          </video>
+          <figcaption className="hero-slogan-shine">{brand.heroSlogan}</figcaption>
+        </motion.figure>
         </div>
       </Container>
     </Section>

@@ -1,8 +1,9 @@
 import { Container, Section } from "@/components/aq/layout";
 
 import Link from "@/components/aq/link"
-import { ArrowUpRight, Mail, MapPin, Clock } from "lucide-react"
+import { ArrowUpRight, Mail, MapPin, Clock, Phone } from "lucide-react"
 import { GithubIcon, LinkedinIcon } from "@/components/aq/icons"
+import { EagleArtwork, LynxArtwork } from "@/components/aq/companions"
 import { Reveal, RevealGroup, RevealItem, TextReveal } from "@/components/aq/reveal"
 import { brand } from "@/lib/brand"
 import { cn } from "@/lib/utils"
@@ -10,11 +11,18 @@ import { motion, useReducedMotion } from "motion/react"
 
 const channels = [
   {
-    label: "valonzuka1@gmail.com",
-    href: "mailto:valonzuka1@gmail.com",
+    label: brand.email,
+    href: `mailto:${brand.email}`,
     icon: Mail,
     external: false,
     desc: "Fastest response — I read every message",
+  },
+  {
+    label: brand.phone,
+    href: brand.phoneHref,
+    icon: Phone,
+    external: false,
+    desc: "Call directly",
   },
   {
     label: "linkedin.com/in/valonzuka",
@@ -50,7 +58,7 @@ export function Contact() {
       </div>
 
       <Container>
-        <div className="grid grid-cols-1 gap-14 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-12">
           <Reveal variant="fade-up">
             <div>
               <TextReveal
@@ -70,66 +78,93 @@ export function Contact() {
                 fastest way to reach me is a direct email — I read and respond to every message
                 myself.
               </p>
-
-              {/* Animated 2D Valon developer presence card */}
-              <motion.div
-                whileHover={reduced ? {} : { y: -3, scale: 1.01 }}
-                transition={{ type: "spring", stiffness: 360, damping: 20 }}
-                className="mt-7 max-w-sm overflow-hidden rounded-xl border border-border bg-card/80 p-4 backdrop-blur-xs"
-              >
-                <div className="flex items-center gap-4">
-                  <motion.div
-                    animate={reduced ? undefined : { y: [0, -3, 0] }}
-                    transition={{ duration: 3.2, repeat: Infinity, ease: "easeInOut" }}
-                    className="relative flex size-14 shrink-0 items-center justify-center rounded-xl border border-border bg-secondary/70"
-                    aria-hidden="true"
-                  >
-                    <svg viewBox="0 0 64 64" className="size-11 text-foreground" fill="none">
-                      {/* 2D minimalist developer portrait */}
-                      <circle cx="32" cy="24" r="11" stroke="currentColor" strokeWidth="2.5" fill="currentColor" fillOpacity="0.1" />
-                      <g className={reduced ? undefined : "contact-wave"}>
-                        <path d="M20 46 14 35v-6m0 4-4-3m4 3 4-4" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
-                      </g>
-                      {/* Glasses */}
-                      <rect x="23" y="21" width="7" height="5" rx="1.5" stroke="currentColor" strokeWidth="2" />
-                      <rect x="34" y="21" width="7" height="5" rx="1.5" stroke="currentColor" strokeWidth="2" />
-                      <path d="M30 23.5h4" stroke="currentColor" strokeWidth="2" />
-                      {/* Shoulders & laptop */}
-                      <path d="M16 50c2-9 9-13 16-13s14 4 16 13" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
-                      <rect x="20" y="45" width="24" height="10" rx="2" fill="currentColor" fillOpacity="0.15" stroke="currentColor" strokeWidth="2" />
-                      <circle cx="32" cy="50" r="1.5" fill="currentColor" />
-                    </svg>
-                    <span className="absolute -top-1 -right-1 flex size-3">
-                      <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-500/70" />
-                      <span className="relative inline-flex size-3 rounded-full border-2 border-card bg-emerald-500" />
-                    </span>
-                  </motion.div>
-
-                  <div className="min-w-0 flex-1">
-                    <div className="flex items-center justify-between gap-2">
-                      <p className="text-sm font-medium text-foreground">{brand.founder.name}</p>
-                      <span className="font-mono text-[10px] uppercase tracking-wider text-emerald-500">
-                        Online
-                      </span>
-                    </div>
-                    <p className="mt-0.5 truncate font-mono text-[11px] text-muted-foreground">
-                      &gt; ready_to_build --stack=cloud,web3
-                      <motion.span
-                        animate={reduced ? undefined : { opacity: [1, 0, 1] }}
-                        transition={{ duration: 1, repeat: Infinity }}
-                        className="ml-0.5 inline-block text-brand"
-                      >
-                        _
-                      </motion.span>
-                    </p>
-                  </div>
-                </div>
-              </motion.div>
+              <ContactFusion reduced={reduced} />
             </div>
           </Reveal>
 
+          <div className="flex flex-col gap-5 lg:col-start-2">
+            <Reveal variant="fade-up">
+              <motion.div
+                whileHover={reduced ? {} : { y: -3 }}
+                transition={{ type: "spring", stiffness: 360, damping: 20 }}
+                className="flex items-center gap-4 rounded-xl border border-brand/30 bg-card/80 p-4 shadow-[0_0_30px_-18px_var(--brand)] backdrop-blur-xs"
+              >
+                <div className="contact-avatar-frame size-[76px] shrink-0 rounded-2xl border-2 border-brand/50 bg-secondary p-1 shadow-lg">
+                  <img
+                    src="/images/lonzi.png"
+                    alt={brand.founder.name}
+                    width="96"
+                    height="96"
+                    loading="lazy"
+                    decoding="async"
+                    className="size-full rounded-[0.8rem] object-cover"
+                  />
+                </div>
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-center justify-between gap-2">
+                    <p className="text-sm font-medium text-foreground">{brand.founder.name}</p>
+                    <span className="font-mono text-[10px] uppercase tracking-wider text-emerald-500">
+                      Online
+                    </span>
+                  </div>
+                  <p className="mt-1 truncate font-mono text-[11px] text-muted-foreground">
+                    &gt; ready_to_build --stack=cloud,web3
+                    <motion.span
+                      animate={reduced ? { opacity: 1 } : { opacity: [1, 0, 1] }}
+                      transition={{ duration: 1, repeat: Infinity }}
+                      className="ml-0.5 inline-block text-brand"
+                    >
+                      _
+                    </motion.span>
+                  </p>
+                </div>
+              </motion.div>
+            </Reveal>
+
+            <RevealGroup className="flex flex-col gap-4" stagger={0.08}>
+              {channels.map(({ label, href, icon: Icon, external, desc }) => (
+                <RevealItem key={href} variant="fade-up" y={10}>
+                  <motion.div
+                    whileHover={{ x: 4 }}
+                    transition={{ type: "spring", stiffness: 400, damping: 17 }}
+                  >
+                    <Link
+                      href={href}
+                      target={external ? "_blank" : undefined}
+                      rel={external ? "noopener noreferrer" : undefined}
+                      className="group relative flex min-w-0 flex-wrap items-center justify-between gap-4 border border-border p-5 transition-colors hover:border-foreground/30 hover:bg-secondary/60"
+                    >
+                      <motion.div className="absolute left-0 top-0 bottom-0 w-1 origin-bottom scale-y-0 bg-brand transition-transform duration-500 group-hover:scale-y-100" />
+                      <span className="relative inline-flex min-w-0 items-center gap-3 text-sm font-medium text-foreground">
+                        <motion.span
+                          className="flex size-10 items-center justify-center rounded-lg bg-secondary/50 text-brand transition-colors group-hover:bg-brand group-hover:text-brand-foreground"
+                          whileHover={{ scale: 1.1, rotate: reduced ? 0 : 6 }}
+                          transition={{ type: "spring", stiffness: 400, damping: 17 }}
+                        >
+                          <Icon className="size-4 shrink-0" />
+                        </motion.span>
+                        <span className="min-w-0 [overflow-wrap:anywhere]">{label}</span>
+                      </span>
+                      <motion.div className="hidden items-center gap-2 text-xs text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100 sm:flex">
+                        <span>{desc}</span>
+                        {external && <ArrowUpRight className="size-3.5" />}
+                      </motion.div>
+                      <motion.span
+                        className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-secondary/50 text-muted-foreground transition-colors group-hover:bg-brand group-hover:text-brand-foreground"
+                        whileHover={{ scale: 1.1, rotate: reduced ? 0 : 90 }}
+                        transition={{ type: "spring", stiffness: 400, damping: 17 }}
+                      >
+                        <ArrowUpRight className="size-4" />
+                      </motion.span>
+                    </Link>
+                  </motion.div>
+                </RevealItem>
+              ))}
+            </RevealGroup>
+          </div>
+
           {/* Info cards */}
-          <RevealGroup className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-3" stagger={0.06}>
+          <RevealGroup className="grid grid-cols-1 gap-4 md:grid-cols-3 lg:col-span-2" stagger={0.06}>
             {infoCards.map((card, i) => (
               <RevealItem key={card.label} delay={i * 0.06} variant="scale-up">
                 <motion.div
@@ -152,51 +187,6 @@ export function Contact() {
             ))}
           </RevealGroup>
 
-          <RevealGroup className="flex flex-col gap-4" stagger={0.08}>
-            {channels.map(({ label, href, icon: Icon, external, desc }) => (
-              <RevealItem key={href} variant="fade-up" y={10}>
-                <motion.div
-                  whileHover={{ x: 4 }}
-                  transition={{ type: "spring", stiffness: 400, damping: 17 }}
-                >
-                  <Link
-                    href={href}
-                    target={external ? "_blank" : undefined}
-                    rel={external ? "noopener noreferrer" : undefined}
-                    className="group relative flex min-w-0 flex-wrap items-center justify-between gap-4 border border-border p-5 transition-colors hover:border-foreground/30 hover:bg-secondary/60"
-                  >
-                    {/* Animated left border */}
-                    <motion.div
-                      className="absolute left-0 top-0 bottom-0 w-1 bg-brand scale-y-0 origin-bottom group-hover:scale-y-100 transition-transform duration-500"
-                    />
-                    <span className="relative inline-flex min-w-0 items-center gap-3 text-sm font-medium text-foreground">
-                      <motion.span
-                        className="size-10 flex items-center justify-center rounded-lg bg-secondary/50 group-hover:bg-brand group-hover:text-brand-foreground transition-colors"
-                        whileHover={{ scale: 1.1, rotate: reduced ? 0 : 6 }}
-                        transition={{ type: "spring", stiffness: 400, damping: 17 }}
-                      >
-                        <Icon className={cn("size-4 shrink-0", external ? "text-muted-foreground" : "text-brand")} />
-                      </motion.span>
-                      <span className="min-w-0 [overflow-wrap:anywhere]">{label}</span>
-                    </span>
-                    <motion.div
-                      className="hidden items-center gap-2 text-xs text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100 sm:flex"
-                    >
-                      <span>{desc}</span>
-                      {external && <ArrowUpRight className="size-3.5" />}
-                    </motion.div>
-                    <motion.span
-                      className="size-8 shrink-0 flex items-center justify-center rounded-lg bg-secondary/50 text-muted-foreground group-hover:bg-brand group-hover:text-brand-foreground transition-colors"
-                      whileHover={{ scale: 1.1, rotate: reduced ? 0 : 90 }}
-                      transition={{ type: "spring", stiffness: 400, damping: 17 }}
-                    >
-                      <ArrowUpRight className="size-4" />
-                    </motion.span>
-                  </Link>
-                </motion.div>
-              </RevealItem>
-            ))}
-          </RevealGroup>
         </div>
 
         {/* CTA */}
@@ -215,7 +205,7 @@ export function Contact() {
               transition={{ type: "spring", stiffness: 400, damping: 17 }}
             >
               <Link
-                href="mailto:valonzuka1@gmail.com?subject=Project%20Inquiry&body=Hi%20Valon%2C%0A%0AI%27d%20like%20to%20discuss%3A%0A%0A-%20Project%20type%3A%20%5Bwebsite%20%2F%20web%20app%20%2F%20POS%20%2F%20API%20%2F%20security%20review%20%2F%20other%5D%0A-%20Timeline%3A%20%5Basap%20%2F%201%20month%20%2F%20flexible%5D%0A-%20Budget%20range%3A%20%5Boptional%5D%0A%0AThanks!"
+                href={`mailto:${brand.email}?subject=Project%20Inquiry&body=Hi%20Valon%2C%0A%0AI%27d%20like%20to%20discuss%3A%0A%0A-%20Project%20type%3A%20%5Bwebsite%20%2F%20web%20app%20%2F%20POS%20%2F%20API%20%2F%20security%20review%20%2F%20other%5D%0A-%20Timeline%3A%20%5Basap%20%2F%201%20month%20%2F%20flexible%5D%0A-%20Budget%20range%3A%20%5Boptional%5D%0A%0AThanks!`}
                 className="inline-flex items-center gap-2 px-6 py-3 bg-brand text-brand-foreground rounded-lg font-medium hover:bg-brand/90 transition-colors"
               >
                 Start a conversation
@@ -226,5 +216,118 @@ export function Contact() {
         </Reveal>
       </Container>
     </Section>
+  )
+}
+
+const fusionSparks = [
+  [-112, -58],
+  [-78, 8],
+  [-54, 72],
+  [-16, -90],
+  [24, 84],
+  [58, -72],
+  [82, 16],
+  [116, 56],
+] as const
+
+function ContactFusion({ reduced }: { reduced: boolean | null }) {
+  return (
+    <figure
+      aria-label="AQUILYNX logo fusion animation"
+      className="relative mt-8 flex h-60 w-full max-w-sm items-center justify-center overflow-hidden"
+    >
+      <motion.span
+        aria-hidden="true"
+        initial={reduced ? false : { scale: 0.65, opacity: 0.2 }}
+        whileInView={reduced ? {} : { scale: [0.7, 1.2, 0.85], opacity: [0.2, 0.65, 0.25] }}
+        viewport={{ once: false, amount: 0.6 }}
+        transition={{ duration: 2.4, repeat: reduced ? 0 : Infinity, ease: "easeInOut" }}
+        className="absolute left-1/2 top-1/2 size-40 -translate-x-1/2 -translate-y-1/2 rounded-full bg-amber-400/10 blur-2xl"
+      />
+
+      {!reduced && (
+        <>
+          <motion.span
+            aria-hidden="true"
+            initial={{ x: -96, y: -40, rotate: -35, scale: 0.8, opacity: 0 }}
+            whileInView={{
+              x: [-96, -68, -30, 0],
+              y: [-40, -76, 24, 0],
+              rotate: [-35, 40, 180, 360],
+              scale: [0.8, 1, 0.72, 0.18],
+              opacity: [0, 1, 1, 0],
+            }}
+            viewport={{ once: false, amount: 0.6 }}
+            transition={{ duration: 3.8, ease: [0.16, 1, 0.3, 1] }}
+            className="absolute left-1/2 top-1/2 z-10 -translate-x-1/2 -translate-y-1/2"
+          >
+            <EagleArtwork className="w-32 text-amber-300 drop-shadow-lg" />
+          </motion.span>
+          <motion.span
+            aria-hidden="true"
+            initial={{ x: 96, y: 40, rotate: 35, scale: 0.8, opacity: 0 }}
+            whileInView={{
+              x: [96, 68, 30, 0],
+              y: [40, 76, -24, 0],
+              rotate: [35, -40, -180, -360],
+              scale: [0.8, 1, 0.72, 0.18],
+              opacity: [0, 1, 1, 0],
+            }}
+            viewport={{ once: false, amount: 0.6 }}
+            transition={{ duration: 3.8, ease: [0.16, 1, 0.3, 1] }}
+            className="absolute left-1/2 top-1/2 z-10 -translate-x-1/2 -translate-y-1/2"
+          >
+            <LynxArtwork className="w-28 text-amber-200 drop-shadow-lg" />
+          </motion.span>
+          {fusionSparks.map(([x, y], index) => (
+            <motion.span
+              key={`${x}-${y}`}
+              aria-hidden="true"
+              initial={{ x: 0, y: 0, scale: 0, opacity: 0 }}
+              whileInView={{ x, y, scale: [0, 1.4, 0], opacity: [0, 1, 0] }}
+              viewport={{ once: true, amount: 0.6 }}
+              transition={{ duration: 1.1, delay: 3.1 + index * 0.06, ease: "easeOut" }}
+              className="absolute left-1/2 top-1/2 size-2 rounded-full bg-amber-300 shadow-lg shadow-amber-400/70"
+            />
+          ))}
+        </>
+      )}
+
+      <motion.div
+        initial={reduced ? false : { scale: 0.2, rotate: -120, opacity: 0 }}
+        whileInView={
+          reduced ? {} : { scale: [0.2, 1.12, 1], rotate: [-120, 10, 0], opacity: [0, 1, 1] }
+        }
+        viewport={{ once: true, amount: 0.6 }}
+        transition={{ duration: 1.2, delay: 3.8, ease: [0.16, 1, 0.3, 1] }}
+        className="absolute left-1/2 top-1/2 z-20 flex h-40 w-64 -translate-x-1/2 -translate-y-1/2 items-center justify-center overflow-hidden rounded-lg border border-amber-300/40 bg-black shadow-[0_0_24px_rgba(245,190,70,0.2)]"
+      >
+        <motion.span
+          aria-hidden="true"
+          initial={reduced ? false : { scale: 0.7, rotate: 0, opacity: 0 }}
+          whileInView={
+            reduced
+              ? {}
+              : {
+                  scale: [0.7, 1.35, 1],
+                  rotate: [0, 180, 360],
+                  opacity: [0, 0.8, 0.4],
+                }
+          }
+          viewport={{ once: true, amount: 0.6 }}
+          transition={{ duration: 1.5, delay: 3.7, ease: "easeOut" }}
+          className="absolute size-36 rounded-full border border-amber-300/70 shadow-[0_0_30px_rgba(251,191,36,0.25)]"
+        />
+        <img
+          src="/images/png-crops/aquilynx-full-logo.png"
+          alt="AQUILYNX logo"
+          width="1344"
+          height="756"
+          loading="lazy"
+          decoding="async"
+          className="relative z-10 w-full object-contain drop-shadow-[0_0_18px_rgba(245,190,70,0.6)]"
+        />
+      </motion.div>
+    </figure>
   )
 }

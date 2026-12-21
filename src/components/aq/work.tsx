@@ -11,6 +11,7 @@ import { GithubIcon } from "@/components/aq/icons"
 import { featuredProjects, localBusinessSectors, otherProjects } from "@/lib/projects"
 import type { Project } from "@/lib/projects"
 import { Reveal, RevealGroup, RevealItem, TextReveal } from "@/components/aq/reveal"
+import { BrandWordmark } from "@/components/aq/brand-wordmark"
 import { cn } from "@/lib/utils"
 
 function FeaturedProject({ project, index }: { project: Project; index: number }) {
@@ -19,9 +20,10 @@ function FeaturedProject({ project, index }: { project: Project; index: number }
   return (
     <RevealItem className="h-full" variant="fade-in">
       <motion.article
-        className="featured-project-card group relative flex h-full flex-col overflow-hidden border border-border"
-        whileHover={reduced ? {} : { y: -5 }}
-        transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+        className="featured-project-card group relative z-0 flex h-full flex-col overflow-hidden border border-border transition-[border-color,box-shadow] duration-300 hover:border-brand/50 hover:shadow-xl hover:shadow-brand/10"
+        whileHover={reduced ? {} : { y: -8, scale: 1.012, zIndex: 5 }}
+        whileTap={reduced ? {} : { scale: 0.99 }}
+        transition={{ type: "spring", stiffness: 320, damping: 22 }}
       >
         {project.image && (
           <div className="project-image relative aspect-[16/10] overflow-hidden border-b border-border">
@@ -40,7 +42,7 @@ function FeaturedProject({ project, index }: { project: Project; index: number }
             {String(index + 1).padStart(2, "0")}
           </span>
           <p className="mt-3 font-mono text-xs tracking-[0.18em] text-muted-foreground uppercase">
-            {project.category}
+            <BrandWordmark text={project.category} />
           </p>
           <div className="mt-3 flex items-center gap-3">
             <h3 className="text-2xl font-medium tracking-tight text-foreground md:text-3xl">
@@ -119,13 +121,14 @@ function FeaturedProject({ project, index }: { project: Project; index: number }
   )
 }
 
-function CompactProject({ project }: { project: Project }) {
+function CompactProject({ project, className }: { project: Project; className?: string }) {
   return (
-    <RevealItem className="h-full" variant="fade-up" y={20}>
+    <RevealItem className={cn("h-full", className)} variant="fade-up" y={20}>
       <motion.article
-        className="project-card group relative flex h-full flex-col border border-border p-7 transition-all duration-300 hover:border-foreground/25 hover:shadow-lg hover:shadow-brand/5"
-        whileHover={{ y: -6 }}
-        transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+        className="project-card group relative z-0 flex h-full flex-col border border-border p-7 transition-all duration-300 hover:border-brand/50 hover:shadow-xl hover:shadow-brand/10"
+        whileHover={{ y: -8, scale: 1.015, zIndex: 5 }}
+        whileTap={{ scale: 0.99 }}
+        transition={{ type: "spring", stiffness: 320, damping: 22 }}
       >
         {/* Subtle top accent bar */}
         <motion.div
@@ -133,7 +136,7 @@ function CompactProject({ project }: { project: Project }) {
         />
 
         <p className="font-mono text-xs tracking-[0.18em] text-muted-foreground uppercase">
-          {project.category}
+          <BrandWordmark text={project.category} />
         </p>
         <div className="mt-3 flex items-center gap-3">
           <h3 className="text-xl font-medium tracking-tight text-foreground group-hover:text-brand transition-colors">
@@ -334,8 +337,8 @@ export function Work() {
               Products &amp; client systems
             </h2>
             <p className="mt-4 text-pretty leading-relaxed text-muted-foreground">
-              Full-stack business software, security &amp; Web3 engineering, plus 20+ production
-              websites delivered for local businesses across Kosovo.
+              Full-stack business software, security &amp; Web3 engineering, plus over 163 websites
+              made for local businesses across Kosovo.
             </p>
           </div>
         </Reveal>
@@ -348,11 +351,15 @@ export function Work() {
 
         <RevealGroup className="project-grid mt-24 grid grid-cols-1 items-stretch gap-5 md:mt-32 md:grid-cols-2" stagger={0.08}>
           {otherProjects.map((project, index) => (
-            <CompactProject key={project.slug} project={project} />
+            <CompactProject
+              key={project.slug}
+              project={project}
+              className={index > 0 ? "hidden md:block" : undefined}
+            />
           ))}
         </RevealGroup>
 
-        <Reveal className="mt-20 border-t border-border pt-14" variant="fade-up">
+        <Reveal className="mt-20 hidden border-t border-border pt-14 md:block" variant="fade-up">
           <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
             <div>
               <TextReveal
@@ -362,7 +369,7 @@ export function Work() {
                 as="p"
                 className="font-mono text-xs tracking-[0.18em] text-muted-foreground uppercase"
               >
-                20+ Business Websites Delivered
+                163+ Websites Made
               </TextReveal>
               <h3 className="mt-2 text-xl font-medium tracking-tight text-foreground md:text-2xl">
                 Local sectors where we built a digital presence
@@ -383,7 +390,7 @@ export function Work() {
           </RevealGroup>
         </Reveal>
 
-        <Reveal className="mt-10" variant="slide-up">
+        <Reveal className="mt-10 hidden md:block" variant="slide-up">
           <MagneticLink href="https://github.com/ValonZuka" target="_blank" rel="noopener noreferrer">
             <span className="inline-flex items-center gap-1.5 text-sm text-foreground underline-offset-4 hover:underline">
               View all repositories on GitHub
@@ -393,7 +400,7 @@ export function Work() {
         </Reveal>
 
         {/* Software Business section */}
-        <Reveal className="mt-20 border-t border-border pt-14" variant="fade-up">
+        <Reveal className="mt-20 hidden border-t border-border pt-14 md:block" variant="fade-up">
           <div>
             <TextReveal
               split="words"
@@ -432,8 +439,8 @@ export function Work() {
                 icon: Building2,
               },
               {
-                name: "And many more",
-                desc: "20+ local business websites across hospitality, healthcare, legal, and retail sectors.",
+                name: "Restaurant Ordering",
+                desc: "Whisk-Takers — role-based order, product, and staff workflows.",
                 status: "Launched",
                 statusColor: "bg-success/10 text-success",
                 icon: Building2,
@@ -442,9 +449,10 @@ export function Work() {
               <RevealItem key={client.name} delay={i * 0.08} variant="fade-up" y={20}>
                 <motion.article
                   data-chain-node
-                  className="project-card group relative flex h-full flex-col border border-border bg-card/85 backdrop-blur-xs p-7 transition-all duration-300 hover:border-foreground/25 hover:shadow-lg hover:shadow-brand/5"
-                  whileHover={{ y: -6 }}
-                  transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+                  className="project-card group relative z-0 flex h-full flex-col border border-border bg-card/85 p-7 backdrop-blur-xs transition-all duration-300 hover:border-brand/50 hover:shadow-xl hover:shadow-brand/10"
+                  whileHover={{ y: -8, scale: 1.015, zIndex: 5 }}
+                  whileTap={{ scale: 0.99 }}
+                  transition={{ type: "spring", stiffness: 320, damping: 22 }}
                 >
                   <motion.div
                     className="absolute top-0 left-0 right-0 h-1 bg-brand scale-x-0 origin-left group-hover:scale-x-100 transition-transform duration-300"
@@ -488,8 +496,8 @@ export function Work() {
                 statusColor: "bg-planned/10 text-planned",
               },
               {
-                name: "Restaurant Ordering",
-                desc: "Whisk-Takers — role-based order, product, and staff workflows.",
+                name: "AND MANY MORE",
+                desc: "163+ websites made across hospitality, healthcare, legal, retail, and more.",
                 status: "Release",
                 statusColor: "bg-success/10 text-success",
               },
@@ -497,9 +505,10 @@ export function Work() {
               <RevealItem key={product.name} delay={(i + 3) * 0.08} variant="fade-up" y={20}>
                 <motion.article
                   data-chain-node
-                  className="project-card group relative flex h-full flex-col border border-border bg-card/85 backdrop-blur-xs p-7 transition-all duration-300 hover:border-foreground/25 hover:shadow-lg hover:shadow-brand/5"
-                  whileHover={{ y: -6 }}
-                  transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+                  className="project-card group relative z-0 flex h-full flex-col border border-border bg-card/85 p-7 backdrop-blur-xs transition-all duration-300 hover:border-brand/50 hover:shadow-xl hover:shadow-brand/10"
+                  whileHover={{ y: -8, scale: 1.015, zIndex: 5 }}
+                  whileTap={{ scale: 0.99 }}
+                  transition={{ type: "spring", stiffness: 320, damping: 22 }}
                 >
                   <motion.div
                     className="absolute top-0 left-0 right-0 h-1 bg-brand scale-x-0 origin-left group-hover:scale-x-100 transition-transform duration-300"

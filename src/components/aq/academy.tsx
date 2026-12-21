@@ -2,22 +2,25 @@ import { Container, Section } from "@/components/aq/layout";
 
 import Link from "@/components/aq/link"
 import { ArrowUpRight, CheckCircle2, ShieldCheck, Users, Award, BookOpen, Cloud, Globe, BadgeCheck } from "lucide-react"
-import { motion } from "motion/react"
+import { motion, useReducedMotion } from "motion/react"
 import { Badge } from "@/components/aq/ui/badge"
 import { Button } from "@/components/aq/ui/button"
 import { Reveal, RevealGroup, RevealItem, TextReveal } from "@/components/aq/reveal"
 import { bundles, courses } from "@/lib/courses"
 import { brand } from "@/lib/brand"
+import { BrandWordmark } from "@/components/aq/brand-wordmark"
 import { cn } from "@/lib/utils"
 import { AnimatedCounter } from "@/components/aq/animated-counter"
 
 const courseIcons = [
-  { icon: BookOpen, color: "text-brand", note: "Get Certified" },
-  { icon: Users, color: "text-primary", note: "Build FinTech" },
-  { icon: Award, color: "text-foreground", note: "Build Infrastructure" },
+  { icon: BookOpen, color: "text-brand", note: "Get certified." },
+  { icon: Users, color: "text-primary", note: "Build the future of finance." },
+  { icon: Award, color: "text-foreground", note: "Come build infrastructure. Become a blue team." },
 ]
 
 export function Academy() {
+  const reducedMotion = useReducedMotion()
+
   return (
     <Section id="academy" data-mood="edu" data-theme="notebook" className="academy-section relative border-b border-border">
       {/* Ambient background */}
@@ -30,15 +33,9 @@ export function Academy() {
         <Reveal variant="fade-up">
           <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
             <div className="max-w-2xl">
-              <TextReveal
-                split="words"
-                stagger={0.05}
-                duration={0.5}
-                as="p"
-                className="font-mono text-xs tracking-[0.18em] text-muted-foreground uppercase"
-              >
-                {brand.subBrands.academy}
-              </TextReveal>
+              <p className="font-mono text-xs tracking-[0.18em] text-muted-foreground uppercase">
+                <BrandWordmark text={brand.subBrands.academy} />
+              </p>
 
               <Reveal delay={0.06} variant="slide-up" duration={0.7}>
                 <h2 className="mt-3 text-3xl font-medium tracking-tight text-foreground md:text-4xl">
@@ -106,8 +103,8 @@ export function Academy() {
 
         {/* Bundles + 2-Tier Certification Callout */}
         <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-12">
-          <Reveal className="lg:col-span-7" variant="fade-up" delay={0.1}>
-            <div className="h-full border border-border p-7">
+          <Reveal className="lg:col-span-7 lg:self-start" variant="fade-up" delay={0.1}>
+            <div className="border border-border p-7">
               <TextReveal
                 split="words"
                 stagger={0.04}
@@ -151,19 +148,47 @@ export function Academy() {
             </div>
           </Reveal>
 
-          <Reveal delay={0.15} className="lg:col-span-5" variant="fade-up">
-            <div className="flex h-full flex-col justify-between border border-border bg-secondary/40 p-7 relative overflow-hidden">
+          <Reveal
+            delay={0.15}
+            className="relative h-full lg:col-span-5 lg:pr-[4.5rem]"
+            variant="fade-up"
+          >
+            <aside
+              aria-label="Two-tier certification note"
+              className="relative z-20 ml-auto mb-4 w-36 -rotate-2 border border-[#8b6a45]/40 bg-[#f2dfb6] px-3 py-3 text-[#30291f] shadow-md lg:absolute lg:right-0 lg:top-5 lg:mb-0"
+            >
+              <span
+                aria-hidden="true"
+                className="absolute right-2 top-2 size-1.5 rounded-full bg-[#b44d45]"
+              />
+              <p className="font-mono text-[9px] tracking-[0.14em] text-[#785833] uppercase">
+                Course note
+              </p>
+              <p
+                className="mt-1 pr-9 text-xl font-bold leading-[0.95]"
+                style={{ fontFamily: '"Caveat", cursive' }}
+              >
+                Two-tier
+                <br />
+                certification
+              </p>
+              <span
+                aria-hidden="true"
+                className="absolute -right-2 bottom-2 grid size-11 rotate-12 place-items-center rounded-full border-[3px] border-double border-[#b44d45]/70 bg-[#f2dfb6]/90 text-center font-mono text-[7px] font-bold leading-tight tracking-tighter text-[#b44d45]"
+              >
+                50%
+                <br />
+                80%
+              </span>
+            </aside>
+            <div className="relative flex h-full flex-col justify-between overflow-hidden border border-border bg-secondary/40 p-7">
               <motion.div
                 className="absolute inset-0 bg-gradient-to-br from-brand/5 to-transparent opacity-0"
                 whileHover={{ opacity: 1 }}
                 transition={{ duration: 300 }}
               />
-              <div className="relative z-10">
-                <div className="inline-flex items-center gap-2 font-mono text-xs tracking-[0.18em] text-muted-foreground uppercase">
-                  <ShieldCheck className="size-4 text-brand" />
-                  Two-tier certification
-                </div>
-                <h3 className="mt-3 text-lg font-medium tracking-tight text-foreground">
+              <div className="relative z-10 lg:pt-20">
+                <h3 className="text-lg font-medium tracking-tight text-foreground">
                   Verifiable on Polygon PoS
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
@@ -171,8 +196,88 @@ export function Academy() {
                   <strong>Polygon Verified Honors (≥80%):</strong> Soulbound smart contract on
                   Polygon with a public verification link for employers.
                 </p>
-              </div>
-              <div className="relative z-10">
+                <motion.aside
+                  aria-label="Illustrative certificate verification flow"
+                  initial={reducedMotion ? false : { opacity: 0, y: 10, rotate: 1 }}
+                  whileInView={reducedMotion ? undefined : { opacity: 1, y: 0, rotate: -1 }}
+                  viewport={{ once: true, margin: "0px 0px -10% 0px" }}
+                  transition={{ duration: 0.65, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+                  className="mt-5 border border-brand/25 bg-brand/5 p-4 shadow-sm"
+                >
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="font-mono text-[10px] tracking-[0.16em] text-muted-foreground uppercase">
+                      Verification flow
+                    </span>
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-brand/20 bg-background/70 px-2 py-1 font-mono text-[10px] text-foreground">
+                      <ShieldCheck className="size-3 text-brand" />
+                      Polygon PoS
+                    </span>
+                  </div>
+                  <div className="mt-3 grid grid-cols-3 gap-2 font-mono text-[10px] text-muted-foreground">
+                    <span className="flex flex-col items-center gap-1.5 text-center">
+                      <span className="flex size-7 items-center justify-center rounded-full border border-border bg-background text-foreground">
+                        1
+                      </span>
+                      Deploy
+                    </span>
+                    <span className="flex flex-col items-center gap-1.5 text-center">
+                      <motion.span
+                        initial={reducedMotion ? false : { scale: 0.7, opacity: 0.5 }}
+                        whileInView={
+                          reducedMotion
+                            ? undefined
+                            : {
+                                scale: [1, 1.08, 1],
+                                boxShadow: [
+                                  "0 0 0 0 rgb(180 77 69 / 0%)",
+                                  "0 0 0 5px rgb(180 77 69 / 18%)",
+                                  "0 0 0 0 rgb(180 77 69 / 0%)",
+                                ],
+                              }
+                        }
+                        viewport={{ once: true }}
+                        transition={{
+                          duration: 1.5,
+                          delay: 0.55,
+                          repeat: reducedMotion ? 0 : Infinity,
+                          repeatDelay: 0.8,
+                          ease: "easeInOut",
+                        }}
+                        className="flex size-7 items-center justify-center rounded-full border border-brand/40 bg-brand/10 text-brand"
+                      >
+                        <CheckCircle2 className="size-4" />
+                      </motion.span>
+                      <motion.span
+                        whileInView={
+                          reducedMotion
+                            ? undefined
+                            : { opacity: [0.75, 1, 0.75], scale: [1, 1.05, 1] }
+                        }
+                        viewport={{ once: true }}
+                        transition={{
+                          duration: 1.5,
+                          delay: 0.55,
+                          repeat: reducedMotion ? 0 : Infinity,
+                          repeatDelay: 0.8,
+                          ease: "easeInOut",
+                        }}
+                        className="origin-center font-semibold text-brand"
+                      >
+                        Verify
+                      </motion.span>
+                    </span>
+                    <span className="flex flex-col items-center gap-1.5 text-center">
+                      <span className="flex size-7 items-center justify-center rounded-full border border-border bg-background text-foreground">
+                        3
+                      </span>
+                      Share link
+                    </span>
+                  </div>
+                  <p className="mt-3 border-t border-brand/15 pt-2 text-center font-mono text-[10px] text-muted-foreground">
+                    Explorer: <span className="text-foreground">PolygonScan</span>
+                    {" · public proof link"}
+                  </p>
+                </motion.aside>
                 <p className="mt-5 font-mono text-xs text-muted-foreground">
                   Min. 75% attendance · Final project (40%) + Labs (25%) + Exam (15%)
                 </p>
@@ -182,7 +287,7 @@ export function Academy() {
         </div>
 
         {/* Platform (Academy) Directories */}
-        <Reveal className="mt-20 border-t border-border pt-14" variant="fade-up">
+        <Reveal className="mt-12 hidden border-t border-border pt-10 md:block" variant="fade-up">
           <div>
             <TextReveal
               split="words"
@@ -201,7 +306,7 @@ export function Academy() {
             </p>
           </div>
 
-          <RevealGroup className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3" stagger={0.08}>
+          <RevealGroup className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3" stagger={0.08}>
             {[
               {
                 name: "AWS Cloud Practitioner Prep",
@@ -277,22 +382,17 @@ function CourseCard({
       }}
       transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
     >
-      {/* Bottom-right notebook pull-up on hover */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute bottom-3 right-3 z-20 translate-y-10 rotate-6 scale-95 opacity-0 transition-all duration-500 ease-out group-hover:translate-y-0 group-hover:rotate-0 group-hover:scale-100 group-hover:opacity-100"
-      >
-        <div className="relative rounded-tl-xl border border-amber-900/20 bg-[#fffaf0] px-3 py-2 text-[#30291f] shadow-lg">
-          <div className="mb-1 flex items-center gap-1.5">
-            <span className="size-1.5 rounded-full bg-brand" />
-            <span className="font-mono text-[10px] uppercase tracking-wider text-amber-800/70">
-              Lab Note
-            </span>
+      {/* Bottom-right page peel: the corner curls up and reveals the page underneath */}
+      <div aria-hidden="true" className="page-peel">
+        <div className="peel-under">
+          <div className="peel-note">
+            <span className="peel-kicker">Lab note</span>
+            <p>{iconConfig.note}</p>
+            <span className="peel-arrow">→</span>
           </div>
-          <p className="font-mono text-xs font-semibold tracking-tight text-[#30291f]">
-            {iconConfig.note} →
-          </p>
-          <div className="mt-1.5 h-0.5 w-full bg-sky-700/20" />
+        </div>
+        <div className="peel-flap">
+          <div className="peel-flap-face" />
         </div>
       </div>
       <div className="relative z-10">

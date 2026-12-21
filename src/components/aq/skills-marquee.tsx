@@ -1,9 +1,11 @@
-import { Container, Section } from "@/components/aq/layout";
+import { Section } from "@/components/aq/layout";
 
 import { useReducedMotion } from "motion/react"
 import { Reveal } from "@/components/aq/reveal"
 
 const skills = [
+  "Azure",
+  "GitHub Actions",
   "Solidity",
   "Foundry",
   "Hardhat",
@@ -18,8 +20,6 @@ const skills = [
   "Docker",
   ".NET",
   "Vue",
-  "Azure",
-  "GitHub Actions",
 ]
 
 export function SkillsMarquee() {
@@ -27,63 +27,52 @@ export function SkillsMarquee() {
 
   if (reduced) {
     return (
-      <Section className="overflow-hidden border-b border-border" aria-label="Skills">
-        <Container>
-          <div className="flex flex-wrap gap-3 justify-center" role="list">
-            {skills.map((skill) => (
-              <span key={skill} role="listitem" className="px-4 py-1.5 text-sm font-mono text-muted-foreground border border-border rounded-full bg-background/50 backdrop-blur-sm">
-                {skill}
-              </span>
-            ))}
-          </div>
-        </Container>
+      <Section className="skills-marquee-section overflow-hidden border-b border-border" aria-label="Skills">
+        <div className="flex w-full flex-wrap justify-center gap-2 px-4 md:px-8" role="list">
+          {skills.map((skill) => (
+            <span key={skill} role="listitem" className="rounded-full border border-border bg-background/50 px-3 py-1 font-mono text-sm text-muted-foreground backdrop-blur-sm">
+              {skill}
+            </span>
+          ))}
+        </div>
       </Section>
     )
   }
 
   return (
-    <Section className="relative overflow-hidden border-b border-border" aria-label="Skills">
-      <Container>
-        <Reveal variant="fade-up">
-          <div className="overflow-hidden">
-            <div
-              className="flex gap-4 animate-marquee"
-              role="list"
-              aria-label="Technologies and skills"
-              style={{
-                animation: "marquee 30s linear infinite",
-                width: "max-content",
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.animationPlayState = "paused"
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.animationPlayState = "running"
-              }}
-            >
-              {skills.map((skill) => (
-                <span
-                  key={skill}
-                  role="listitem"
-                  className="flex items-center gap-2 whitespace-nowrap px-5 py-2 text-sm font-mono text-foreground/80 border border-border/50 rounded-full bg-background/60 backdrop-blur-sm hover:bg-brand/10 hover:border-brand/30 hover:text-brand transition-all duration-300"
-                >
-                  {skill}
-                </span>
-              ))}
-              {/* Duplicate for seamless loop */}
-              {skills.map((skill) => (
-                <span
-                  key={`${skill}-duplicate`}
-                  role="listitem"
-                  className="flex items-center gap-2 whitespace-nowrap px-5 py-2 text-sm font-mono text-foreground/80 border border-border/50 rounded-full bg-background/60 backdrop-blur-sm hover:bg-brand/10 hover:border-brand/30 hover:text-brand transition-all duration-300"
-                >
-                  {skill}
-                </span>
-              ))}
-            </div>
+    <Section className="skills-marquee-section relative overflow-hidden border-b border-border" aria-label="Skills">
+      <Reveal variant="fade-up" className="w-full">
+        <div className="w-full overflow-hidden">
+          <div
+            className="flex w-max gap-2"
+            role="list"
+            aria-label="Technologies and skills"
+            style={{
+              animation: "marquee 30s linear infinite",
+              willChange: "transform",
+            }}
+          >
+            {skills.map((skill) => (
+              <span
+                key={skill}
+                role="listitem"
+                className="flex items-center gap-2 whitespace-nowrap rounded-full border border-border/50 bg-background/60 px-3 py-1 font-mono text-sm text-foreground/80 backdrop-blur-sm transition-colors duration-300 hover:border-brand/30 hover:bg-brand/10 hover:text-brand"
+              >
+                {skill}
+              </span>
+            ))}
+            {skills.map((skill) => (
+              <span
+                key={`${skill}-duplicate`}
+                role="listitem"
+                className="flex items-center gap-2 whitespace-nowrap rounded-full border border-border/50 bg-background/60 px-3 py-1 font-mono text-sm text-foreground/80 backdrop-blur-sm transition-colors duration-300 hover:border-brand/30 hover:bg-brand/10 hover:text-brand"
+              >
+                {skill}
+              </span>
+            ))}
           </div>
-        </Reveal>
-      </Container>
+        </div>
+      </Reveal>
 
       <style>{`
         @keyframes marquee {

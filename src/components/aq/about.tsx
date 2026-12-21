@@ -1,9 +1,10 @@
 import { Container, Section } from "@/components/aq/layout";
 
-import { useState } from "react"
-import { motion, useReducedMotion } from "motion/react"
+import { useEffect, useRef, useState } from "react"
+import { motion, useInView, useReducedMotion } from "motion/react"
 import { Reveal, RevealGroup, RevealItem, TextReveal } from "@/components/aq/reveal"
 import { brand } from "@/lib/brand"
+import { BrandWordmark } from "@/components/aq/brand-wordmark"
 import { cn } from "@/lib/utils"
 
 const stackItems = [
@@ -22,6 +23,15 @@ const values = [
 
 export function About() {
   const reduced = useReducedMotion()
+  const aboutHeaderRef = useRef<HTMLDivElement>(null)
+  const aboutHeaderInView = useInView(aboutHeaderRef, { amount: 0.1 })
+
+  useEffect(() => {
+    const root = document.documentElement
+    if (aboutHeaderInView) root.setAttribute("data-about-brand-active", "true")
+    else root.removeAttribute("data-about-brand-active")
+    return () => root.removeAttribute("data-about-brand-active")
+  }, [aboutHeaderInView])
 
   return (
     <Section id="about" data-mood="edu" className="relative border-b border-border">
@@ -46,17 +56,14 @@ export function About() {
 
       <Container>
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
-          <div>
+          <div ref={aboutHeaderRef}>
             <Reveal variant="fade-up">
-              <TextReveal
-                split="words"
-                stagger={0.05}
-                duration={0.5}
-                as="p"
-                className="font-mono text-xs tracking-[0.18em] text-muted-foreground uppercase"
-              >
-                About {brand.name}
-              </TextReveal>
+              <div className="flex items-center gap-2 font-mono text-xs tracking-[0.18em] text-muted-foreground uppercase">
+                <TextReveal split="words" stagger={0.05} duration={0.5} as="p">
+                  About
+                </TextReveal>
+                <BrandWordmark className="about-brand-scan" />
+              </div>
             </Reveal>
 
             <Reveal delay={0.06} variant="slide-up" duration={0.8}>
@@ -70,11 +77,11 @@ export function About() {
                 <p>
                   Led by <span className="text-foreground">{brand.founder.name}</span> (
                   {brand.founder.currentRole} &amp; Master&apos;s student in Software and Computer
-                  Engineering at UBT), {brand.name} brings practical production engineering to local
-                  businesses and aspiring developers alike.
+                  Engineering at UBT), <BrandWordmark /> brings practical production engineering
+                  to local businesses and aspiring developers alike.
                 </p>
                 <p>
-                  On the studio side, we have shipped 20+ websites and custom software systems for
+                  On the studio side, we have shipped over 163 websites and custom software systems for
                   local companies — from construction and clinics to barbershops, restaurants, and
                   legal consultancies.
                 </p>

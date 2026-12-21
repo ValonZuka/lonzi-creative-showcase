@@ -1,10 +1,11 @@
 
-import { useEffect, useState } from "react"
+import { useEffect, useState, type MouseEvent } from "react"
 import Link from "@/components/aq/link"
 import { Menu, X, ArrowUpRight } from "lucide-react"
 import { motion, AnimatePresence, useScroll, useTransform } from "motion/react"
 import { Button } from "@/components/aq/ui/button"
 import { brand } from "@/lib/brand"
+import { BrandWordmark } from "@/components/aq/brand-wordmark"
 import { cn } from "@/lib/utils"
 import { ThemeToggle } from "@/components/aq/theme-toggle"
 import { Container } from "@/components/aq/layout"
@@ -16,6 +17,60 @@ const links = [
   { href: "#about", label: "About" },
   { href: "#contact", label: "Contact" },
 ]
+
+let pendingNavScroll: (() => void) | undefined
+
+function navigateToAnchor(event: MouseEvent<HTMLAnchorElement>, href: string) {
+  const id = href.startsWith("#") ? href.slice(1) : ""
+  const target = id ? document.getElementById(id) : null
+  if (!target) return
+
+  event.preventDefault()
+  if (pendingNavScroll) {
+    window.removeEventListener("aq:landed", pendingNavScroll)
+    pendingNavScroll = undefined
+  }
+
+  if (window.location.hash) {
+    window.history.replaceState(
+      window.history.state,
+      "",
+      `${window.location.pathname}${window.location.search}`,
+    )
+  }
+
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  const scrollToTarget = () => {
+    target.scrollIntoView({
+      behavior: reducedMotion ? "auto" : "smooth",
+      block: "start",
+    })
+  }
+  const services = document.getElementById("services")
+  const targetTop = target.getBoundingClientRect().top + window.scrollY
+  const servicesTop = services ? services.getBoundingClientRect().top + window.scrollY : 0
+  const crossesServices =
+    services !== null &&
+    ((window.scrollY < servicesTop && targetTop > servicesTop) ||
+      (window.scrollY > servicesTop && targetTop < servicesTop))
+  const pinnedServices = document.documentElement.style.overflowY === "hidden"
+  const desktopPillarAnimation =
+    !reducedMotion &&
+    window.matchMedia("(min-width: 1024px) and (hover: hover) and (pointer: fine)").matches
+
+  if (desktopPillarAnimation && (crossesServices || pinnedServices)) {
+    const resumeNavScroll = () => {
+      pendingNavScroll = undefined
+      window.requestAnimationFrame(scrollToTarget)
+    }
+    pendingNavScroll = resumeNavScroll
+    window.addEventListener("aq:landed", resumeNavScroll, { once: true })
+  }
+
+  window.requestAnimationFrame(() => {
+    scrollToTarget()
+  })
+}
 
 export function Nav() {
   const [open, setOpen] = useState(false)
@@ -61,14 +116,17 @@ export function Nav() {
           <Link
             href="#top"
             className="inline-flex items-baseline gap-2 text-[15px] font-medium tracking-tight text-foreground"
-            onClick={() => setOpen(false)}
+            onClick={(event) => {
+              setOpen(false)
+              navigateToAnchor(event, "#top")
+            }}
           >
             <motion.span
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
               transition={{ type: "spring", stiffness: 400, damping: 17 }}
             >
-              {brand.name}
+              <BrandWordmark variant="nav" animateLetters />
             </motion.span>
             <span className="font-mono text-[10px] tracking-[0.18em] text-muted-foreground uppercase">
               {brand.legalSuffix}
@@ -80,9 +138,11 @@ export function Nav() {
               <MagneticNavItem key={link.href} index={index}>
                 <Link
                   href={link.href}
+                  aria-label={link.label}
+                  onClick={(event) => navigateToAnchor(event, link.href)}
                   className="relative text-sm text-muted-foreground transition-colors hover:text-foreground after:absolute after:bottom-[-4px] after:left-0 after:h-0.5 after:w-0 after:bg-brand after:origin-bottom-left after:transition-transform hover:after:w-full hover:after:scale-x-100"
                 >
-                  {link.label}
+                  <NavLabel label={link.label} />
                 </Link>
               </MagneticNavItem>
             ))}
@@ -94,7 +154,7 @@ export function Nav() {
                 size="sm"
                 variant="outline"
                 className="gap-1.5"
-                render={<Link href="#contact" />}
+                render={<Link href="#contact" onClick={(event) => navigateToAnchor(event, "#contact")} />}
                 nativeButton={false}
               >
                 Let&apos;s talk
@@ -148,10 +208,14 @@ export function Nav() {
                   >
                     <Link
                       href={link.href}
-                      onClick={() => setOpen(false)}
+                      onClick={(event) => {
+                        setOpen(false)
+                        navigateToAnchor(event, link.href)
+                      }}
+                      aria-label={link.label}
                       className="block py-3 text-base text-foreground"
                     >
-                      {link.label}
+                      <NavLabel label={link.label} />
                     </Link>
                   </motion.li>
                 ))}
@@ -166,7 +230,7 @@ export function Nav() {
                     <Button
                       className="mt-4 w-full gap-1.5"
                       onClick={() => setOpen(false)}
-                      render={<Link href="#contact" />}
+                      render={<Link href="#contact" onClick={(event) => navigateToAnchor(event, "#contact")} />}
                       nativeButton={false}
                     >
                       Let&apos;s talk
@@ -180,6 +244,22 @@ export function Nav() {
         </AnimatePresence>
       </header>
     </>
+  )
+}
+
+function NavLabel({ label }: { label: string }) {
+  return (
+    <span aria-hidden="true" className="nav-shake-label">
+      {Array.from(label).map((character, index) => (
+        <span
+          key={`${character}-${index}`}
+          className="nav-shake-letter"
+          style={{ "--letter-index": index } as React.CSSProperties}
+        >
+          {character === " " ? "\u00a0" : character}
+        </span>
+      ))}
+    </span>
   )
 }
 
