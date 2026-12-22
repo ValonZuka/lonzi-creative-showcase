@@ -157,7 +157,7 @@ export function About() {
 
 /**
  * Prishtina photo: revealed top-to-bottom (clip-path wipe + slow settle zoom) with a
- * scanning accent line. Drop the file at public/images/prishtina.jpg; if it is missing
+ * scanning accent line. Drop the file at public/images/prishtina.webp; if it is missing
  * the block falls back to a drawn skyline so the layout never breaks.
  */
 function PrishtinaPhoto() {
@@ -190,7 +190,7 @@ function PrishtinaPhoto() {
             <SkylineFallback />
           ) : (
             <img
-              src="/images/prishtina.jpg"
+              src="/images/prishtina.webp"
               alt="Aerial view of Prishtina, Kosovo"
               width={1200}
               height={1500}

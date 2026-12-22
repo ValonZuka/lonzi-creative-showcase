@@ -9,7 +9,7 @@ const IN_VIEW = { once: true, margin: "0px 0px -14% 0px" } as const
 
 type RevealProps = {
   children: ReactNode
-  className?: string
+  className?: string | undefined
   delay?: number
   y?: number
   duration?: number
@@ -73,7 +73,7 @@ export function RevealGroup({
   delayChildren = 0,
 }: {
   children: ReactNode
-  className?: string
+  className?: string | undefined
   stagger?: number
   delayChildren?: number
 }) {
@@ -108,7 +108,7 @@ export function RevealItem({
   delay = 0,
 }: {
   children: ReactNode
-  className?: string
+  className?: string | undefined
   y?: number
   variant?: "fade-up" | "fade-in" | "slide-up" | "scale-up" | "slide-left" | "slide-right"
   duration?: number
@@ -154,7 +154,7 @@ export function TextReveal({
   variant = "fade-up",
 }: {
   children: ReactNode
-  className?: string
+  className?: string | undefined
   split?: "chars" | "words" | "lines"
   delay?: number
   stagger?: number

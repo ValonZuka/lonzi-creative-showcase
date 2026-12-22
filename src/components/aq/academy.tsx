@@ -199,7 +199,7 @@ export function Academy() {
                 <motion.aside
                   aria-label="Illustrative certificate verification flow"
                   initial={reducedMotion ? false : { opacity: 0, y: 10, rotate: 1 }}
-                  whileInView={reducedMotion ? undefined : { opacity: 1, y: 0, rotate: -1 }}
+                  whileInView={reducedMotion ? {} : { opacity: 1, y: 0, rotate: -1 }}
                   viewport={{ once: true, margin: "0px 0px -10% 0px" }}
                   transition={{ duration: 0.65, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
                   className="mt-5 border border-brand/25 bg-brand/5 p-4 shadow-sm"
@@ -225,7 +225,7 @@ export function Academy() {
                         initial={reducedMotion ? false : { scale: 0.7, opacity: 0.5 }}
                         whileInView={
                           reducedMotion
-                            ? undefined
+                            ? {}
                             : {
                                 scale: [1, 1.08, 1],
                                 boxShadow: [
@@ -250,7 +250,7 @@ export function Academy() {
                       <motion.span
                         whileInView={
                           reducedMotion
-                            ? undefined
+                            ? {}
                             : { opacity: [0.75, 1, 0.75], scale: [1, 1.05, 1] }
                         }
                         viewport={{ once: true }}

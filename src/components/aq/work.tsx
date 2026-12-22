@@ -121,7 +121,7 @@ function FeaturedProject({ project, index }: { project: Project; index: number }
   )
 }
 
-function CompactProject({ project, className }: { project: Project; className?: string }) {
+function CompactProject({ project, className }: { project: Project; className?: string | undefined }) {
   return (
     <RevealItem className={cn("h-full", className)} variant="fade-up" y={20}>
       <motion.article

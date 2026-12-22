@@ -567,8 +567,10 @@ html.dark .hero-art video { mix-blend-mode: screen; }
 }
 @media (min-width: 768px) { .hero-section { padding-top: 128px; } }
 .aq-nav { isolation: isolate; background: color-mix(in srgb, var(--background) 96%, transparent); backdrop-filter: blur(18px); }
-[data-mascot="lynx"] .companion-art { color: var(--lynx-orange); }
-[data-mascot="eagle"] .companion-art { color: var(--gold); }
+/* Brand characters: ink by default (follows light/dark), recoloured per page theme */
+[data-mascot] .companion-art { color: var(--foreground); }
+[data-mood="edu"] [data-mascot] .companion-art { color: #1d2b4f; filter: drop-shadow(1px 2px 0 rgba(29, 43, 79, .25)) !important; }
+[data-mood="achievement"] [data-mascot] .companion-art { color: var(--accent, #ffd23f); filter: drop-shadow(3px 0 0 #000) drop-shadow(-3px 0 0 #000) drop-shadow(0 3px 0 #000) drop-shadow(0 -3px 0 #000) !important; }
 [data-mood="blockchain"] [data-mascot="lynx"] .companion-art { color: #19e6ff; filter: drop-shadow(0 0 7px #19e6ff) drop-shadow(0 0 22px #19e6ff) !important; animation: lynx-charge 2.4s ease-in-out infinite; }
 [data-mood="blockchain"] [data-mascot="eagle"] .companion-art { color: #ff254d; filter: drop-shadow(0 0 7px #ff254d) drop-shadow(0 0 24px #ff254d) !important; animation: eagle-charge 2.4s ease-in-out infinite; }
 [data-mood="blockchain"] [data-mascot="lynx"] .companion-art,
@@ -837,7 +839,7 @@ html.dark .hero-art video { mix-blend-mode: screen; }
   50% { transform: translate3d(calc(var(--dx) * 0.35 * var(--amp)), calc(var(--dy) * var(--amp)), 0) rotate(var(--r0)); }
   75% { transform: translate3d(calc(var(--dx) * -1 * var(--amp)), calc(var(--dy) * 0.3 * var(--amp)), 0) rotate(calc(var(--r0) * -0.6)); }
 }
-.sector-float { animation: sector-drift var(--dur, 10s) ease-in-out var(--delay, 0s) infinite; will-change: transform; backdrop-filter: blur(2px); }
+.sector-float { animation: sector-drift var(--dur, 10s) ease-in-out var(--delay, 0s) infinite; will-change: transform; }
 .sector-float:hover { animation-play-state: paused; }
 .sector-node { position: absolute; top: 12px; right: 12px; width: 7px; height: 7px; border-radius: 1px; background: var(--neon-cyan); box-shadow: 0 0 8px var(--neon-cyan); animation: node-pulse 2.4s ease-in-out infinite; }
 .sector-node[data-tone="red"] { background: #ff254d; box-shadow: 0 0 8px #ff254d; animation-delay: -1.2s; }

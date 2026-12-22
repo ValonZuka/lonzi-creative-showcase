@@ -1,21 +1,32 @@
-import { defineConfig } from "@lovable.dev/vite-tanstack-config";
+
+import { defineConfig } from "vite";
+import { tanstackStart } from "@tanstack/react-start/plugin/vite";
+import viteReact from "@vitejs/plugin-react";
+import tailwindcss from "@tailwindcss/vite";
+import { nitro } from "nitro/vite";
 
 export default defineConfig({
-  tanstackStart: {
-    // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
-    // nitro/vite builds from this
-    server: { entry: "server" },
+  plugins: [
+    tailwindcss(),
+    tanstackStart(),
+    viteReact(),
+    nitro({
+      preset: "node-server",
+    }),
+  ],
+
+  resolve: {
+    tsconfigPaths: true,
   },
-  vite: {
-    server: {
-      host: true,
-      allowedHosts: [
-        ".trycloudflare.com",
-        ".lhr.life",
-        ".pinggy.link",
-        ".pinggy-free.link",
-        ".pinggy.io",
-      ],
-    },
+
+  server: {
+    host: true,
+    allowedHosts: [
+      ".trycloudflare.com",
+      ".lhr.life",
+      ".pinggy.link",
+      ".pinggy-free.link",
+      ".pinggy.io",
+    ],
   },
 });

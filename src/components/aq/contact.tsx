@@ -91,7 +91,7 @@ export function Contact() {
               >
                 <div className="contact-avatar-frame size-[76px] shrink-0 rounded-2xl border-2 border-brand/50 bg-secondary p-1 shadow-lg">
                   <img
-                    src="/images/lonzi.png"
+                    src="/images/lonzi.webp"
                     alt={brand.founder.name}
                     width="96"
                     height="96"
@@ -319,7 +319,7 @@ function ContactFusion({ reduced }: { reduced: boolean | null }) {
           className="absolute size-36 rounded-full border border-amber-300/70 shadow-[0_0_30px_rgba(251,191,36,0.25)]"
         />
         <img
-          src="/images/png-crops/aquilynx-full-logo.png"
+          src="/images/png-crops/aquilynx-full-logo.webp"
           alt="AQUILYNX logo"
           width="1344"
           height="756"

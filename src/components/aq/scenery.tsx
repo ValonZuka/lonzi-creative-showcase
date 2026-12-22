@@ -17,7 +17,9 @@ export function ExperienceScenery() {
       delete document.documentElement.dataset["experienceDomain"]
     }
     window.dispatchEvent(new Event("aq:experience-domain"))
-    return () => delete document.documentElement.dataset["experienceDomain"]
+    return () => {
+      delete document.documentElement.dataset["experienceDomain"]
+    }
   }, [inExperience])
 
   return (

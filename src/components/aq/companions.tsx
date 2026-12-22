@@ -235,7 +235,7 @@ function Character(props: {
             <span className={hop ? "char-hop block" : "block"} onAnimationEnd={(e) => e.target === e.currentTarget && onDone()}>
               {who === "eagle" ? (
                 <EagleArtwork
-                  className="companion-art char-wing w-16 select-none transition-[filter,scale] duration-300 md:w-24 lg:w-32 2xl:w-40"
+                  className="companion-art char-wing w-20 select-none transition-[filter,scale] duration-300 md:w-28 lg:w-36 2xl:w-44"
                   style={{ scale: hover ? "1.08" : "1", filter: glow }}
                 />
               ) : (
@@ -254,73 +254,30 @@ function Character(props: {
 }
 
 import type { CSSProperties } from "react";
+import { EAGLE_PATH, LYNX_PATH } from "@/components/aq/companion-paths";
 
-export function LynxArtwork({
-  className,
-  style,
-}: {
-  className?: string;
-  style?: CSSProperties;
-}) {
+/** The AQUILYNX lynx (front-facing head mark). Colour comes from currentColor, so themes can recolour it. */
+export function LynxArtwork({ className, style }: { className?: string; style?: CSSProperties }) {
   return (
-    <svg
-      viewBox="0 0 160 160"
-      fill="none"
-      aria-hidden="true"
-      focusable="false"
-      className={className}
-      style={style}
-    >
-      <path
-        d="M38 54 27 16l30 28c14-8 32-8 46 0l30-28-11 38c10 14 12 34 4 51-9 19-27 31-46 31s-37-12-46-31c-8-17-6-37 4-51Z"
-        fill="currentColor"
-        fillOpacity=".12"
-        stroke="currentColor"
-        strokeWidth="3"
-        strokeLinejoin="round"
-      />
-      <path d="m38 54 11 8m73-8-11 8M58 84h.1m43 0h.1" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
-      <path d="m75 101 5 4 5-4m-5 4v7m-2-2c-12 6-20 7-30 5m31-5c12 6 20 7 30 5" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
-      <path d="m31 95-18-4m19 12-19 2m116-10 18-4m-19 12 19 2" stroke="currentColor" strokeWidth="2" strokeLinecap="round" opacity=".8" />
-      <path d="m46 51-7-13m75 13 7-13" stroke="currentColor" strokeWidth="2" strokeLinecap="round" opacity=".7" />
+    <svg viewBox={`0 0 ${LYNX_PATH.w} ${LYNX_PATH.h}`} fill="currentColor" fillRule="evenodd" aria-hidden="true" focusable="false" className={className} style={style}>
+      <path d={LYNX_PATH.d} />
     </svg>
   );
 }
 
+/** The AQUILYNX eagle in flight. Mirrored by default so it faces into the page from the right-hand side. */
 export function EagleArtwork({
   className,
   style,
+  flip = true,
 }: {
   className?: string;
   style?: CSSProperties;
+  flip?: boolean;
 }) {
   return (
-    <svg
-      viewBox="0 0 180 150"
-      fill="none"
-      aria-hidden="true"
-      focusable="false"
-      className={className}
-      style={style}
-    >
-      <path
-        d="M86 72C62 51 35 43 9 48c15 11 22 25 37 36 11 8 24 12 39 12m9-24c24-21 51-29 77-24-15 11-22 25-37 36-11 8-24 12-39 12"
-        fill="currentColor"
-        fillOpacity=".12"
-        stroke="currentColor"
-        strokeWidth="3"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M88 60c-9-10-10-25-3-36 7-10 23-12 32-4 8 7 8 18 2 26l21 8-20 7c-3 17-11 32-25 43-2 2-4 5-5 10-1-5-3-8-5-10-14-11-22-26-25-43"
-        fill="currentColor"
-        fillOpacity=".16"
-        stroke="currentColor"
-        strokeWidth="3"
-        strokeLinejoin="round"
-      />
-      <path d="m117 23 10 3-10 5m-18 2h.1m14 0h.1M85 114l-8 17m17-17 8 17m-25 0h35" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
-      <path d="M25 57 47 76m-10-30 20 25m98-14-22 19m10-30-20 25" stroke="currentColor" strokeWidth="2" strokeLinecap="round" opacity=".65" />
+    <svg viewBox={`0 0 ${EAGLE_PATH.w} ${EAGLE_PATH.h}`} fill="currentColor" fillRule="evenodd" aria-hidden="true" focusable="false" className={className} style={style}>
+      <path d={EAGLE_PATH.d} transform={flip ? `translate(${EAGLE_PATH.w} 0) scale(-1 1)` : undefined} />
     </svg>
   );
 }

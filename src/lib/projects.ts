@@ -31,7 +31,7 @@ export const projects: Project[] = [
     githubUrl: "https://github.com/ValonZuka/SentinelAI",
     featured: true,
     note: "Built as an applied Big Data Security platform; educational SOC simulation.",
-    image: "/projects/sentinelai.png",
+    image: "/projects/sentinelai.webp",
     status: "Prototype",
   },
   {
@@ -45,7 +45,7 @@ export const projects: Project[] = [
     stack: ["Solidity", "Hardhat", "TypeScript", "OpenZeppelin"],
     githubUrl: "https://github.com/ValonZuka/smart-contract-assessment",
     featured: true,
-    image: "/projects/smart-contract.png",
+    image: "/projects/smart-contract.webp",
     status: "Prototype",
   },
   {
