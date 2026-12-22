@@ -146,9 +146,24 @@ export function About() {
 
         {/* Return to cool mood trigger */}
         <Reveal className="mt-16 text-center" variant="fade-up" delay={0.3}>
-          <p id="mood-return-cool" className="text-lg font-medium text-muted-foreground italic max-w-2xl mx-auto">
-            Founded in Kosovo by an engineer who builds and teaches.
-          </p>
+          <div
+            id="mood-return-cool"
+            data-companion-cue="Enjoying the web? C'mon, let's connect!"
+            className="mx-auto max-w-2xl"
+          >
+            <p className="text-lg font-medium text-foreground">
+              Enjoying the web? C&apos;mon,{" "}
+              <a
+                href="#contact"
+                className="text-brand underline decoration-brand/40 underline-offset-4 transition-colors hover:decoration-brand"
+              >
+                let&apos;s connect!
+              </a>
+            </p>
+            <p className="mt-2 text-sm italic text-muted-foreground">
+              Founded in Kosovo by an engineer who builds and teaches.
+            </p>
+          </div>
         </Reveal>
       </Container>
     </Section>

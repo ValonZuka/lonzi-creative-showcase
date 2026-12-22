@@ -22,10 +22,14 @@ export function Companions() {
   const { cycleMood } = useMood();
   const [hop, setHop] = useState<Who | null>(null);
   const [toast, setToast] = useState<string | null>(null);
+  const [cue, setCue] = useState<string | null>(null);
+  const [drawerOpen, setDrawerOpen] = useState(false);
   const toastTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
 
   const wrapRefs = { lynx: useRef<HTMLDivElement>(null), eagle: useRef<HTMLDivElement>(null) };
   const leanRefs = { lynx: useRef<HTMLButtonElement>(null), eagle: useRef<HTMLButtonElement>(null) };
+  const cueRef = useRef<string | null>(null);
+  const drawerOpenRef = useRef(false);
 
   const sim = useRef({
     raf: 0,
@@ -56,6 +60,7 @@ export function Companions() {
     const experienceProgress = experience
       ? clamp01((vh - experience.getBoundingClientRect().top) / (vh + experience.offsetHeight))
       : 0;
+    const orbiting = inExperience && !reduced;
 
     // How engaged the pillars section is (0 = away, 1 = standing on capitals) and how far down the shafts we are.
     let wTarget = 0;
@@ -74,7 +79,14 @@ export function Companions() {
     s.tilt.x += (s.tiltTarget.x - s.tilt.x) * ease(8);
     s.tilt.y += (s.tiltTarget.y - s.tilt.y) * ease(8);
 
-    let moving = Math.abs(wTarget - s.pillarW) > 0.002 || Math.abs(s.tiltTarget.x - s.tilt.x) > 0.001 || Math.abs(s.tiltTarget.y - s.tilt.y) > 0.001;
+    const messagePerchActive =
+      cueRef.current === "Have you ever watched TRON?" && drawerOpenRef.current;
+    let moving =
+      orbiting ||
+      (messagePerchActive && !reduced) ||
+      Math.abs(wTarget - s.pillarW) > 0.002 ||
+      Math.abs(s.tiltTarget.x - s.tilt.x) > 0.001 ||
+      Math.abs(s.tiltTarget.y - s.tilt.y) > 0.001;
 
     (["lynx", "eagle"] as Who[]).forEach((who) => {
       const wrap = wrapRefs[who].current;
@@ -82,16 +94,24 @@ export function Companions() {
       if (!wrap || !lean) return;
       const w = wrap.offsetWidth;
       const h = wrap.offsetHeight;
+      const messageDrawer = messagePerchActive && who === "eagle"
+        ? document.getElementById("companion-message-drawer")
+        : null;
 
       // Side / corner resting position
       let bx: number;
       let by: number;
-      if (inExperience && !reduced) {
-        const drift = Math.sin(experienceProgress * Math.PI) * Math.min(vw * 0.055, 72);
-        bx = who === "lynx" ? 20 + drift : vw - w - 20 - drift;
-        const verticalProgress =
-          who === "lynx" ? 0.76 - 0.54 * experienceProgress : 0.2 + 0.54 * experienceProgress;
-        by = vh * verticalProgress - h / 2;
+      if (messageDrawer) {
+        const drawerRect = messageDrawer.getBoundingClientRect();
+        bx = drawerRect.left + drawerRect.width / 2 - w / 2;
+        by = Math.max(12, drawerRect.top - h + 18);
+      } else if (orbiting) {
+        const angle =
+          now / 5000 + experienceProgress * Math.PI * 2 + (who === "eagle" ? Math.PI : 0);
+        const centerX = Math.min(vw * 0.28, 250);
+        const centerY = vh * 0.38;
+        bx = centerX + Math.cos(angle) * Math.min(vw * 0.14, 160) - w / 2;
+        by = centerY + Math.sin(angle) * Math.min(vh * 0.18, 150) - h / 2;
       } else if (compact) {
         bx = who === "lynx" ? 8 : vw - w - 8;
         by = vh - h - 14;
@@ -115,7 +135,7 @@ export function Companions() {
       const key = who === "lynx" ? "lynx" : stacked ? "eagle-m" : "eagle";
       const cap = document.querySelector<HTMLElement>(`[data-perch="${key}"]`);
       const base = document.querySelector<HTMLElement>(`[data-perch-base="${key}"]`);
-      if (cap && base && s.pillarW > 0.001) {
+      if (!messageDrawer && cap && base && s.pillarW > 0.001) {
         const cr = cap.getBoundingClientRect();
         const br = base.getBoundingClientRect();
         const px = cr.left - w / 2;
@@ -126,6 +146,7 @@ export function Companions() {
 
       wrap.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0)`;
       wrap.style.opacity = "1";
+      wrap.style.zIndex = messageDrawer ? "45" : "";
       const lx = who === "lynx" ? s.tilt.x : -s.tilt.x;
       lean.style.transform = reduced ? "" : `perspective(600px) rotateY(${(lx * 14).toFixed(2)}deg) rotateX(${(-s.tilt.y * 6).toFixed(2)}deg)`;
     });
@@ -137,6 +158,12 @@ export function Companions() {
     else s.last = 0;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  useEffect(() => {
+    cueRef.current = cue;
+    drawerOpenRef.current = drawerOpen;
+    if (!sim.current.raf) sim.current.raf = requestAnimationFrame(tick);
+  }, [cue, drawerOpen, tick]);
 
   useEffect(() => {
     const kick = () => {
@@ -171,6 +198,39 @@ export function Companions() {
     };
   }, [tick]);
 
+  useEffect(() => {
+    const targets = document.querySelectorAll<HTMLElement>("[data-companion-cue]");
+    if (targets.length === 0) return;
+
+    let activeTarget: HTMLElement | null = null;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            activeTarget = entry.target as HTMLElement;
+            setCue(activeTarget.dataset["companionCue"] ?? null);
+            setDrawerOpen(true);
+          } else if (activeTarget === entry.target) {
+            activeTarget = null;
+            setCue(null);
+            setDrawerOpen(false);
+          }
+        }
+      },
+      { rootMargin: "-8% 0px -8% 0px", threshold: 0 },
+    );
+    targets.forEach((target) => observer.observe(target));
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setDrawerOpen(false);
+    };
+    window.addEventListener("keydown", closeOnEscape);
+    return () => window.removeEventListener("keydown", closeOnEscape);
+  }, []);
+
   const tap = (who: Who) => {
     const m = cycleMood();
     setHop(null);
@@ -184,6 +244,33 @@ export function Companions() {
     <div className="aq-companions pointer-events-none fixed inset-0 z-30" aria-live="polite">
       <Character who="lynx" wrapRef={wrapRefs.lynx} leanRef={leanRefs.lynx} alt="Lynx — tap to change the page theme" hop={hop === "lynx"} onTap={() => tap("lynx")} onDone={() => setHop(null)} />
       <Character who="eagle" wrapRef={wrapRefs.eagle} leanRef={leanRefs.eagle} alt="Eagle — tap to change the page theme" hop={hop === "eagle"} onTap={() => tap("eagle")} onDone={() => setHop(null)} />
+      <aside
+        id="companion-message-drawer"
+        aria-hidden={!drawerOpen}
+        className={`companion-drawer fixed right-12 top-1/2 z-40 w-[min(21rem,calc(100vw-5rem))] rounded-2xl border border-brand/40 bg-card/95 p-5 text-foreground shadow-2xl backdrop-blur-xl ${drawerOpen ? "is-open" : ""}`}
+      >
+        <p className="font-mono text-[10px] tracking-[0.18em] text-brand uppercase">AQUILYNX · mesazh</p>
+        <p className="mt-2 text-base font-medium leading-relaxed" aria-live="polite">
+          {cue ?? "Lëviz te Akademia, Studio & Labs ose About për një mesazh të veçantë."}
+        </p>
+      </aside>
+      {cue && (
+        <button
+          type="button"
+          className="companion-drawer-toggle pointer-events-auto fixed right-3 top-1/2 z-50 flex size-10 -translate-y-1/2 items-center justify-center rounded-full border border-brand/50 bg-card text-brand shadow-lg transition-colors hover:bg-brand hover:text-brand-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+          aria-label={drawerOpen ? "Mbyll panelin e mesazhit" : "Hap panelin e mesazhit"}
+          aria-expanded={drawerOpen}
+          aria-controls="companion-message-drawer"
+          title={drawerOpen ? "Mbyll mesazhin" : "Hap mesazhin"}
+          onClick={() => setDrawerOpen((open) => !open)}
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={`size-5 transition-transform duration-300 ${drawerOpen ? "rotate-180" : ""}`} aria-hidden="true">
+            <path d="M4 5h16v14H4z" />
+            <path d="m14 9-3 3 3 3" />
+            <path d="M11 12h6" />
+          </svg>
+        </button>
+      )}
       {toast && (
         <div className="absolute bottom-6 left-1/2 -translate-x-1/2 rounded-full border border-border bg-card/90 px-4 py-2 text-sm font-medium text-foreground shadow-lg backdrop-blur animate-slide-up">
           {toast}

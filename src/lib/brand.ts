@@ -5,7 +5,7 @@ export const brand = {
   heroSlogan: "Vision from above, precision in code",
   location: "Prishtina, Kosovo",
   siteUrl: "https://aquilynx.com",
-  email: "contact@aquilync.tech",
+  email: "contact@aquilynx.tech",
   phone: "+383 45 99 43 23",
   phoneHref: "tel:+38345994323",
   github: "https://github.com/ValonZuka",

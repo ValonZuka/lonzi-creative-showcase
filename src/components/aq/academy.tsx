@@ -38,7 +38,10 @@ export function Academy() {
               </p>
 
               <Reveal delay={0.06} variant="slide-up" duration={0.7}>
-                <h2 className="mt-3 text-3xl font-medium tracking-tight text-foreground md:text-4xl">
+                <h2
+                  data-companion-cue="Take the deal — build your next skill!"
+                  className="mt-3 text-3xl font-medium tracking-tight text-foreground md:text-4xl"
+                >
                   Practical online courses with live labs &amp; Polygon certification
                 </h2>
               </Reveal>

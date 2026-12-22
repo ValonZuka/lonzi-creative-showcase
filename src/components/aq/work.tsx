@@ -371,7 +371,10 @@ export function Work() {
               >
                 163+ Websites Made
               </TextReveal>
-              <h3 className="mt-2 text-xl font-medium tracking-tight text-foreground md:text-2xl">
+              <h3
+                data-companion-cue="Have you ever watched TRON?"
+                className="mt-2 text-xl font-medium tracking-tight text-foreground md:text-2xl"
+              >
                 Local sectors where we built a digital presence
               </h3>
             </div>
