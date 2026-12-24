@@ -7,6 +7,7 @@ import { Reveal, RevealGroup, RevealItem, TextReveal } from "@/components/aq/rev
 import { brand } from "@/lib/brand"
 import { cn } from "@/lib/utils"
 import { BrandWordmark } from "@/components/aq/brand-wordmark"
+import { useLocale } from "@/lib/i18n"
 
 const services = [
   {
@@ -68,6 +69,7 @@ const WALL_DEBRIS = [
 ]
 
 export function Services() {
+  const { t } = useLocale()
   const reduced = useReducedMotion()
   const sectionRef = useRef<HTMLDivElement>(null)
   const pillarsRef = useRef<HTMLDivElement>(null)
@@ -78,7 +80,7 @@ export function Services() {
   const [allLanded, setAllLanded] = useState(false)
   const [impactCount, setImpactCount] = useState(0)
   const [scrollPinned, setScrollPinned] = useState(false)
-  const heading = "Three pillars under one roof"
+  const heading = t("Three pillars under one roof")
 
   useEffect(() => {
     setImpactDomain(inServiceDomain)
