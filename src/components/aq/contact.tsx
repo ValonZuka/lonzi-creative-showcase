@@ -18,13 +18,6 @@ const channels = [
     desc: "Fastest response — I read every message",
   },
   {
-    label: "valonzuka1@gmail.com",
-    href: "mailto:valonzuka1@gmail.com",
-    icon: Mail,
-    external: false,
-    desc: "Direct founder email",
-  },
-  {
     label: brand.phone,
     href: brand.phoneHref,
     icon: Phone,
@@ -150,7 +143,14 @@ export function Contact() {
                         >
                           <Icon className="size-4 shrink-0" />
                         </motion.span>
-                        <span className="min-w-0 [overflow-wrap:anywhere]">{label}</span>
+                        <span className="min-w-0 [overflow-wrap:anywhere]">
+                          {label}
+                          {label === brand.email && (
+                            <span className="ml-2 hidden text-xs font-normal text-muted-foreground group-hover:inline group-focus-within:inline">
+                              · or valonzuka1@gmail.com
+                            </span>
+                          )}
+                        </span>
                       </span>
                       <motion.div className="hidden items-center gap-2 text-xs text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100 sm:flex">
                         <span>{desc}</span>
