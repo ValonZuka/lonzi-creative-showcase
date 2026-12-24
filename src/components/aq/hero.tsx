@@ -117,7 +117,7 @@ export function Hero() {
             as="p"
             className="font-mono text-xs tracking-[0.18em] text-muted-foreground uppercase"
           >
-            {`Prishtina, Kosovo · ${brand.tagline}`}
+            {`Prishtina, Kosovo · ${t(brand.tagline)}`}
           </TextReveal>
         </Reveal>
 
@@ -245,7 +245,7 @@ export function Hero() {
           >
             <source src="/images/VIDEO.mp4" type="video/mp4" />
           </video>
-          <figcaption className="hero-slogan-shine">{brand.heroSlogan}</figcaption>
+          <figcaption className="hero-slogan-shine">{t(brand.heroSlogan)}</figcaption>
         </motion.figure>
         </div>
       </Container>
