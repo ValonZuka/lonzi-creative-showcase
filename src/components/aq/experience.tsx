@@ -123,9 +123,9 @@ export function Experience() {
 
                       <div className="game-quest flex-1">
                         <span className="game-level">LVL {String(index + 1).padStart(2, "0")}</span>
-                        <p className="text-base font-medium text-foreground">{item.role}</p>
+                        <p className="text-base font-medium text-foreground">{t(item.role)}</p>
                         <p className="text-sm text-muted-foreground">
-                          {item.org} · {item.location}
+                          {item.org} · {t(item.location)}
                         </p>
                         <p className="mt-2 max-w-md text-sm leading-relaxed text-muted-foreground">
                           {item.description}
