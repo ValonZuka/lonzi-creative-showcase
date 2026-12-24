@@ -26,7 +26,7 @@ export function Footer() {
             <p className="text-sm font-medium text-foreground">
               <BrandWordmark /> {brand.legalSuffix}
             </p>
-            <p className="text-sm text-muted-foreground">{brand.tagline}</p>
+            <p className="text-sm text-muted-foreground">{t(brand.tagline)}</p>
             <motion.p
               className="text-xs text-muted-foreground/70"
               initial={{ opacity: 0 }}
@@ -86,7 +86,7 @@ export function Footer() {
               >
                 <Mail className="size-4" />
               </motion.span>
-              <span className="hidden sm:inline">Email</span>
+              <span className="hidden sm:inline">{t("Email")}</span>
             </Link>
           </RevealItem>
           <RevealItem variant="slide-up" y={10}>
@@ -101,7 +101,7 @@ export function Footer() {
               >
                 <Phone className="size-4" />
               </motion.span>
-              <span className="hidden sm:inline">Call</span>
+              <span className="hidden sm:inline">{t("Call")}</span>
             </Link>
           </RevealItem>
         </RevealGroup>
