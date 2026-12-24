@@ -16,38 +16,38 @@ const channels = [
     href: `mailto:${brand.email}`,
     icon: Mail,
     external: false,
-    desc: "{t("Fastest response — I read every message")}",
+    desc: "Fastest response — I read every message",
   },
   {
     label: brand.phone,
     href: brand.phoneHref,
     icon: Phone,
     external: false,
-    desc: "{t("Call directly")}",
+    desc: "Call directly",
   },
   {
     label: "linkedin.com/in/valonzuka",
     href: "https://www.linkedin.com/in/valonzuka",
     icon: LinkedinIcon,
     external: true,
-    desc: "{t("Professional network & updates")}",
+    desc: "Professional network & updates",
   },
   {
     label: "github.com/ValonZuka",
     href: "https://github.com/ValonZuka",
     icon: GithubIcon,
     external: true,
-    desc: "{t("Open source & project repos")}",
+    desc: "Open source & project repos",
   },
 ]
 
 const infoCards = [
-  { icon: MapPin, label: "{t("Based in")}", value: "Prishtina, Kosovo", desc: "{t("Remote-friendly worldwide")}" },
-  { icon: Clock, label: "{t("Availability")}", value: "UTC+1 / UTC+2", desc: "{t("Flexible for global clients")}" },
-  { icon: Mail, label: "{t("Response time")}", value: "< 24 hours", desc: "{t("Direct email, no bots")}" },
+  { icon: MapPin, label: "Based in", value: "Prishtina, Kosovo", desc: "Remote-friendly worldwide" },
+  { icon: Clock, label: "Availability", value: "UTC+1 / UTC+2", desc: "Flexible for global clients" },
+  { icon: Mail, label: "Response time", value: "< 24 hours", desc: "Direct email, no bots" },
 ]
 
-export function {t("Contact")}() {
+export function Contact() {
   const { t } = useLocale()
   const reduced = useReducedMotion()
 
@@ -155,7 +155,7 @@ export function {t("Contact")}() {
                         </span>
                       </span>
                       <motion.div className="hidden items-center gap-2 text-xs text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100 sm:flex">
-                        <span>{desc}</span>
+                        <span>{t(desc)}</span>
                         {external && <ArrowUpRight className="size-3.5" />}
                       </motion.div>
                       <motion.span
@@ -186,9 +186,9 @@ export function {t("Contact")}() {
                       <card.icon className="size-5" />
                     </span>
                     <div>
-                      <p className="text-xs font-medium text-muted-foreground uppercase tracking-wide">{card.label}</p>
+                      <p className="text-xs font-medium text-muted-foreground uppercase tracking-wide">{t(card.label)}</p>
                       <p className="text-sm font-medium text-foreground">{card.value}</p>
-                      <p className="text-xs text-muted-foreground">{card.desc}</p>
+                      <p className="text-xs text-muted-foreground">{t(card.desc)}</p>
                     </div>
                   </div>
                 </motion.div>
