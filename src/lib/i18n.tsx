@@ -61,6 +61,16 @@ const translations: Record<string, string> = {
   "For a better experience, switch to desktop.": "Për përvojë më të mirë, përdor versionin desktop.",
   "Fastest response — I read every message": "Përgjigjja më e shpejtë — i lexoj çdo mesazh",
   "Send a brief — I’ll reply with a plan and timeline within 24 hours.": "Dërgo një përshkrim — do të përgjigjem me plan dhe afat brenda 24 orëve.",
+  "Engineering-first software studio and tech academy built in Prishtina.": "Studio softuerike dhe akademi teknologjike me fokus në inxhinieri, e ndërtuar në Prishtinë.",
+  "Core stack & focus": "Teknologjitë dhe fushat kryesore",
+  "Founded in Kosovo by an engineer who builds and teaches.": "Themeluar në Kosovë nga një inxhinier që ndërton dhe ligjëron.",
+  "Three pillars under one roof": "Tri shtylla nën një kulm",
+  "Products & client systems": "Produkte dhe sisteme për klientë",
+  "Full-stack business software, security & Web3 engineering, plus over 163 websites made for local businesses across Kosovo.": "Softuer biznesi full-stack, inxhinieri sigurie dhe Web3, si dhe mbi 163 uebfaqe për biznese lokale në Kosovë.",
+  "Local sectors where we built a digital presence": "Sektorët lokalë ku kemi krijuar prezencë digjitale",
+  "Request live examples / a quote": "Kërko shembuj live / ofertë",
+  "View all repositories on GitHub": "Shiko të gjitha projektet në GitHub",
+  "Send a brief — I'll reply with a plan and timeline within 24 hours.": "Dërgo një përshkrim — do të përgjigjem me plan dhe afat brenda 24 orëve.",
 }
 
 type LocaleContextValue = {
