@@ -1,3 +1,8 @@
+import { useState } from "react"
+import { useSuspenseQuery } from "@tanstack/react-query"
+import { academyPricesOptions } from "@/lib/academy-queries"
+import { formatEuros, priceLabels, type AcademyPrice } from "@/lib/academy-pricing"
+import { AcademyApplication } from "./academy-application"
 import { Container, Section } from "@/components/aq/layout";
 
 import Link from "@/components/aq/link"
@@ -22,6 +27,8 @@ const courseIcons = [
 export function Academy() {
   const { t } = useLocale()
   const reducedMotion = useReducedMotion()
+  const { data: prices } = useSuspenseQuery(academyPricesOptions())
+  const [selectedProgram, setSelectedProgram] = useState("blockchain-fundamentals")
 
   return (
     <Section id="academy" data-mood="edu" data-theme="notebook" className="academy-section relative border-b border-border">
@@ -57,8 +64,8 @@ export function Academy() {
 
             <Reveal delay={0.18} variant="slide-up" className="shrink-0 md:mt-0">
               <MagneticButton>
-                <Button variant="outline" render={<Link href="#contact" />} nativeButton={false} ripple>
-                  {t("Reserve your place (Early Bird)")}
+                <Button variant="outline" render={<Link href="#academy-application" />} nativeButton={false} ripple>
+                  {t("Apply to Academy")}
                   <ArrowUpRight className="size-4" data-icon="inline-end" />
                 </Button>
               </MagneticButton>
@@ -100,10 +107,12 @@ export function Academy() {
         <RevealGroup className="course-grid mt-14 grid grid-cols-1 items-stretch gap-6 lg:grid-cols-3">
           {courses.map((course, courseIndex) => (
             <RevealItem key={course.id} className="h-full" delay={courseIndex * 0.08} variant="fade-in">
-              <CourseCard course={course} iconConfig={courseIcons[courseIndex % courseIcons.length]!} />
+              <CourseCard course={course} iconConfig={courseIcons[courseIndex % courseIcons.length]!} price={prices.find(p => p.programId === course.id)} onApply={() => setSelectedProgram(course.id)} />
             </RevealItem>
           ))}
         </RevealGroup>
+
+        <AcademyApplication prices={prices} selectedProgram={selectedProgram} onSelect={setSelectedProgram} />
 
         {/* Bundles + 2-Tier Certification Callout */}
         <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-12">
@@ -120,7 +129,7 @@ export function Academy() {
               </TextReveal>
               <RevealGroup className="mt-6 flex flex-col gap-6" stagger={0.08}>
                 {bundles.map((bundle, i) => (
-                  <RevealItem key={bundle.name} delay={i * 0.05} variant="slide-left" y={10}>
+                  <RevealItem key={t(bundle.name)} delay={i * 0.05} variant="slide-left" y={10}>
                     <motion.div
                       whileHover={{ x: 4, y: -2 }}
                       transition={{ type: "spring", stiffness: 400, damping: 17 }}
@@ -128,7 +137,7 @@ export function Academy() {
                     >
                       <div>
                         <p className="text-sm font-medium text-foreground group-hover:text-brand transition-colors">
-                          {bundle.name}
+                          {t(bundle.name)}
                         </p>
                         <p className="mt-1 font-mono text-xs text-muted-foreground">{t(bundle.savings)}</p>
                       </div>
@@ -172,9 +181,9 @@ export function Academy() {
                 className="mt-1 pr-9 text-xl font-bold leading-[0.95]"
                 style={{ fontFamily: '"Caveat", cursive' }}
               >
-                Two-tier
+                {t("Two-tier")}
                 <br />
-                certification
+                {t("certification")}
               </p>
               <span
                 aria-hidden="true"
@@ -196,9 +205,7 @@ export function Academy() {
                   {t("Verifiable on Polygon PoS")}
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                  <strong>Standard (≥50%):</strong> Completion certificate with a final project.{" "}
-                  <strong>Polygon Verified Honors (≥80%):</strong> Soulbound smart contract on
-                  Polygon with a public verification link for employers.
+                  {t("Standard (≥50%): Completion certificate with a final project. Polygon Verified Honors (≥80%): Soulbound smart contract on Polygon with a public verification link for employers.")}
                 </p>
                 <motion.aside
                   aria-label="Illustrative certificate verification flow"
@@ -279,11 +286,11 @@ export function Academy() {
                   </div>
                   <p className="mt-3 border-t border-brand/15 pt-2 text-center font-mono text-[10px] text-muted-foreground">
                     Explorer: <span className="text-foreground">PolygonScan</span>
-                    {" · public proof link"}
+                    {" · "}{t("public proof link")}
                   </p>
                 </motion.aside>
                 <p className="mt-5 font-mono text-xs text-muted-foreground">
-                  Min. 75% attendance · Final project (40%) + Labs (25%) + Exam (15%)
+                  {t("Min. 75% attendance · Final project (40%) + Labs (25%) + Exam (15%)")}
                 </p>
               </div>
             </div>
@@ -300,13 +307,13 @@ export function Academy() {
               as="p"
               className="font-mono text-xs tracking-[0.18em] text-muted-foreground uppercase"
             >
-              Platform Directories
+              {t("Platform Directories")}
             </TextReveal>
             <h3 className="mt-2 text-xl font-medium tracking-tight text-foreground md:text-2xl">
-              Growing the Academy ecosystem
+              {t("Growing the Academy ecosystem")}
             </h3>
             <p className="mt-4 text-pretty leading-relaxed text-muted-foreground">
-              New learning paths and verification tools under development.
+              {t("New learning paths and verification tools under development.")}
             </p>
           </div>
 
@@ -334,7 +341,7 @@ export function Academy() {
                 icon: BadgeCheck,
               },
             ].map((directory, i) => (
-              <RevealItem key={directory.name} delay={i * 0.08} variant="fade-up" y={20}>
+              <RevealItem key={t(directory.name)} delay={i * 0.08} variant="fade-up" y={20}>
                 <motion.article
                   className="group relative flex h-full flex-col border border-border p-7 transition-all duration-300 hover:border-foreground/25 hover:shadow-lg hover:shadow-brand/5"
                   whileHover={{ y: -6 }}
@@ -348,14 +355,14 @@ export function Academy() {
                       <directory.icon className="size-5" />
                     </span>
                     <Badge variant="secondary" className={cn("font-mono text-[11px]", directory.statusColor)}>
-                      {directory.status}
+                      {t(directory.status)}
                     </Badge>
                   </div>
                   <h3 className="text-xl font-medium tracking-tight text-foreground group-hover:text-brand transition-colors">
-                    {directory.name}
+                    {t(directory.name)}
                   </h3>
                   <p className="mt-3 text-pretty text-sm leading-relaxed text-muted-foreground">
-                    {directory.desc}
+                    {t(directory.desc)}
                   </p>
                 </motion.article>
               </RevealItem>
@@ -371,11 +378,15 @@ export function Academy() {
 function CourseCard({
   course,
   iconConfig,
+  price,
+  onApply,
 }: {
   course: (typeof courses)[0]
+  price: AcademyPrice | undefined
+  onApply: () => void
   iconConfig: { icon: React.ElementType; color: string; note: string }
 }) {
-  const { t } = useLocale()
+  const { t, locale } = useLocale()
   const Icon = iconConfig.icon
 
   return (
@@ -454,11 +465,15 @@ function CourseCard({
       <div className="relative z-10 mt-7 flex flex-col items-start gap-2 border-t border-border pt-5">
         <div>
           <p className="text-2xl font-medium tracking-tight text-foreground">
-            {course.price}
+            {price ? formatEuros(price.amountCents, locale) : course.enrollmentOpen ? t("Pricing temporarily unavailable") : course.price}
           </p>
-          {course.earlyBird && (
-            <p className="font-mono text-xs text-muted-foreground">{t(course.earlyBird)}</p>
-          )}
+          {price && <div className="mt-2 space-y-2 text-xs text-muted-foreground">
+            <p>{t(priceLabels[price.type])}{price.amountCents !== price.standardCents && <> · <span className="line-through">{formatEuros(price.standardCents, locale)}</span> {t('standard')}</>}</p>
+            {price.open && <p>{price.remaining} / {price.capacity} {t('Early Bird places remaining · accepted applications only')}</p>}
+            {price.type === 'holiday' && <p>{t('Holiday Discount valid through 6 January 2027.')}</p>}
+            {price.alumniCents !== null && <p>{t('Alumni special price')}: {formatEuros(price.alumniCents,locale)} · {t('Owner-verified eligibility. No additional discounts.')}</p>}
+          </div>}
+          {course.enrollmentOpen && <Button variant="outline" className="mt-4" onClick={onApply} render={<Link href="#academy-application" />} nativeButton={false}>{t('Apply for this program')}</Button>}
         </div>
 
       </div>

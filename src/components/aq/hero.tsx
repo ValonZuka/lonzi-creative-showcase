@@ -221,7 +221,7 @@ export function Hero() {
                     />
                     <span className="relative inline-flex size-2 rounded-full bg-brand" />
                   </span>
-                  {t("Blockchain Fundamentals Cohort 1 · Jan 2027 (Online)")}
+                  {t("Blockchain Fundamentals · Applications open")}
                 </div>
               </RevealItem>
             </div>

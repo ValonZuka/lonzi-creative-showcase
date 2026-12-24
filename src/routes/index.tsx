@@ -1,3 +1,4 @@
+import { academyPricesOptions } from "@/lib/academy-queries";
 import { createFileRoute } from "@tanstack/react-router";
 import { About } from "@/components/aq/about";
 import { Academy } from "@/components/aq/academy";
@@ -21,6 +22,9 @@ const title = `${brand.name} — Software Studio, Tech Academy & Security Labs`;
 const description = `${brand.name} builds production web apps and business systems, teaches hands-on Blockchain, FinTech & AWS Cloud courses, and develops security and Web3 products in Prishtina, Kosovo.`;
 
 export const Route = createFileRoute("/")({
+  loader: ({ context }) => context.queryClient.ensureQueryData(academyPricesOptions()),
+  errorComponent: () => <p>Academy could not be loaded. Please refresh the page.</p>,
+  notFoundComponent: () => <p>Page not found.</p>,
   head: () => ({
     meta: [
       { title },

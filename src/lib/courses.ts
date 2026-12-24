@@ -2,7 +2,7 @@ export type Course = {
   id: string
   code: string
   title: string
-  status: "Enrolling · Jan 2027" | "Coming Next" | "Planned"
+  status: "Applications open" | "Coming Next" | "Planned"
   enrollmentOpen: boolean
   duration: string
   hours: number
@@ -25,13 +25,12 @@ export const courses: Course[] = [
     id: "blockchain-fundamentals",
     code: "01",
     title: "Blockchain Fundamentals",
-    status: "Enrolling · Jan 2027",
+    status: "Applications open",
     enrollmentOpen: true,
     duration: "10 weeks · 20 sessions",
     hours: 40,
     format: "100% Online · Theory + Lab",
-    price: "315 €",
-    earlyBird: "297.50 € Early Bird · first 20 applicants",
+    price: "350 €",
     summary:
       "From cryptography and UTXO to Solidity, OpenZeppelin, smart contract security, and testnet deployment in our interactive lab platform.",
     highlights: [
@@ -44,13 +43,12 @@ export const courses: Course[] = [
     id: "fintech-blockchain",
     code: "02",
     title: "Blockchain Applications in FinTech",
-    status: "Enrolling · Jan 2027",
+    status: "Applications open",
     enrollmentOpen: true,
     duration: "6 weeks · 12 sessions",
     hours: 24,
     format: "100% Online · Theory + Lab",
-    price: "225 €",
-    earlyBird: "10% offer · standard 250 € · until 4 Jan 2027 · 20 Early Bird places",
+    price: "250 €",
     summary:
       "Digital payments, open banking (PSD2), stablecoins, CBDC, DeFi (AMM & lending), RWA tokenization, KYC/AML, and the MiCA framework.",
     highlights: [
@@ -69,7 +67,6 @@ export const courses: Course[] = [
     hours: 40,
     format: "100% Online · Theory + Lab",
     price: "400 €",
-    earlyBird: "340 € Early Bird",
     summary:
       "AWS infrastructure from fundamentals to production: EC2, S3, VPC, IAM, RDS, Docker, GitHub Actions CI/CD and blockchain architecture in the cloud.",
     highlights: [
