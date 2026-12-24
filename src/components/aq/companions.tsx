@@ -247,17 +247,17 @@ export function Companions() {
       <aside
         id="companion-message-drawer"
         aria-hidden={!drawerOpen}
-        className={`companion-drawer fixed right-12 top-1/2 z-40 w-[min(21rem,calc(100vw-5rem))] rounded-2xl border border-brand/40 bg-card/95 p-5 text-foreground shadow-2xl backdrop-blur-xl ${drawerOpen ? "is-open" : ""}`}
+        className={`companion-drawer fixed right-3 top-[4.5rem] z-40 w-[min(18rem,calc(100vw-1.5rem))] rounded-2xl border border-brand/40 bg-card/95 p-3 pr-10 text-foreground shadow-2xl backdrop-blur-xl md:right-12 md:top-1/2 md:w-[min(21rem,calc(100vw-5rem))] md:p-5 ${drawerOpen ? "is-open" : ""}`}
       >
         <p className="font-mono text-[10px] tracking-[0.18em] text-brand uppercase">AQUILYNX · mesazh</p>
-        <p className="mt-2 text-base font-medium leading-relaxed" aria-live="polite">
+        <p className="mt-1 text-[13px] font-medium leading-snug md:mt-2 md:text-base md:leading-relaxed" aria-live="polite">
           {cue ?? "Lëviz te Akademia, Studio & Labs ose About për një mesazh të veçantë."}
         </p>
       </aside>
       {cue && (
         <button
           type="button"
-          className="companion-drawer-toggle pointer-events-auto fixed right-3 top-1/2 z-50 flex size-10 -translate-y-1/2 items-center justify-center rounded-full border border-brand/50 bg-card text-brand shadow-lg transition-colors hover:bg-brand hover:text-brand-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+          className="companion-drawer-toggle pointer-events-auto fixed right-5 top-[4.65rem] z-50 flex size-8 items-center justify-center rounded-full border border-brand/50 bg-card text-brand shadow-lg transition-colors hover:bg-brand hover:text-brand-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 md:right-3 md:top-1/2 md:size-10 md:-translate-y-1/2"
           aria-label={drawerOpen ? "Mbyll panelin e mesazhit" : "Hap panelin e mesazhit"}
           aria-expanded={drawerOpen}
           aria-controls="companion-message-drawer"
