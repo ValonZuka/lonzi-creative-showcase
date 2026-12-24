@@ -70,7 +70,7 @@ export function Contact() {
                 as="p"
                 className="font-mono text-xs tracking-[0.18em] text-muted-foreground uppercase"
               >
-                Contact
+                {t("Contact")}
               </TextReveal>
               <h2 className="mt-3 text-3xl font-medium tracking-tight text-foreground md:text-4xl">
                 {t("Let's work together")}
@@ -127,6 +127,7 @@ export function Contact() {
               {channels.map(({ label, href, icon: Icon, external, desc }) => (
                 <RevealItem key={href} variant="fade-up" y={10}>
                   <motion.div
+                    className="group"
                     whileHover={{ x: 4 }}
                     transition={{ type: "spring", stiffness: 400, damping: 17 }}
                   >
@@ -147,11 +148,6 @@ export function Contact() {
                         </motion.span>
                         <span className="min-w-0 [overflow-wrap:anywhere]">
                           {label}
-                          {label === brand.email && (
-                            <span className="ml-2 hidden text-xs font-normal text-muted-foreground group-hover:inline group-focus-within:inline">
-                              · or valonzuka1@gmail.com
-                            </span>
-                          )}
                         </span>
                       </span>
                       <motion.div className="hidden items-center gap-2 text-xs text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100 sm:flex">
@@ -166,6 +162,14 @@ export function Contact() {
                         <ArrowUpRight className="size-4" />
                       </motion.span>
                     </Link>
+                    {label === brand.email && (
+                      <a
+                        href="mailto:valonzuka1@gmail.com"
+                        className="mt-1 hidden text-right text-xs text-muted-foreground underline-offset-4 hover:text-foreground hover:underline group-hover:block group-focus-within:block"
+                      >
+                        valonzuka1@gmail.com
+                      </a>
+                    )}
                   </motion.div>
                 </RevealItem>
               ))}
