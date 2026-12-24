@@ -77,7 +77,7 @@ export function About() {
             <Reveal delay={0.1} variant="fade-up">
               <div className="mt-8 max-w-2xl space-y-5 text-pretty text-[15px] leading-relaxed text-muted-foreground md:text-base">
                 <p>
-                  Led by <span className="text-foreground">{brand.founder.name}</span> (
+                  {t("Led by")} <span className="text-foreground">{brand.founder.name}</span> (
                   {brand.founder.currentRole} &amp; Master&apos;s student in Software and Computer
                   Engineering at UBT), <BrandWordmark /> brings practical production engineering
                   to local businesses and aspiring developers alike.
