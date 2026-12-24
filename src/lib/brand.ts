@@ -4,7 +4,7 @@ export const brand = {
   tagline: "Eagle Vision · Lynx Precision — Software Studio · Tech Academy · Security & Web3 Labs",
   heroSlogan: "Vision from above, precision in code",
   location: "Prishtina, Kosovo",
-  siteUrl: "https://aquilynx.com",
+  siteUrl: "https://aquilynx.tech",
   email: "contact@aquilynx.tech",
   phone: "+383 45 99 43 23",
   phoneHref: "tel:+38345994323",
