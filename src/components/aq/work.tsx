@@ -60,7 +60,7 @@ function FeaturedProject({ project, index }: { project: Project; index: number }
           <div className="mt-6 space-y-4">
             <div>
               <p className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
-                Problem
+                {t("Problem")}
               </p>
               <p className="mt-1.5 text-pretty text-[15px] leading-relaxed text-foreground">
                 {t(project.problem)}
@@ -68,7 +68,7 @@ function FeaturedProject({ project, index }: { project: Project; index: number }
             </div>
             <div>
               <p className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
-                What I built
+                {t("What I built")}
               </p>
               <p className="mt-1.5 text-pretty text-[15px] leading-relaxed text-foreground">
                 {t(project.built)}
