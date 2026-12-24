@@ -43,7 +43,7 @@ export const courses: Course[] = [
   {
     id: "fintech-blockchain",
     code: "02",
-    title: "FinTech & Blockchain",
+    title: "Blockchain Applications in FinTech",
     status: "Enrolling · Jan 2027",
     enrollmentOpen: true,
     duration: "6 weeks · 12 sessions",
