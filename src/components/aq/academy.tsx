@@ -1,8 +1,3 @@
-import { useState } from "react"
-import { useSuspenseQuery } from "@tanstack/react-query"
-import { academyPricesOptions } from "@/lib/academy-queries"
-import { formatEuros, priceLabels, type AcademyPrice } from "@/lib/academy-pricing"
-import { AcademyApplication } from "./academy-application"
 import { Container, Section } from "@/components/aq/layout";
 
 import Link from "@/components/aq/link"
@@ -27,8 +22,6 @@ const courseIcons = [
 export function Academy() {
   const { t } = useLocale()
   const reducedMotion = useReducedMotion()
-  const { data: prices } = useSuspenseQuery(academyPricesOptions())
-  const [selectedProgram, setSelectedProgram] = useState("blockchain-fundamentals")
 
   return (
     <Section id="academy" data-mood="edu" data-theme="notebook" className="academy-section relative border-b border-border">
@@ -64,7 +57,7 @@ export function Academy() {
 
             <Reveal delay={0.18} variant="slide-up" className="shrink-0 md:mt-0">
               <MagneticButton>
-                <Button variant="outline" render={<Link href="#academy-application" />} nativeButton={false} ripple>
+                <Button variant="outline" render={<Link href="mailto:contact@aquilynx.tech?subject=Academy%20application" />} nativeButton={false} ripple>
                   {t("Apply to Academy")}
                   <ArrowUpRight className="size-4" data-icon="inline-end" />
                 </Button>
@@ -107,12 +100,11 @@ export function Academy() {
         <RevealGroup className="course-grid mt-14 grid grid-cols-1 items-stretch gap-6 lg:grid-cols-3">
           {courses.map((course, courseIndex) => (
             <RevealItem key={course.id} className="h-full" delay={courseIndex * 0.08} variant="fade-in">
-              <CourseCard course={course} iconConfig={courseIcons[courseIndex % courseIcons.length]!} price={prices.find(p => p.programId === course.id)} onApply={() => setSelectedProgram(course.id)} />
+              <CourseCard course={course} iconConfig={courseIcons[courseIndex % courseIcons.length]!} />
             </RevealItem>
           ))}
         </RevealGroup>
 
-        <AcademyApplication prices={prices} selectedProgram={selectedProgram} onSelect={setSelectedProgram} />
 
         {/* Bundles + 2-Tier Certification Callout */}
         <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-12">
@@ -378,12 +370,8 @@ export function Academy() {
 function CourseCard({
   course,
   iconConfig,
-  price,
-  onApply,
 }: {
   course: (typeof courses)[0]
-  price: AcademyPrice | undefined
-  onApply: () => void
   iconConfig: { icon: React.ElementType; color: string; note: string }
 }) {
   const { t, locale } = useLocale()
@@ -464,16 +452,19 @@ function CourseCard({
 
       <div className="relative z-10 mt-7 flex flex-col items-start gap-2 border-t border-border pt-5">
         <div>
-          <p className="text-2xl font-medium tracking-tight text-foreground">
-            {price ? formatEuros(price.amountCents, locale) : course.enrollmentOpen ? t("Pricing temporarily unavailable") : course.price}
-          </p>
-          {price && <div className="mt-2 space-y-2 text-xs text-muted-foreground">
-            <p>{t(priceLabels[price.type])}{price.amountCents !== price.standardCents && <> · <span className="line-through">{formatEuros(price.standardCents, locale)}</span> {t('standard')}</>}</p>
-            {price.open && <p>{price.remaining} / {price.capacity} {t('Early Bird places remaining · accepted applications only')}</p>}
-            {price.type === 'holiday' && <p>{t('Holiday Discount valid through 6 January 2027.')}</p>}
-            {price.alumniCents !== null && <p>{t('Alumni special price')}: {formatEuros(price.alumniCents,locale)} · {t('Owner-verified eligibility. No additional discounts.')}</p>}
-          </div>}
-          {course.enrollmentOpen && <Button variant="outline" className="mt-4" onClick={onApply} render={<Link href="#academy-application" />} nativeButton={false}>{t('Apply for this program')}</Button>}
+          <p className="text-2xl font-medium tracking-tight text-foreground">{course.price}</p>
+          {course.earlyBird && <p className="mt-2 max-w-sm text-xs leading-relaxed text-muted-foreground">{t(course.earlyBird)}</p>}
+          {course.specialPrice && <p className="mt-2 text-xs leading-relaxed text-muted-foreground">{t(course.specialPrice)}</p>}
+          {course.enrollmentOpen && (
+            <Button
+              variant="outline"
+              className="mt-4"
+              render={<Link href={`mailto:contact@aquilynx.tech?subject=Academy%20application%20-%20${encodeURIComponent(course.title)}&body=Hello%20AQUILYNX%20Academy%2C%0A%0AI%20would%20like%20to%20apply%20for%20${encodeURIComponent(course.title)}.%0A%0AFull%20name%3A%0AEmail%3A`} />}
+              nativeButton={false}
+            >
+              {t("Apply for this program")}
+            </Button>
+          )}
         </div>
 
       </div>
