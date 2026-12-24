@@ -83,10 +83,6 @@ const translations: Record<string, string> = {
   "Certificate Verification": "Verifikimi i certifikatave",
   "Public verification page for on-chain credentials — Polygon soulbound tokens with employer-facing lookup.": "Faqe publike për verifikimin e kredencialeve on-chain — tokenë soulbound në Polygon me kërkim për punëdhënësit.",
   "Lab note": "Shënim laboratori",
-  "Get certified.": "Merr certifikim.",
-  "Build the future of finance.": "Ndërto të ardhmen e financave.",
-  "Come build infrastructure. Become a blue team.": "Ndërto infrastrukturë. Bëhu pjesë e blue team.",
-  "AWS Cloud Practitioner Prep": "Përgatitje për AWS Cloud Practitioner",
   "AWS Cloud Practitioner": "AWS Cloud Practitioner",
   "Eagle Vision · Lynx Precision — Software Studio · Tech Academy · Security & Web3 Labs": "Vizioni i shqiponjës · Preciziteti i rrëqebullit — Studio Softuerike · Akademi Teknologjike · Labs për Siguri dhe Web3",
   "Vision from above, precision in code": "Vizion nga lart, precizitet në kod",
@@ -197,7 +193,6 @@ const translations: Record<string, string> = {
   "Save 70 €": "Kurse 70 €",
   "Save 60 €": "Kurse 60 €",
   "Save 155 €": "Kurse 155 €",
-  "per course": "për kurs",
   "Joke": "Shaka",
 }
 
