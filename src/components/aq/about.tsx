@@ -128,7 +128,7 @@ export function About() {
         {/* Values section */}
         <RevealGroup className="mt-20 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4" stagger={0.08}>
           {values.map((value, i) => (
-            <RevealItem key={value.title} delay={i * 0.08} variant="scale-up">
+            <RevealItem key={t(value.title)} delay={i * 0.08} variant="scale-up">
               <motion.div
                 whileHover={{ y: -6 }}
                 transition={{ type: "spring", stiffness: 400, damping: 17 }}
@@ -140,7 +140,7 @@ export function About() {
                 <h4 className="mt-2 text-lg font-medium tracking-tight text-foreground group-hover:text-brand transition-colors">
                   {value.title}
                 </h4>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{value.desc}</p>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{t(value.desc)}</p>
               </motion.div>
             </RevealItem>
           ))}
