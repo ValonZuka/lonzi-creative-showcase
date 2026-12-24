@@ -7,6 +7,7 @@ import { Experience } from "@/components/aq/experience";
 import { Footer } from "@/components/aq/footer";
 import { Hero } from "@/components/aq/hero";
 import { MoodProvider } from "@/components/aq/mood-provider";
+import { MobileDesktopNotice } from "@/components/aq/mobile-desktop-notice";
 import { Nav } from "@/components/aq/nav";
 import { ScrollLynx } from "@/components/aq/scroll-lynx";
 import { Services } from "@/components/aq/services";
@@ -38,6 +39,7 @@ function Index() {
       <MoodProvider>
         <ScrollLynx />
         <Nav />
+        <MobileDesktopNotice />
         <Companions />
         <main className="relative">
           <Hero />
