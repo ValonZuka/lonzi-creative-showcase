@@ -8,6 +8,7 @@ import { Reveal, RevealGroup, RevealItem, TextReveal } from "@/components/aq/rev
 import { brand } from "@/lib/brand"
 import { cn } from "@/lib/utils"
 import { motion, useReducedMotion } from "motion/react"
+import { useLocale } from "@/lib/i18n"
 
 const channels = [
   {
@@ -16,13 +17,6 @@ const channels = [
     icon: Mail,
     external: false,
     desc: "Fastest response — I read every message",
-  },
-  {
-    label: "valonzuka1@gmail.com",
-    href: "mailto:valonzuka1@gmail.com",
-    icon: Mail,
-    external: false,
-    desc: "Direct founder email",
   },
   {
     label: brand.phone,
@@ -54,6 +48,7 @@ const infoCards = [
 ]
 
 export function Contact() {
+  const { t } = useLocale()
   const reduced = useReducedMotion()
 
   return (
@@ -75,10 +70,10 @@ export function Contact() {
                 as="p"
                 className="font-mono text-xs tracking-[0.18em] text-muted-foreground uppercase"
               >
-                Contact
+                {t("Contact")}
               </TextReveal>
               <h2 className="mt-3 text-3xl font-medium tracking-tight text-foreground md:text-4xl">
-                Let&apos;s work together
+                {t("Let's work together")}
               </h2>
               <p className="mt-4 max-w-sm text-pretty leading-relaxed text-muted-foreground">
                 Have a project, an infrastructure question, or a security review in mind? The
@@ -111,7 +106,7 @@ export function Contact() {
                   <div className="flex items-center justify-between gap-2">
                     <p className="text-sm font-medium text-foreground">{brand.founder.name}</p>
                     <span className="font-mono text-[10px] uppercase tracking-wider text-emerald-500">
-                      Online
+                      {t("Online")}
                     </span>
                   </div>
                   <p className="mt-1 truncate font-mono text-[11px] text-muted-foreground">
@@ -132,6 +127,7 @@ export function Contact() {
               {channels.map(({ label, href, icon: Icon, external, desc }) => (
                 <RevealItem key={href} variant="fade-up" y={10}>
                   <motion.div
+                    className="group"
                     whileHover={{ x: 4 }}
                     transition={{ type: "spring", stiffness: 400, damping: 17 }}
                   >
@@ -150,10 +146,12 @@ export function Contact() {
                         >
                           <Icon className="size-4 shrink-0" />
                         </motion.span>
-                        <span className="min-w-0 [overflow-wrap:anywhere]">{label}</span>
+                        <span className="min-w-0 [overflow-wrap:anywhere]">
+                          {label}
+                        </span>
                       </span>
                       <motion.div className="hidden items-center gap-2 text-xs text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100 sm:flex">
-                        <span>{desc}</span>
+                        <span>{t(desc)}</span>
                         {external && <ArrowUpRight className="size-3.5" />}
                       </motion.div>
                       <motion.span
@@ -164,6 +162,14 @@ export function Contact() {
                         <ArrowUpRight className="size-4" />
                       </motion.span>
                     </Link>
+                    {label === brand.email && (
+                      <a
+                        href="mailto:valonzuka1@gmail.com"
+                        className="mt-1 hidden text-right text-xs text-muted-foreground underline-offset-4 hover:text-foreground hover:underline group-hover:block group-focus-within:block"
+                      >
+                        valonzuka1@gmail.com
+                      </a>
+                    )}
                   </motion.div>
                 </RevealItem>
               ))}
@@ -184,9 +190,9 @@ export function Contact() {
                       <card.icon className="size-5" />
                     </span>
                     <div>
-                      <p className="text-xs font-medium text-muted-foreground uppercase tracking-wide">{card.label}</p>
+                      <p className="text-xs font-medium text-muted-foreground uppercase tracking-wide">{t(card.label)}</p>
                       <p className="text-sm font-medium text-foreground">{card.value}</p>
-                      <p className="text-xs text-muted-foreground">{card.desc}</p>
+                      <p className="text-xs text-muted-foreground">{t(card.desc)}</p>
                     </div>
                   </div>
                 </motion.div>
@@ -200,10 +206,10 @@ export function Contact() {
         <Reveal className="mt-20 text-center" variant="fade-up" delay={0.3}>
           <div className="max-w-xl mx-auto p-8 border border-border bg-background/50 backdrop-blur-sm">
             <p className="font-mono text-xs tracking-[0.18em] text-muted-foreground uppercase">
-              Ready to start?
+              {t("Ready to start?")}
             </p>
             <h3 className="mt-3 text-2xl font-medium tracking-tight text-foreground md:text-3xl">
-              Send a brief — I&apos;ll reply with a plan and timeline within 24 hours.
+              {t("Send a brief — I'll reply with a plan and timeline within 24 hours.")}
             </h3>
             <motion.div
               className="mt-6 inline-flex"
@@ -215,7 +221,7 @@ export function Contact() {
                 href={`mailto:${brand.email}?subject=Project%20Inquiry&body=Hi%20Valon%2C%0A%0AI%27d%20like%20to%20discuss%3A%0A%0A-%20Project%20type%3A%20%5Bwebsite%20%2F%20web%20app%20%2F%20POS%20%2F%20API%20%2F%20security%20review%20%2F%20other%5D%0A-%20Timeline%3A%20%5Basap%20%2F%201%20month%20%2F%20flexible%5D%0A-%20Budget%20range%3A%20%5Boptional%5D%0A%0AThanks!`}
                 className="inline-flex items-center gap-2 px-6 py-3 bg-brand text-brand-foreground rounded-lg font-medium hover:bg-brand/90 transition-colors"
               >
-                Start a conversation
+                {t("Start a conversation")}
                 <ArrowUpRight className="size-4" />
               </Link>
             </motion.div>

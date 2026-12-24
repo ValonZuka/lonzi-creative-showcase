@@ -7,6 +7,7 @@ import { Reveal, RevealGroup, RevealItem, TextReveal } from "@/components/aq/rev
 import { brand } from "@/lib/brand"
 import { cn } from "@/lib/utils"
 import { BrandWordmark } from "@/components/aq/brand-wordmark"
+import { useLocale } from "@/lib/i18n"
 
 const services = [
   {
@@ -68,6 +69,7 @@ const WALL_DEBRIS = [
 ]
 
 export function Services() {
+  const { t } = useLocale()
   const reduced = useReducedMotion()
   const sectionRef = useRef<HTMLDivElement>(null)
   const pillarsRef = useRef<HTMLDivElement>(null)
@@ -78,7 +80,7 @@ export function Services() {
   const [allLanded, setAllLanded] = useState(false)
   const [impactCount, setImpactCount] = useState(0)
   const [scrollPinned, setScrollPinned] = useState(false)
-  const heading = "Three pillars under one roof"
+  const heading = t("Three pillars under one roof")
 
   useEffect(() => {
     setImpactDomain(inServiceDomain)
@@ -458,18 +460,18 @@ function ServicePillar({
 
         <div className="relative z-10">
           <h3 id={`service-pillar-${index}`} className="text-lg font-medium tracking-tight text-foreground transition-colors group-hover:text-brand md:text-xl">
-            <BrandWordmark text={service.title} />
+            <BrandWordmark text={t(service.title)} />
           </h3>
 
           <p className="mt-3 text-pretty text-sm leading-relaxed text-muted-foreground">
-            {service.description}
+            {t(service.description)}
           </p>
 
           <ul className="mt-5 space-y-2 border-t border-border/70 pt-4 text-xs text-foreground/85">
             {service.items.map((item) => (
               <li key={item} className="flex items-start gap-2">
                 <span className="mt-1.5 size-1 shrink-0 rounded-full bg-brand" />
-                <span>{item}</span>
+                <span>{t(item)}</span>
               </li>
             ))}
           </ul>

@@ -7,6 +7,7 @@ import { Experience } from "@/components/aq/experience";
 import { Footer } from "@/components/aq/footer";
 import { Hero } from "@/components/aq/hero";
 import { MoodProvider } from "@/components/aq/mood-provider";
+import { MobileDesktopNotice } from "@/components/aq/mobile-desktop-notice";
 import { Nav } from "@/components/aq/nav";
 import { ScrollLynx } from "@/components/aq/scroll-lynx";
 import { Services } from "@/components/aq/services";
@@ -14,6 +15,7 @@ import { SkillsMarquee } from "@/components/aq/skills-marquee";
 import { ThemeProvider } from "@/components/aq/theme-provider";
 import { Work } from "@/components/aq/work";
 import { brand } from "@/lib/brand";
+import { LocaleProvider } from "@/lib/i18n";
 
 const title = `${brand.name} — Software Studio, Tech Academy & Security Labs`;
 const description = `${brand.name} builds production web apps and business systems, teaches hands-on Blockchain, FinTech & AWS Cloud courses, and develops security and Web3 products in Prishtina, Kosovo.`;
@@ -34,10 +36,12 @@ export const Route = createFileRoute("/")({
 
 function Index() {
   return (
+    <LocaleProvider>
     <ThemeProvider>
       <MoodProvider>
         <ScrollLynx />
         <Nav />
+        <MobileDesktopNotice />
         <Companions />
         <main className="relative">
           <Hero />
@@ -52,5 +56,6 @@ function Index() {
         <Footer />
       </MoodProvider>
     </ThemeProvider>
+    </LocaleProvider>
   );
 }

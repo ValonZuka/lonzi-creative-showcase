@@ -13,8 +13,10 @@ import type { Project } from "@/lib/projects"
 import { Reveal, RevealGroup, RevealItem, TextReveal } from "@/components/aq/reveal"
 import { BrandWordmark } from "@/components/aq/brand-wordmark"
 import { cn } from "@/lib/utils"
+import { useLocale } from "@/lib/i18n"
 
 function FeaturedProject({ project, index }: { project: Project; index: number }) {
+  const { t } = useLocale()
   const reduced = useReducedMotion()
 
   return (
@@ -29,7 +31,7 @@ function FeaturedProject({ project, index }: { project: Project; index: number }
           <div className="project-image relative aspect-[16/10] overflow-hidden border-b border-border">
             <Image
               src={project.image}
-              alt={`Abstract visual representing ${project.name}`}
+              alt={`Abstract visual representing ${t(project.name)}`}
               fill
               className="object-cover transition-transform duration-700 group-hover:scale-105"
             />
@@ -42,15 +44,15 @@ function FeaturedProject({ project, index }: { project: Project; index: number }
             {String(index + 1).padStart(2, "0")}
           </span>
           <p className="mt-3 font-mono text-xs tracking-[0.18em] text-muted-foreground uppercase">
-            <BrandWordmark text={project.category} />
+            <BrandWordmark text={t(project.category)} />
           </p>
           <div className="mt-3 flex items-center gap-3">
             <h3 className="text-2xl font-medium tracking-tight text-foreground md:text-3xl">
-              {project.name}
+              {t(project.name)}
             </h3>
             {project.status && (
               <Badge variant="secondary" className="font-mono text-[11px]">
-                {project.status}
+                {t(project.status)}
               </Badge>
             )}
           </div>
@@ -58,18 +60,18 @@ function FeaturedProject({ project, index }: { project: Project; index: number }
           <div className="mt-6 space-y-4">
             <div>
               <p className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
-                Problem
+                {t("Problem")}
               </p>
               <p className="mt-1.5 text-pretty text-[15px] leading-relaxed text-foreground">
-                {project.problem}
+                {t(project.problem)}
               </p>
             </div>
             <div>
               <p className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
-                What I built
+                {t("What I built")}
               </p>
               <p className="mt-1.5 text-pretty text-[15px] leading-relaxed text-foreground">
-                {project.built}
+                {t(project.built)}
               </p>
             </div>
             {project.note && (
@@ -79,7 +81,7 @@ function FeaturedProject({ project, index }: { project: Project; index: number }
                 viewport={{ once: true }}
                 className="text-sm italic leading-relaxed text-muted-foreground"
               >
-                {project.note}
+                {t(project.note)}
               </motion.p>
             )}
           </div>
@@ -103,13 +105,13 @@ function FeaturedProject({ project, index }: { project: Project; index: number }
             <MagneticLink href={project.githubUrl} target="_blank" rel="noopener noreferrer">
               <span className="inline-flex items-center gap-1.5 text-sm text-foreground underline-offset-4 hover:underline">
                 <GithubIcon className="size-4" />
-                View source
+                {t("View source")}
               </span>
             </MagneticLink>
             {project.liveUrl && (
               <MagneticLink href={project.liveUrl} target="_blank" rel="noopener noreferrer">
                 <span className="inline-flex items-center gap-1.5 text-sm text-foreground underline-offset-4 hover:underline">
-                  Live demo
+                  {t("Live demo")}
                   <ArrowUpRight className="size-3.5" />
                 </span>
               </MagneticLink>
@@ -122,6 +124,7 @@ function FeaturedProject({ project, index }: { project: Project; index: number }
 }
 
 function CompactProject({ project, className }: { project: Project; className?: string | undefined }) {
+  const { t } = useLocale()
   return (
     <RevealItem className={cn("h-full", className)} variant="fade-up" y={20}>
       <motion.article
@@ -136,23 +139,23 @@ function CompactProject({ project, className }: { project: Project; className?: 
         />
 
         <p className="font-mono text-xs tracking-[0.18em] text-muted-foreground uppercase">
-          <BrandWordmark text={project.category} />
+          <BrandWordmark text={t(project.category)} />
         </p>
         <div className="mt-3 flex items-center gap-3">
           <h3 className="text-xl font-medium tracking-tight text-foreground group-hover:text-brand transition-colors">
-            {project.name}
+            {t(project.name)}
           </h3>
           {project.status && (
             <Badge variant="secondary" className="font-mono text-[11px]">
-              {project.status}
+              {t(project.status)}
             </Badge>
           )}
         </div>
         <p className="mt-3 text-pretty text-sm leading-relaxed text-muted-foreground">
-          {project.problem}
+          {t(project.problem)}
         </p>
         <p className="mt-3 text-pretty text-[15px] leading-relaxed text-foreground">
-          {project.built}
+          {t(project.built)}
         </p>
 
         <div className="mt-5 flex flex-wrap gap-1.5">
@@ -174,13 +177,13 @@ function CompactProject({ project, className }: { project: Project; className?: 
           <MagneticLink href={project.githubUrl} target="_blank" rel="noopener noreferrer">
             <span className="inline-flex items-center gap-1.5 text-sm text-foreground underline-offset-4 hover:underline">
               <GithubIcon className="size-4" />
-              View source
+              {t("View source")}
             </span>
           </MagneticLink>
           {project.liveUrl && (
             <MagneticLink href={project.liveUrl} target="_blank" rel="noopener noreferrer">
               <span className="inline-flex items-center gap-1.5 text-sm text-foreground underline-offset-4 hover:underline">
-                Live demo
+                {t("Live demo")}
                 <ArrowUpRight className="size-3.5" />
               </span>
             </MagneticLink>
@@ -203,6 +206,7 @@ const SECTOR_MOTION = [
 ]
 
 function SectorCard({ item, index }: { item: { sector: string; scope: string }; index: number }) {
+  const { t } = useLocale()
   const m = SECTOR_MOTION[index % SECTOR_MOTION.length]!
   return (
     <RevealItem variant="fade-up" y={16} className={cn("transition-transform duration-700", m.lift)}>
@@ -219,8 +223,8 @@ function SectorCard({ item, index }: { item: { sector: string; scope: string }; 
         }
       >
         <span aria-hidden="true" className="sector-node" data-tone={index % 2 === 0 ? "blue" : "red"} />
-        <p className="text-sm font-medium text-foreground transition-colors group-hover:text-brand">{item.sector}</p>
-        <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{item.scope}</p>
+        <p className="text-sm font-medium text-foreground transition-colors group-hover:text-brand">{t(item.sector)}</p>
+        <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{t(item.scope)}</p>
       </div>
     </RevealItem>
   )
@@ -309,6 +313,7 @@ function ChainLinksOverlay({ containerRef }: { containerRef: React.RefObject<HTM
 }
 
 export function Work() {
+  const { t } = useLocale()
   const chainContainerRef = useRef<HTMLDivElement>(null)
 
   return (
@@ -331,14 +336,13 @@ export function Work() {
               as="p"
               className="font-mono text-xs tracking-[0.18em] text-muted-foreground uppercase"
             >
-              Studio &amp; Labs
+              {t("Studio & Labs")}
             </TextReveal>
             <h2 className="mt-3 text-3xl font-medium tracking-tight text-foreground md:text-4xl">
-              Products &amp; client systems
+              {t("Products & client systems")}
             </h2>
             <p className="mt-4 text-pretty leading-relaxed text-muted-foreground">
-              Full-stack business software, security &amp; Web3 engineering, plus over 163 websites
-              made for local businesses across Kosovo.
+              {t("Full-stack business software, security & Web3 engineering, plus over 163 websites made for local businesses across Kosovo.")}
             </p>
           </div>
         </Reveal>
@@ -375,12 +379,12 @@ export function Work() {
                 data-companion-cue="Have you ever watched TRON?"
                 className="mt-2 text-xl font-medium tracking-tight text-foreground md:text-2xl"
               >
-                Local sectors where we built a digital presence
+                {t("Local sectors where we built a digital presence")}
               </h3>
             </div>
             <MagneticLink href="#contact">
               <span className="inline-flex items-center gap-1.5 text-sm text-foreground underline-offset-4 hover:underline">
-                Request live examples / a quote
+                {t("Request live examples / a quote")}
                 <ArrowUpRight className="size-3.5" />
               </span>
             </MagneticLink>
@@ -388,7 +392,7 @@ export function Work() {
 
           <RevealGroup className="sector-field mt-12 grid grid-cols-1 gap-x-14 gap-y-10 sm:grid-cols-2 lg:grid-cols-3 lg:gap-y-12" stagger={0.1}>
             {localBusinessSectors.map((item, i) => (
-              <SectorCard key={item.sector} item={item} index={i} />
+              <SectorCard key={t(item.sector)} item={item} index={i} />
             ))}
           </RevealGroup>
         </Reveal>
@@ -396,7 +400,7 @@ export function Work() {
         <Reveal className="mt-10 hidden md:block" variant="slide-up">
           <MagneticLink href="https://github.com/ValonZuka" target="_blank" rel="noopener noreferrer">
             <span className="inline-flex items-center gap-1.5 text-sm text-foreground underline-offset-4 hover:underline">
-              View all repositories on GitHub
+              {t("View all repositories on GitHub")}
               <ArrowUpRight className="size-3.5" />
             </span>
           </MagneticLink>

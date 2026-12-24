@@ -11,6 +11,7 @@ import { brand } from "@/lib/brand"
 import { BrandWordmark } from "@/components/aq/brand-wordmark"
 import { cn } from "@/lib/utils"
 import { AnimatedCounter } from "@/components/aq/animated-counter"
+import { useLocale } from "@/lib/i18n"
 
 const courseIcons = [
   { icon: BookOpen, color: "text-brand", note: "Get certified." },
@@ -19,6 +20,7 @@ const courseIcons = [
 ]
 
 export function Academy() {
+  const { t } = useLocale()
   const reducedMotion = useReducedMotion()
 
   return (
@@ -42,14 +44,13 @@ export function Academy() {
                   data-companion-cue="Take the deal — build your next skill!"
                   className="mt-3 text-3xl font-medium tracking-tight text-foreground md:text-4xl"
                 >
-                  Practical online courses with live labs &amp; Polygon certification
+                  {t("Practical online courses with live labs & Polygon certification")}
                 </h2>
               </Reveal>
 
               <Reveal delay={0.12} variant="fade-up">
                 <p className="mt-4 text-pretty text-base leading-relaxed text-muted-foreground">
-                  Learn by building: weekly hands-on labs in our interactive platform, with nine live tools,
-                  weekly assignments, and a final project presentation.
+                  {t("Learn by building: weekly hands-on labs in our interactive platform, with nine live tools, weekly assignments, and a final project presentation.")}
                 </p>
               </Reveal>
             </div>
@@ -57,7 +58,7 @@ export function Academy() {
             <Reveal delay={0.18} variant="slide-up" className="shrink-0 md:mt-0">
               <MagneticButton>
                 <Button variant="outline" render={<Link href="#contact" />} nativeButton={false} ripple>
-                  Reserve your place (Early Bird)
+                  {t("Reserve your place (Early Bird)")}
                   <ArrowUpRight className="size-4" data-icon="inline-end" />
                 </Button>
               </MagneticButton>
@@ -87,9 +88,9 @@ export function Academy() {
                     duration={1.5}
                     delay={i * 0.2}
                     className="text-2xl font-mono font-medium tracking-tight text-foreground"
-                    suffix={`+ ${stat.label}`}
+                    suffix={`+ ${t(stat.label)}`}
                   />
-                  <p className="text-xs text-muted-foreground">{stat.desc}</p>
+                  <p className="text-xs text-muted-foreground">{t(stat.desc)}</p>
                 </div>
               </motion.div>
             </RevealItem>
@@ -115,7 +116,7 @@ export function Academy() {
                 as="p"
                 className="font-mono text-xs tracking-[0.18em] text-muted-foreground uppercase"
               >
-                Course bundles
+                {t("Course bundles")}
               </TextReveal>
               <RevealGroup className="mt-6 flex flex-col gap-6" stagger={0.08}>
                 {bundles.map((bundle, i) => (
@@ -129,7 +130,7 @@ export function Academy() {
                         <p className="text-sm font-medium text-foreground group-hover:text-brand transition-colors">
                           {bundle.name}
                         </p>
-                        <p className="mt-1 font-mono text-xs text-muted-foreground">{bundle.savings}</p>
+                        <p className="mt-1 font-mono text-xs text-muted-foreground">{t(bundle.savings)}</p>
                       </div>
                       <div className="flex items-baseline gap-2.5">
                         <span className="font-mono text-xs text-muted-foreground line-through transition-opacity group-hover:opacity-50">
@@ -165,7 +166,7 @@ export function Academy() {
                 className="absolute right-2 top-2 size-1.5 rounded-full bg-[#b44d45]"
               />
               <p className="font-mono text-[9px] tracking-[0.14em] text-[#785833] uppercase">
-                Course note
+                {t("Course note")}
               </p>
               <p
                 className="mt-1 pr-9 text-xl font-bold leading-[0.95]"
@@ -192,7 +193,7 @@ export function Academy() {
               />
               <div className="relative z-10 lg:pt-20">
                 <h3 className="text-lg font-medium tracking-tight text-foreground">
-                  Verifiable on Polygon PoS
+                  {t("Verifiable on Polygon PoS")}
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                   <strong>Standard (≥50%):</strong> Completion certificate with a final project.{" "}
@@ -209,7 +210,7 @@ export function Academy() {
                 >
                   <div className="flex items-center justify-between gap-3">
                     <span className="font-mono text-[10px] tracking-[0.16em] text-muted-foreground uppercase">
-                      Verification flow
+                      {t("Verification flow")}
                     </span>
                     <span className="inline-flex items-center gap-1.5 rounded-full border border-brand/20 bg-background/70 px-2 py-1 font-mono text-[10px] text-foreground">
                       <ShieldCheck className="size-3 text-brand" />
@@ -221,7 +222,7 @@ export function Academy() {
                       <span className="flex size-7 items-center justify-center rounded-full border border-border bg-background text-foreground">
                         1
                       </span>
-                      Deploy
+                      {t("Deploy")}
                     </span>
                     <span className="flex flex-col items-center gap-1.5 text-center">
                       <motion.span
@@ -266,14 +267,14 @@ export function Academy() {
                         }}
                         className="origin-center font-semibold text-brand"
                       >
-                        Verify
+                        {t("Verify")}
                       </motion.span>
                     </span>
                     <span className="flex flex-col items-center gap-1.5 text-center">
                       <span className="flex size-7 items-center justify-center rounded-full border border-border bg-background text-foreground">
                         3
                       </span>
-                      Share link
+                      {t("Share link")}
                     </span>
                   </div>
                   <p className="mt-3 border-t border-brand/15 pt-2 text-center font-mono text-[10px] text-muted-foreground">
@@ -374,6 +375,7 @@ function CourseCard({
   course: (typeof courses)[0]
   iconConfig: { icon: React.ElementType; color: string; note: string }
 }) {
+  const { t } = useLocale()
   const Icon = iconConfig.icon
 
   return (
@@ -389,8 +391,8 @@ function CourseCard({
       <div aria-hidden="true" className="page-peel">
         <div className="peel-under">
           <div className="peel-note">
-            <span className="peel-kicker">Lab note</span>
-            <p>{iconConfig.note}</p>
+            <span className="peel-kicker">{t("Lab note")}</span>
+            <p>{t(iconConfig.note)}</p>
             <span className="peel-arrow">→</span>
           </div>
         </div>
@@ -410,19 +412,19 @@ function CourseCard({
             variant={course.enrollmentOpen ? "default" : "secondary"}
             className="font-mono text-[11px]"
           >
-            {course.status}
+            {t(course.status)}
           </Badge>
         </div>
 
         <h3 className="mt-4 text-2xl font-medium tracking-tight text-foreground group-hover:text-brand transition-colors">
-          {course.title}
+          {t(course.title)}
         </h3>
         <p className="mt-1.5 font-mono text-xs text-muted-foreground">
-          {course.duration} · {course.hours} hours · {course.format}
+          {t(course.duration)} · {course.hours} {t("hours")} · {t(course.format)}
         </p>
 
         <p className="mt-4 text-pretty text-sm leading-relaxed text-muted-foreground">
-          {course.summary}
+          {t(course.summary)}
         </p>
 
         <ul className="mt-5 space-y-2.5 border-t border-border pt-5">
@@ -442,7 +444,7 @@ function CourseCard({
                 >
                   <CheckCircle2 className="size-4" />
                 </motion.span>
-                <span>{item}</span>
+                <span>{t(item)}</span>
               </motion.li>
             </RevealItem>
           ))}
@@ -455,19 +457,10 @@ function CourseCard({
             {course.price}
           </p>
           {course.earlyBird && (
-            <p className="font-mono text-xs text-muted-foreground">{course.earlyBird}</p>
+            <p className="font-mono text-xs text-muted-foreground">{t(course.earlyBird)}</p>
           )}
         </div>
-        {course.enrollmentOpen ? (
-          <MagneticLink href={`mailto:${brand.email}?subject=AQUILYNX%20Academy%20application%20-%20${encodeURIComponent(course.title)}`}>
-            <span className="inline-flex items-center gap-1 text-sm font-medium text-foreground underline-offset-4 hover:underline">
-              Apply by email
-              <ArrowUpRight className="size-3.5" />
-            </span>
-          </MagneticLink>
-        ) : (
-          <span className="text-sm font-medium text-muted-foreground">In progress — applications not open</span>
-        )}
+
       </div>
     </motion.article>
   )

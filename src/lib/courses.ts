@@ -68,7 +68,8 @@ export const courses: Course[] = [
     duration: "10 weeks · 20 sessions",
     hours: 40,
     format: "100% Online · Theory + Lab",
-    price: "In progress",
+    price: "400 €",
+    earlyBird: "340 € Early Bird",
     summary:
       "AWS infrastructure from fundamentals to production: EC2, S3, VPC, IAM, RDS, Docker, GitHub Actions CI/CD and blockchain architecture in the cloud.",
     highlights: [
