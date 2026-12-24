@@ -9,14 +9,7 @@ import { BrandWordmark } from "@/components/aq/brand-wordmark"
 import { cn } from "@/lib/utils"
 import { ThemeToggle } from "@/components/aq/theme-toggle"
 import { Container } from "@/components/aq/layout"
-
-const links = [
-  { href: "#academy", label: "Academy" },
-  { href: "#work", label: "Studio & Labs" },
-  { href: "#services", label: "Services" },
-  { href: "#about", label: "About" },
-  { href: "#contact", label: "Contact" },
-]
+import { useLocale } from "@/lib/i18n"
 
 let pendingNavScroll: (() => void) | undefined
 
@@ -73,6 +66,14 @@ function navigateToAnchor(event: MouseEvent<HTMLAnchorElement>, href: string) {
 }
 
 export function Nav() {
+  const { locale, setLocale, t } = useLocale()
+  const links = [
+    { href: "#academy", label: t("Academy") },
+    { href: "#work", label: t("Studio & Labs") },
+    { href: "#services", label: t("Services") },
+    { href: "#about", label: t("About") },
+    { href: "#contact", label: t("Contact") },
+  ]
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const { scrollYProgress } = useScroll()
@@ -161,10 +162,12 @@ export function Nav() {
                 <ArrowUpRight className="size-3.5" data-icon="inline-end" />
               </Button>
             </MagneticButton>
+            <button type="button" onClick={() => setLocale(locale === "en" ? "sq" : "en")} className="rounded-md border border-border px-2 py-1 text-[11px] font-semibold tracking-wide text-muted-foreground hover:text-foreground" aria-label="Switch language">{locale === "en" ? "SQ" : "EN"}</button>
             <ThemeToggle />
           </div>
 
           <div className="flex items-center gap-2 lg:hidden">
+            <button type="button" onClick={() => setLocale(locale === "en" ? "sq" : "en")} className="rounded-md border border-border px-2 py-1 text-[11px] font-semibold tracking-wide text-muted-foreground" aria-label="Switch language">{locale === "en" ? "SQ" : "EN"}</button>
             <ThemeToggle />
             <motion.button
               type="button"
