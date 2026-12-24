@@ -6,6 +6,7 @@ import { Reveal, RevealGroup, RevealItem, TextReveal } from "@/components/aq/rev
 import { brand } from "@/lib/brand"
 import { BrandWordmark } from "@/components/aq/brand-wordmark"
 import { cn } from "@/lib/utils"
+import { useLocale } from "@/lib/i18n"
 
 const stackItems = [
   { text: ".NET 8, Vue.js, Next.js & TypeScript", icon: "code" },
@@ -22,6 +23,7 @@ const values = [
 ]
 
 export function About() {
+  const { t } = useLocale()
   const reduced = useReducedMotion()
   const aboutHeaderRef = useRef<HTMLDivElement>(null)
   const aboutHeaderInView = useInView(aboutHeaderRef, { amount: 0.1 })
@@ -60,7 +62,7 @@ export function About() {
             <Reveal variant="fade-up">
               <div className="flex items-center gap-2 font-mono text-xs tracking-[0.18em] text-muted-foreground uppercase">
                 <TextReveal split="words" stagger={0.05} duration={0.5} as="p">
-                  About
+                  {t("About")}
                 </TextReveal>
                 <BrandWordmark className="about-brand-scan" />
               </div>
@@ -68,7 +70,7 @@ export function About() {
 
             <Reveal delay={0.06} variant="slide-up" duration={0.8}>
               <p className="mt-6 max-w-3xl text-balance text-3xl font-medium leading-[1.15] tracking-tight text-foreground md:text-5xl">
-                Engineering-first software studio and tech academy built in Prishtina.
+                {t("Engineering-first software studio and tech academy built in Prishtina.")}
               </p>
             </Reveal>
 
@@ -100,7 +102,7 @@ export function About() {
         <Reveal delay={0.1} variant="fade-up" className="mt-16">
           <div className="border-t border-border pt-8">
             <p className="font-mono text-xs tracking-[0.18em] text-muted-foreground uppercase">
-              Core stack &amp; focus
+              {t("Core stack & focus")}
             </p>
             <ul className="mt-5 grid grid-cols-1 gap-x-10 gap-y-4 text-sm leading-relaxed text-foreground md:grid-cols-2">
               {stackItems.map((item) => (
@@ -161,7 +163,7 @@ export function About() {
               </a>
             </p>
             <p className="mt-2 text-sm italic text-muted-foreground">
-              Founded in Kosovo by an engineer who builds and teaches.
+              {t("Founded in Kosovo by an engineer who builds and teaches.")}
             </p>
           </div>
         </Reveal>
