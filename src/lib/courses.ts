@@ -49,8 +49,8 @@ export const courses: Course[] = [
     duration: "6 weeks · 12 sessions",
     hours: 24,
     format: "100% Online · Theory + Lab",
-    price: "250 €",
-    earlyBird: "225 € Early Bird · first 20 applicants · until 4 Jan 2027",
+    price: "225 €",
+    earlyBird: "10% offer · standard 250 € · until 4 Jan 2027 · 20 Early Bird places",
     summary:
       "Digital payments, open banking (PSD2), stablecoins, CBDC, DeFi (AMM & lending), RWA tokenization, KYC/AML, and the MiCA framework.",
     highlights: [
