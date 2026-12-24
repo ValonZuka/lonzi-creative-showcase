@@ -391,8 +391,8 @@ function CourseCard({
       <div aria-hidden="true" className="page-peel">
         <div className="peel-under">
           <div className="peel-note">
-            <span className="peel-kicker">Lab note</span>
-            <p>{iconConfig.note}</p>
+            <span className="peel-kicker">{t("Lab note")}</span>
+            <p>{t(iconConfig.note)}</p>
             <span className="peel-arrow">→</span>
           </div>
         </div>
