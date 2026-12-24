@@ -78,8 +78,7 @@ export function About() {
               <div className="mt-8 max-w-2xl space-y-5 text-pretty text-[15px] leading-relaxed text-muted-foreground md:text-base">
                 <p>
                   {t("Led by")} <span className="text-foreground">{brand.founder.name}</span> (
-                  {brand.founder.currentRole} &amp; Master&apos;s student in Software and Computer
-                  Engineering at UBT), <BrandWordmark /> {t("brings practical production engineering to local businesses and aspiring developers alike.")}
+                  {t(brand.founder.currentRole)} &amp; {t("Master's student in Software and Computer Engineering at UBT")}), <BrandWordmark /> {t("brings practical production engineering to local businesses and aspiring developers alike.")}
                 </p>
                 <p>
                   {t("On the studio side, we have shipped over 163 websites and custom software systems for local companies — from construction and clinics to barbershops, restaurants, and legal consultancies.")}
