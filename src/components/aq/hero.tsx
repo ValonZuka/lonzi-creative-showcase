@@ -117,7 +117,7 @@ export function Hero() {
             as="p"
             className="font-mono text-xs tracking-[0.18em] text-muted-foreground uppercase"
           >
-            {`Prishtina, Kosovo · ${t(brand.tagline)}`}
+            {`${t("Prishtina, Kosovo")} · ${t(brand.tagline)}`}
           </TextReveal>
         </Reveal>
 
