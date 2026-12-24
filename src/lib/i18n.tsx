@@ -72,6 +72,8 @@ const translations: Record<string, string> = {
   "View all repositories on GitHub": "Shiko të gjitha projektet në GitHub",
   "Send a brief — I'll reply with a plan and timeline within 24 hours.": "Dërgo një përshkrim — do të përgjigjem me plan dhe afat brenda 24 orëve.",
   "Led by": "Nën udhëheqjen e",
+  "Prishtina, Kosovo": "Prishtinë, Kosovë",
+  "Led by": "Nën udhëheqjen e",
   "Master's student in Software and Computer Engineering at UBT": "student i Masterit në Inxhinieri Softuerike dhe Kompjuterike në UBT",
   "Full-Stack Web Developer at Ree Tech SHPK": "Zhvillues Full-Stack Web në Ree Tech SHPK",
   "Certified": "I certifikuar",
