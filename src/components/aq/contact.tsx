@@ -18,6 +18,13 @@ const channels = [
     desc: "Fastest response — I read every message",
   },
   {
+    label: "valonzuka1@gmail.com",
+    href: "mailto:valonzuka1@gmail.com",
+    icon: Mail,
+    external: false,
+    desc: "Direct founder email",
+  },
+  {
     label: brand.phone,
     href: brand.phoneHref,
     icon: Phone,

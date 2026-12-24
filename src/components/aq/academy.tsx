@@ -407,7 +407,7 @@ function CourseCard({
             <span className="font-mono text-xs tracking-[0.18em] text-muted-foreground">{course.code}</span>
           </div>
           <Badge
-            variant={course.status === "Enrolling · Jan 2027" ? "default" : "secondary"}
+            variant={course.enrollmentOpen ? "default" : "secondary"}
             className="font-mono text-[11px]"
           >
             {course.status}
@@ -458,12 +458,16 @@ function CourseCard({
             <p className="font-mono text-xs text-muted-foreground">{course.earlyBird}</p>
           )}
         </div>
-        <MagneticLink href={`#contact?course=${course.id}`}>
-          <span className="inline-flex items-center gap-1 text-sm font-medium text-foreground underline-offset-4 hover:underline">
-            Apply
-            <ArrowUpRight className="size-3.5" />
-          </span>
-        </MagneticLink>
+        {course.enrollmentOpen ? (
+          <MagneticLink href={`mailto:${brand.email}?subject=AQUILYNX%20Academy%20application%20-%20${encodeURIComponent(course.title)}`}>
+            <span className="inline-flex items-center gap-1 text-sm font-medium text-foreground underline-offset-4 hover:underline">
+              Apply by email
+              <ArrowUpRight className="size-3.5" />
+            </span>
+          </MagneticLink>
+        ) : (
+          <span className="text-sm font-medium text-muted-foreground">In progress — applications not open</span>
+        )}
       </div>
     </motion.article>
   )
