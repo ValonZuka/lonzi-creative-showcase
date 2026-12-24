@@ -88,9 +88,9 @@ export function Academy() {
                     duration={1.5}
                     delay={i * 0.2}
                     className="text-2xl font-mono font-medium tracking-tight text-foreground"
-                    suffix={`+ ${stat.label}`}
+                    suffix={`+ ${t(stat.label)}`}
                   />
-                  <p className="text-xs text-muted-foreground">{stat.desc}</p>
+                  <p className="text-xs text-muted-foreground">{t(stat.desc)}</p>
                 </div>
               </motion.div>
             </RevealItem>
@@ -130,7 +130,7 @@ export function Academy() {
                         <p className="text-sm font-medium text-foreground group-hover:text-brand transition-colors">
                           {bundle.name}
                         </p>
-                        <p className="mt-1 font-mono text-xs text-muted-foreground">{bundle.savings}</p>
+                        <p className="mt-1 font-mono text-xs text-muted-foreground">{t(bundle.savings)}</p>
                       </div>
                       <div className="flex items-baseline gap-2.5">
                         <span className="font-mono text-xs text-muted-foreground line-through transition-opacity group-hover:opacity-50">
