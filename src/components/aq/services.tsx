@@ -460,18 +460,18 @@ function ServicePillar({
 
         <div className="relative z-10">
           <h3 id={`service-pillar-${index}`} className="text-lg font-medium tracking-tight text-foreground transition-colors group-hover:text-brand md:text-xl">
-            <BrandWordmark text={service.title} />
+            <BrandWordmark text={t(service.title)} />
           </h3>
 
           <p className="mt-3 text-pretty text-sm leading-relaxed text-muted-foreground">
-            {service.description}
+            {t(service.description)}
           </p>
 
           <ul className="mt-5 space-y-2 border-t border-border/70 pt-4 text-xs text-foreground/85">
             {service.items.map((item) => (
               <li key={item} className="flex items-start gap-2">
                 <span className="mt-1.5 size-1 shrink-0 rounded-full bg-brand" />
-                <span>{item}</span>
+                <span>{t(item)}</span>
               </li>
             ))}
           </ul>
