@@ -32,7 +32,7 @@ const services = [
       "Live online cohorts in Albanian with interactive browser labs, weekly quizzes, real deployments, and on-chain verified certification.",
     items: [
       "Blockchain Fundamentals (40h)",
-      "FinTech & Blockchain (24h)",
+      "Blockchain Applications in FinTech (24h)",
       "AWS Cloud Engineering (40h)",
       "Corporate workshops",
     ],

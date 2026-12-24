@@ -320,7 +320,7 @@ export function Academy() {
                 icon: Cloud,
               },
               {
-                name: "FinTech & Blockchain",
+                name: "Blockchain Applications in FinTech",
                 desc: "Follow-up to Blockchain Fundamentals — DeFi protocols, stablecoins, tokenization, and MiCA compliance.",
                 status: "In progress",
                 statusColor: "bg-warning/10 text-warning",
