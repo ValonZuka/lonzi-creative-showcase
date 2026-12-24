@@ -5,6 +5,7 @@ import { Gamepad2, ShieldCheck } from "lucide-react"
 import { Reveal, RevealGroup, RevealItem, TextReveal } from "@/components/aq/reveal"
 
 import { ExperienceScenery } from "@/components/aq/scenery";
+import { useLocale } from "@/lib/i18n";
 
 const experience = [
   {
@@ -55,6 +56,7 @@ const certifications = [
 ]
 
 export function Experience() {
+  const { t } = useLocale()
   return (
     <Section id="experience" data-mood="achievement" className="experience-section relative isolate border-b border-border overflow-hidden">
       <ExperienceScenery />
@@ -78,11 +80,11 @@ export function Experience() {
               </div>
               <div className="mb-1 flex items-center gap-2 font-mono text-xs tracking-[0.18em] text-muted-foreground uppercase">
                 <TextReveal split="words" stagger={0.05} duration={0.5} as="p">
-                  Track Record
+                  {t("Track Record")}
                 </TextReveal>
               </div>
               <h2 className="mt-3 text-3xl font-medium tracking-tight text-foreground md:text-4xl">
-                Experience &amp; credentials
+                {t("Experience & credentials")}
               </h2>
 
             </div>
@@ -154,7 +156,7 @@ export function Experience() {
                     viewport={{ once: true }}
                   >
                     <p className="game-unlock font-mono text-xs tracking-[0.18em] text-muted-foreground uppercase mb-4">
-                      ★ Founder Certifications
+                      ★ {t("Founder Certifications")}
                     </p>
                     <div className="flex flex-wrap gap-2">
                       {certifications.map((cert, i) => (
