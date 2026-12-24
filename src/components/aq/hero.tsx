@@ -8,6 +8,7 @@ import { GithubIcon, LinkedinIcon } from "@/components/aq/icons"
 import { Reveal, TextReveal } from "@/components/aq/reveal"
 import { BrandWordmark } from "@/components/aq/brand-wordmark"
 import { brand } from "@/lib/brand"
+import { useLocale } from "@/lib/i18n"
 
 const pillars = [
   { suffix: " Studio", desc: "Websites, POS & Full-Stack Systems" },
@@ -16,6 +17,7 @@ const pillars = [
 ]
 
 export function Hero() {
+  const { t } = useLocale()
   const reduced = useReducedMotion()
   const { scrollY } = useScroll()
   const heroParallax = useTransform(scrollY, [0, 500], [0, 80])
@@ -130,7 +132,7 @@ export function Hero() {
         {/* Sub-heading: Studio / Academy / Labs - smaller */}
         <Reveal delay={0.1} variant="fade-up" duration={0.6}>
           <p className="mt-4 text-sm font-medium tracking-[0.12em] text-muted-foreground uppercase">
-            Studio · Academy · Labs
+            {t("Studio · Academy · Labs")}
           </p>
         </Reveal>
 
@@ -145,14 +147,12 @@ export function Hero() {
                 as="p"
                 className="hero-lead max-w-xl text-balance text-2xl font-medium leading-tight text-muted-foreground md:text-3xl"
               >
-                Software engineering, cloud &amp; security systems — and practical tech education.
+                {t("Software engineering, cloud & security systems — and practical tech education.")}
               </TextReveal>
 
               <Reveal delay={0.2} variant="fade-up" y={12} className="hero-description">
                 <p className="mt-6 max-w-lg text-pretty text-base leading-relaxed text-muted-foreground md:text-lg">
-                  We build production web applications and business software for local and
-                  international teams, and train the next wave of engineers through hands-on online
-                  cohorts in Blockchain, FinTech, and AWS Cloud.
+                  {t("We build production web applications and business software for local and international teams, and train the next wave of engineers through hands-on online cohorts in Blockchain, FinTech, and AWS Cloud.")}
                 </p>
               </Reveal>
 
@@ -160,7 +160,7 @@ export function Hero() {
                 <div className="mt-9 flex flex-wrap items-center gap-3">
                   <MagneticButton>
                     <Button size="lg" render={<Link href="#academy" />} nativeButton={false}>
-                      Explore Academy
+                      {t("Explore Academy")}
                       <ArrowRight className="size-4" data-icon="inline-end" />
                     </Button>
                   </MagneticButton>
@@ -171,7 +171,7 @@ export function Hero() {
                       render={<Link href="#work" />}
                       nativeButton={false}
                     >
-                      163+ Websites Made
+                      {t("163+ Websites Made")}
                     </Button>
                   </MagneticButton>
                 </div>
@@ -181,7 +181,7 @@ export function Hero() {
                 <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-muted-foreground">
                   <span className="inline-flex items-center gap-1.5">
                     <MapPin className="size-4" />
-                    Kosovo · Remote
+                    {t("Kosovo · Remote")}
                   </span>
                   <MagneticLink href={brand.github} target="_blank" rel="noopener noreferrer">
                     <GithubIcon className="size-4" />
@@ -221,7 +221,7 @@ export function Hero() {
                     />
                     <span className="relative inline-flex size-2 rounded-full bg-brand" />
                   </span>
-                  Blockchain Fundamentals Cohort 1 · Jan 2027 (Online)
+                  {t("Blockchain Fundamentals Cohort 1 · Jan 2027 (Online)")}
                 </div>
               </RevealItem>
             </div>
