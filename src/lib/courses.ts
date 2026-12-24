@@ -3,6 +3,7 @@ export type Course = {
   code: string
   title: string
   status: "Enrolling · Jan 2027" | "Coming Next" | "Planned"
+  enrollmentOpen: boolean
   duration: string
   hours: number
   format: string
@@ -25,11 +26,12 @@ export const courses: Course[] = [
     code: "01",
     title: "Blockchain Fundamentals",
     status: "Enrolling · Jan 2027",
+    enrollmentOpen: true,
     duration: "10 weeks · 20 sessions",
     hours: 40,
     format: "100% Online · Theory + Lab",
-    price: "350 €",
-    earlyBird: "297.50 € Early Bird",
+    price: "315 €",
+    earlyBird: "297.50 € Early Bird · first 20 applicants",
     summary:
       "From cryptography and UTXO to Solidity, OpenZeppelin, smart contract security, and testnet deployment in our interactive lab platform.",
     highlights: [
@@ -42,12 +44,13 @@ export const courses: Course[] = [
     id: "fintech-blockchain",
     code: "02",
     title: "FinTech & Blockchain",
-    status: "Coming Next",
+    status: "Enrolling · Jan 2027",
+    enrollmentOpen: true,
     duration: "6 weeks · 12 sessions",
     hours: 24,
     format: "100% Online · Theory + Lab",
     price: "250 €",
-    earlyBird: "150 € for alumni",
+    earlyBird: "225 € Early Bird · first 20 applicants · until 4 Jan 2027",
     summary:
       "Digital payments, open banking (PSD2), stablecoins, CBDC, DeFi (AMM & lending), RWA tokenization, KYC/AML, and the MiCA framework.",
     highlights: [
@@ -61,11 +64,11 @@ export const courses: Course[] = [
     code: "03",
     title: "AWS Cloud",
     status: "Planned",
+    enrollmentOpen: false,
     duration: "10 weeks · 20 sessions",
     hours: 40,
     format: "100% Online · Theory + Lab",
-    price: "400 €",
-    earlyBird: "340 € Early Bird",
+    price: "In progress",
     summary:
       "AWS infrastructure from fundamentals to production: EC2, S3, VPC, IAM, RDS, Docker, GitHub Actions CI/CD and blockchain architecture in the cloud.",
     highlights: [
