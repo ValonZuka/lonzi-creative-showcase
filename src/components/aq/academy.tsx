@@ -375,6 +375,7 @@ function CourseCard({
   course: (typeof courses)[0]
   iconConfig: { icon: React.ElementType; color: string; note: string }
 }) {
+  const { t } = useLocale()
   const Icon = iconConfig.icon
 
   return (
@@ -411,19 +412,19 @@ function CourseCard({
             variant={course.enrollmentOpen ? "default" : "secondary"}
             className="font-mono text-[11px]"
           >
-            {course.status}
+            {t(course.status)}
           </Badge>
         </div>
 
         <h3 className="mt-4 text-2xl font-medium tracking-tight text-foreground group-hover:text-brand transition-colors">
-          {course.title}
+          {t(course.title)}
         </h3>
         <p className="mt-1.5 font-mono text-xs text-muted-foreground">
-          {course.duration} · {course.hours} hours · {course.format}
+          {t(course.duration)} · {course.hours} {t("hours")} · {t(course.format)}
         </p>
 
         <p className="mt-4 text-pretty text-sm leading-relaxed text-muted-foreground">
-          {course.summary}
+          {t(course.summary)}
         </p>
 
         <ul className="mt-5 space-y-2.5 border-t border-border pt-5">
@@ -443,7 +444,7 @@ function CourseCard({
                 >
                   <CheckCircle2 className="size-4" />
                 </motion.span>
-                <span>{item}</span>
+                <span>{t(item)}</span>
               </motion.li>
             </RevealItem>
           ))}
@@ -456,7 +457,7 @@ function CourseCard({
             {course.price}
           </p>
           {course.earlyBird && (
-            <p className="font-mono text-xs text-muted-foreground">{course.earlyBird}</p>
+            <p className="font-mono text-xs text-muted-foreground">{t(course.earlyBird)}</p>
           )}
         </div>
 
