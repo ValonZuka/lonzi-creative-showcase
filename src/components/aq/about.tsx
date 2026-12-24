@@ -78,7 +78,7 @@ export function About() {
               <div className="mt-8 max-w-2xl space-y-5 text-pretty text-[15px] leading-relaxed text-muted-foreground md:text-base">
                 <p>
                   {t("Led by")} <span className="text-foreground">{brand.founder.name}</span> (
-                  {t(brand.founder.currentRole)} &amp; {t("Master's student in Software and Computer Engineering at UBT")}), <BrandWordmark /> {t("brings practical production engineering to local businesses and aspiring developers alike.")}
+                  {t(brand.founder.currentRole)} &amp; {t("Master's student in Software and Computer Engineering")}), <BrandWordmark /> {t("brings practical production engineering to local businesses and aspiring developers alike.")}
                 </p>
                 <p>
                   {t("On the studio side, we have shipped over 163 websites and custom software systems for local companies — from construction and clinics to barbershops, restaurants, and legal consultancies.")}
@@ -147,15 +147,7 @@ export function About() {
             data-companion-cue="Enjoying the web? C'mon, let's connect!"
             className="mx-auto max-w-2xl"
           >
-            <p className="text-lg font-medium text-foreground">
-              Enjoying the web? C&apos;mon,{" "}
-              <a
-                href="#contact"
-                className="text-brand underline decoration-brand/40 underline-offset-4 transition-colors hover:decoration-brand"
-              >
-                let&apos;s connect!
-              </a>
-            </p>
+            
             <p className="mt-2 text-sm italic text-muted-foreground">
               {t("Founded in Kosovo by an engineer who builds and teaches.")}
             </p>

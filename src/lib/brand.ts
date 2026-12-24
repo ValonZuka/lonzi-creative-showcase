@@ -13,7 +13,7 @@ export const brand = {
   founder: {
     name: "Valon Zuka",
     role: "Founder & Lead Engineer",
-    currentRole: "Full-Stack Web Developer at Ree Tech SHPK",
+    currentRole: "Blockchain & Cloud Developer, also is a Full-Stack Web Developer for fun",
   },
   subBrands: {
     studio: "AQUILYNX Studio",
