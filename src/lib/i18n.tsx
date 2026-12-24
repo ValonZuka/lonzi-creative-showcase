@@ -16,6 +16,7 @@ const translations: Record<string, string> = {
   "Apply to Academy": "Apliko në Akademi",
   "Apply for this program": "Apliko për këtë program",
   "Applications open": "Aplikimet janë hapur",
+  "Standard price": "Çmimi standard",
   "Early Bird: €297.50 (15% off) for the first 20 accepted applications. Once all 20 places are filled, the 10% Holiday Discount (€315) applies through 6 January 2027.": "Early Bird: €297.50 (15% zbritje) për 20 aplikimet e para të pranuara. Pasi të plotësohen 20 vendet, aplikohet zbritja Holiday 10% (€315) deri më 6 janar 2027.",
   "Early Bird: €212.50 (15% off) for the first 20 accepted applications. Once all 20 places are filled, the 10% Holiday Discount (€225) applies through 6 January 2027.": "Early Bird: €212.50 (15% zbritje) për 20 aplikimet e para të pranuara. Pasi të plotësohen 20 vendet, aplikohet zbritja Holiday 10% (€225) deri më 6 janar 2027.",
   "Alumni special price: €150 · owner-verified; no additional discounts.": "Çmim special për Alumni: €150 · verifikohet nga administratori; pa zbritje shtesë.",

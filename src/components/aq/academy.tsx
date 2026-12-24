@@ -374,7 +374,7 @@ function CourseCard({
   course: (typeof courses)[0]
   iconConfig: { icon: React.ElementType; color: string; note: string }
 }) {
-  const { t, locale } = useLocale()
+  const { t } = useLocale()
   const Icon = iconConfig.icon
 
   return (
@@ -452,7 +452,7 @@ function CourseCard({
 
       <div className="relative z-10 mt-7 flex flex-col items-start gap-2 border-t border-border pt-5">
         <div>
-          <p className="text-2xl font-medium tracking-tight text-foreground">{course.price}</p>
+          <div className="flex items-baseline gap-2"><p className="text-2xl font-medium tracking-tight text-foreground">{course.price}</p>{course.standardPrice && <span className="font-mono text-xs text-muted-foreground line-through">{course.standardPrice}</span>}</div>
           {course.earlyBird && <p className="mt-2 max-w-sm text-xs leading-relaxed text-muted-foreground">{t(course.earlyBird)}</p>}
           {course.specialPrice && <p className="mt-2 text-xs leading-relaxed text-muted-foreground">{t(course.specialPrice)}</p>}
           {course.enrollmentOpen && (

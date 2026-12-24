@@ -8,6 +8,7 @@ export type Course = {
   hours: number
   format: string
   price: string
+  standardPrice?: string
   earlyBird?: string
   specialPrice?: string
   summary: string
@@ -31,7 +32,8 @@ export const courses: Course[] = [
     duration: "10 weeks · 20 sessions",
     hours: 40,
     format: "100% Online · Theory + Lab",
-    price: "350 €",
+    price: "297.50 €",
+    standardPrice: "350 €",
     earlyBird: "Early Bird: €297.50 (15% off) for the first 20 accepted applications. Once all 20 places are filled, the 10% Holiday Discount (€315) applies through 6 January 2027.",
     summary:
       "From cryptography and UTXO to Solidity, OpenZeppelin, smart contract security, and testnet deployment in our interactive lab platform.",
@@ -50,7 +52,8 @@ export const courses: Course[] = [
     duration: "6 weeks · 12 sessions",
     hours: 24,
     format: "100% Online · Theory + Lab",
-    price: "250 €",
+    price: "212.50 €",
+    standardPrice: "250 €",
     earlyBird: "Early Bird: €212.50 (15% off) for the first 20 accepted applications. Once all 20 places are filled, the 10% Holiday Discount (€225) applies through 6 January 2027.",
     specialPrice: "Alumni special price: €150 · owner-verified; no additional discounts.",
     summary:
