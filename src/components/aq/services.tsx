@@ -363,6 +363,7 @@ function ServicePillar({
   drop: boolean
   landed: boolean
 }) {
+  const { t } = useLocale()
   const reduced = useReducedMotion()
   const delay = index * STAGGER
   const lean = index % 2 === 0 ? -2.5 : 2.5
