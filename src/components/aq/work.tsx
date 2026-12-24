@@ -13,6 +13,7 @@ import type { Project } from "@/lib/projects"
 import { Reveal, RevealGroup, RevealItem, TextReveal } from "@/components/aq/reveal"
 import { BrandWordmark } from "@/components/aq/brand-wordmark"
 import { cn } from "@/lib/utils"
+import { useLocale } from "@/lib/i18n"
 
 function FeaturedProject({ project, index }: { project: Project; index: number }) {
   const reduced = useReducedMotion()
@@ -309,6 +310,7 @@ function ChainLinksOverlay({ containerRef }: { containerRef: React.RefObject<HTM
 }
 
 export function Work() {
+  const { t } = useLocale()
   const chainContainerRef = useRef<HTMLDivElement>(null)
 
   return (
@@ -331,14 +333,13 @@ export function Work() {
               as="p"
               className="font-mono text-xs tracking-[0.18em] text-muted-foreground uppercase"
             >
-              Studio &amp; Labs
+              {t("Studio & Labs")}
             </TextReveal>
             <h2 className="mt-3 text-3xl font-medium tracking-tight text-foreground md:text-4xl">
-              Products &amp; client systems
+              {t("Products & client systems")}
             </h2>
             <p className="mt-4 text-pretty leading-relaxed text-muted-foreground">
-              Full-stack business software, security &amp; Web3 engineering, plus over 163 websites
-              made for local businesses across Kosovo.
+              {t("Full-stack business software, security & Web3 engineering, plus over 163 websites made for local businesses across Kosovo.")}
             </p>
           </div>
         </Reveal>
@@ -375,12 +376,12 @@ export function Work() {
                 data-companion-cue="Have you ever watched TRON?"
                 className="mt-2 text-xl font-medium tracking-tight text-foreground md:text-2xl"
               >
-                Local sectors where we built a digital presence
+                {t("Local sectors where we built a digital presence")}
               </h3>
             </div>
             <MagneticLink href="#contact">
               <span className="inline-flex items-center gap-1.5 text-sm text-foreground underline-offset-4 hover:underline">
-                Request live examples / a quote
+                {t("Request live examples / a quote")}
                 <ArrowUpRight className="size-3.5" />
               </span>
             </MagneticLink>
@@ -396,7 +397,7 @@ export function Work() {
         <Reveal className="mt-10 hidden md:block" variant="slide-up">
           <MagneticLink href="https://github.com/ValonZuka" target="_blank" rel="noopener noreferrer">
             <span className="inline-flex items-center gap-1.5 text-sm text-foreground underline-offset-4 hover:underline">
-              View all repositories on GitHub
+              {t("View all repositories on GitHub")}
               <ArrowUpRight className="size-3.5" />
             </span>
           </MagneticLink>
