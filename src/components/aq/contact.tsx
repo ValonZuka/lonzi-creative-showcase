@@ -8,6 +8,7 @@ import { Reveal, RevealGroup, RevealItem, TextReveal } from "@/components/aq/rev
 import { brand } from "@/lib/brand"
 import { cn } from "@/lib/utils"
 import { motion, useReducedMotion } from "motion/react"
+import { useLocale } from "@/lib/i18n"
 
 const channels = [
   {
@@ -15,38 +16,39 @@ const channels = [
     href: `mailto:${brand.email}`,
     icon: Mail,
     external: false,
-    desc: "Fastest response — I read every message",
+    desc: "{t("Fastest response — I read every message")}",
   },
   {
     label: brand.phone,
     href: brand.phoneHref,
     icon: Phone,
     external: false,
-    desc: "Call directly",
+    desc: "{t("Call directly")}",
   },
   {
     label: "linkedin.com/in/valonzuka",
     href: "https://www.linkedin.com/in/valonzuka",
     icon: LinkedinIcon,
     external: true,
-    desc: "Professional network & updates",
+    desc: "{t("Professional network & updates")}",
   },
   {
     label: "github.com/ValonZuka",
     href: "https://github.com/ValonZuka",
     icon: GithubIcon,
     external: true,
-    desc: "Open source & project repos",
+    desc: "{t("Open source & project repos")}",
   },
 ]
 
 const infoCards = [
-  { icon: MapPin, label: "Based in", value: "Prishtina, Kosovo", desc: "Remote-friendly worldwide" },
-  { icon: Clock, label: "Availability", value: "UTC+1 / UTC+2", desc: "Flexible for global clients" },
-  { icon: Mail, label: "Response time", value: "< 24 hours", desc: "Direct email, no bots" },
+  { icon: MapPin, label: "{t("Based in")}", value: "Prishtina, Kosovo", desc: "{t("Remote-friendly worldwide")}" },
+  { icon: Clock, label: "{t("Availability")}", value: "UTC+1 / UTC+2", desc: "{t("Flexible for global clients")}" },
+  { icon: Mail, label: "{t("Response time")}", value: "< 24 hours", desc: "{t("Direct email, no bots")}" },
 ]
 
-export function Contact() {
+export function {t("Contact")}() {
+  const { t } = useLocale()
   const reduced = useReducedMotion()
 
   return (
@@ -71,7 +73,7 @@ export function Contact() {
                 Contact
               </TextReveal>
               <h2 className="mt-3 text-3xl font-medium tracking-tight text-foreground md:text-4xl">
-                Let&apos;s work together
+                {t("Let's work together")}
               </h2>
               <p className="mt-4 max-w-sm text-pretty leading-relaxed text-muted-foreground">
                 Have a project, an infrastructure question, or a security review in mind? The
@@ -104,7 +106,7 @@ export function Contact() {
                   <div className="flex items-center justify-between gap-2">
                     <p className="text-sm font-medium text-foreground">{brand.founder.name}</p>
                     <span className="font-mono text-[10px] uppercase tracking-wider text-emerald-500">
-                      Online
+                      {t("Online")}
                     </span>
                   </div>
                   <p className="mt-1 truncate font-mono text-[11px] text-muted-foreground">
@@ -200,10 +202,10 @@ export function Contact() {
         <Reveal className="mt-20 text-center" variant="fade-up" delay={0.3}>
           <div className="max-w-xl mx-auto p-8 border border-border bg-background/50 backdrop-blur-sm">
             <p className="font-mono text-xs tracking-[0.18em] text-muted-foreground uppercase">
-              Ready to start?
+              {t("Ready to start?")}
             </p>
             <h3 className="mt-3 text-2xl font-medium tracking-tight text-foreground md:text-3xl">
-              Send a brief — I&apos;ll reply with a plan and timeline within 24 hours.
+              {t("Send a brief — I'll reply with a plan and timeline within 24 hours.")}
             </h3>
             <motion.div
               className="mt-6 inline-flex"
@@ -215,7 +217,7 @@ export function Contact() {
                 href={`mailto:${brand.email}?subject=Project%20Inquiry&body=Hi%20Valon%2C%0A%0AI%27d%20like%20to%20discuss%3A%0A%0A-%20Project%20type%3A%20%5Bwebsite%20%2F%20web%20app%20%2F%20POS%20%2F%20API%20%2F%20security%20review%20%2F%20other%5D%0A-%20Timeline%3A%20%5Basap%20%2F%201%20month%20%2F%20flexible%5D%0A-%20Budget%20range%3A%20%5Boptional%5D%0A%0AThanks!`}
                 className="inline-flex items-center gap-2 px-6 py-3 bg-brand text-brand-foreground rounded-lg font-medium hover:bg-brand/90 transition-colors"
               >
-                Start a conversation
+                {t("Start a conversation")}
                 <ArrowUpRight className="size-4" />
               </Link>
             </motion.div>
