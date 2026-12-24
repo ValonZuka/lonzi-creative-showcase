@@ -158,7 +158,7 @@ export function Nav() {
                 render={<Link href="#contact" onClick={(event) => navigateToAnchor(event, "#contact")} />}
                 nativeButton={false}
               >
-                Let&apos;s talk
+                {t("Let's talk")}
                 <ArrowUpRight className="size-3.5" data-icon="inline-end" />
               </Button>
             </MagneticButton>
