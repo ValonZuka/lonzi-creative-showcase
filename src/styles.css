@@ -1379,3 +1379,18 @@ html.aq-shaking .nav-shake-letter {
   .game-badge-glitch:hover,
   .game-badge-glitch:hover::after { animation: none !important; }
 }
+
+/* Mobile brand sizing and hero spacing */
+@media (max-width: 767px) {
+  .hero-section { padding-top: 88px; }
+  .hero-intro-grid h1 {
+    margin-top: 0.75rem;
+    font-size: clamp(2.65rem, 12vw, 4.25rem);
+    line-height: 0.98;
+    overflow-wrap: anywhere;
+  }
+  .hero-section .hero-art figcaption {
+    font-size: 0.62rem;
+    letter-spacing: 0.14em;
+  }
+}
