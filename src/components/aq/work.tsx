@@ -105,13 +105,13 @@ function FeaturedProject({ project, index }: { project: Project; index: number }
             <MagneticLink href={project.githubUrl} target="_blank" rel="noopener noreferrer">
               <span className="inline-flex items-center gap-1.5 text-sm text-foreground underline-offset-4 hover:underline">
                 <GithubIcon className="size-4" />
-                View source
+                {t("View source")}
               </span>
             </MagneticLink>
             {project.liveUrl && (
               <MagneticLink href={project.liveUrl} target="_blank" rel="noopener noreferrer">
                 <span className="inline-flex items-center gap-1.5 text-sm text-foreground underline-offset-4 hover:underline">
-                  Live demo
+                  {t("Live demo")}
                   <ArrowUpRight className="size-3.5" />
                 </span>
               </MagneticLink>
@@ -177,13 +177,13 @@ function CompactProject({ project, className }: { project: Project; className?: 
           <MagneticLink href={project.githubUrl} target="_blank" rel="noopener noreferrer">
             <span className="inline-flex items-center gap-1.5 text-sm text-foreground underline-offset-4 hover:underline">
               <GithubIcon className="size-4" />
-              View source
+              {t("View source")}
             </span>
           </MagneticLink>
           {project.liveUrl && (
             <MagneticLink href={project.liveUrl} target="_blank" rel="noopener noreferrer">
               <span className="inline-flex items-center gap-1.5 text-sm text-foreground underline-offset-4 hover:underline">
-                Live demo
+                {t("Live demo")}
                 <ArrowUpRight className="size-3.5" />
               </span>
             </MagneticLink>
