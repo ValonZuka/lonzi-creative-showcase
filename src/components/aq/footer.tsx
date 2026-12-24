@@ -7,8 +7,10 @@ import { BrandWordmark } from "@/components/aq/brand-wordmark"
 import { motion, useReducedMotion } from "motion/react"
 import { Reveal, RevealGroup, RevealItem } from "@/components/aq/reveal"
 import { Container, Section } from "@/components/aq/layout"
+import { useLocale } from "@/lib/i18n"
 
 export function Footer() {
+  const { t } = useLocale()
   const reduced = useReducedMotion()
 
   return (
@@ -32,7 +34,7 @@ export function Footer() {
               viewport={{ once: true }}
               transition={{ delay: 0.3 }}
             >
-              Built in Prishtina · Serving worldwide
+              {t("Built in Prishtina · Serving worldwide")}
             </motion.p>
           </div>
         </Reveal>
