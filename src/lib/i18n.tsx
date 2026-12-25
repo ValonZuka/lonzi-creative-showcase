@@ -22,6 +22,7 @@ const translations: Record<string, string> = {
   "In progress · applications are not open yet": "Në përgatitje · aplikimet nuk janë hapur ende",
   "Alumni special price: €150 · owner-verified; no additional discounts.": "Çmim special për Alumni: €150 · verifikohet nga administratori; pa zbritje shtesë.",
   "Choose how to send your email": "Zgjidh si ta dërgosh email-in",
+  "Mail app on this device": "Aplikacioni i email-it në pajisje",
   "Default mail app": "Aplikacioni i paracaktuar i email-it",
   "Copied": "U kopjua",
   "Copy email & message": "Kopjo email-in dhe mesazhin",

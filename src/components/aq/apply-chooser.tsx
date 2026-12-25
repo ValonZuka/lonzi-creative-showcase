@@ -2,9 +2,9 @@ import { useEffect, useState } from "react"
 import { createPortal } from "react-dom"
 import { useLocale } from "@/lib/i18n"
 
-const TO = "contact@aquilynx.tech"
+const DEFAULT_TO = "contact@aquilynx.tech"
 
-function buildMailUrls(subject: string, body: string) {
+function buildMailUrls(TO: string, subject: string, body: string) {
   const to = encodeURIComponent(TO)
   const su = encodeURIComponent(subject)
   const bo = encodeURIComponent(body)
@@ -20,10 +20,10 @@ function buildMailUrls(subject: string, body: string) {
 const itemClass = "border border-border px-4 py-2.5 text-left text-sm text-foreground transition-colors hover:border-foreground/40 hover:bg-secondary"
 
 /** Lets the visitor pick which mail service writes the message. Rendered on <body> so section transforms can't trap it. */
-export function ApplyChooser({ subject, body, heading, onClose }: { subject: string; body: string; heading: string; onClose: () => void }) {
+export function ApplyChooser({ to = DEFAULT_TO, subject, body, heading, onClose }: { to?: string; subject: string; body: string; heading: string; onClose: () => void }) {
   const { t } = useLocale()
   const [copied, setCopied] = useState(false)
-  const urls = buildMailUrls(subject, body)
+  const urls = buildMailUrls(to, subject, body)
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose()
@@ -49,7 +49,7 @@ export function ApplyChooser({ subject, body, heading, onClose }: { subject: str
           <a className={itemClass} href={urls.gmail} target="_blank" rel="noreferrer">Gmail</a>
           <a className={itemClass} href={urls.outlook} target="_blank" rel="noreferrer">Outlook (web)</a>
           <a className={itemClass} href={urls.yahoo} target="_blank" rel="noreferrer">Yahoo Mail</a>
-          <a className={itemClass} href={urls.mailto}>{t("Default mail app")}</a>
+          <a className={itemClass} href={urls.mailto}>{t("Mail app on this device")}</a>
           <button type="button" className={itemClass} onClick={copy}>{t(copied ? "Copied" : "Copy email & message")}</button>
         </div>
         <button type="button" autoFocus onClick={onClose} className="mt-4 w-full font-mono text-xs text-muted-foreground hover:text-foreground">{t("Close")}</button>

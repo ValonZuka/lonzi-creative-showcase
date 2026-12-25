@@ -1,3 +1,4 @@
+import { useState } from "react"
 import { Container, Section } from "@/components/aq/layout";
 
 import Link from "@/components/aq/link"
@@ -9,6 +10,7 @@ import { brand } from "@/lib/brand"
 import { cn } from "@/lib/utils"
 import { motion, useReducedMotion } from "motion/react"
 import { useLocale } from "@/lib/i18n"
+import { ApplyChooser } from "@/components/aq/apply-chooser"
 import { ConversationForm } from "@/components/aq/conversation-form"
 
 const channels = [
@@ -49,6 +51,12 @@ const infoCards = [
 ]
 
 export function Contact() {
+  // Email cards open a chooser (web mail, mail app or copy) instead of forcing the system default.
+  const [mailTo, setMailTo] = useState<string | null>(null)
+  const chooseMail = (address: string) => (e: { preventDefault: () => void }) => {
+    e.preventDefault()
+    setMailTo(address)
+  }
   const { t } = useLocale()
   const reduced = useReducedMotion()
 
@@ -134,6 +142,7 @@ export function Contact() {
                   >
                     <Link
                       href={href}
+                      {...(label === brand.email ? { onClick: chooseMail(brand.email) } : {})}
                       target={external ? "_blank" : undefined}
                       rel={external ? "noopener noreferrer" : undefined}
                       className={cn("group relative flex min-w-0 flex-wrap items-center justify-between gap-4 border border-border p-5 transition-colors hover:border-foreground/30 hover:bg-secondary/60", label === brand.email && "email-main")}
@@ -164,7 +173,7 @@ export function Contact() {
                       </motion.span>
                     </Link>
                     {label === brand.email && (
-                      <a href="mailto:valonzuka1@gmail.com" className="email-alt">
+                      <a href="mailto:valonzuka1@gmail.com" onClick={chooseMail("valonzuka1@gmail.com")} className="email-alt">
                         <span className="min-w-0 [overflow-wrap:anywhere]">valonzuka1@gmail.com</span>
                         <small>{t("Personal inbox")}</small>
                       </a>
@@ -214,6 +223,7 @@ export function Contact() {
           </div>
         </Reveal>
       </Container>
+      {mailTo && <ApplyChooser to={mailTo} heading={mailTo} subject="Hello from the AQUILYNX website" body="" onClose={() => setMailTo(null)} />}
     </Section>
   )
 }
