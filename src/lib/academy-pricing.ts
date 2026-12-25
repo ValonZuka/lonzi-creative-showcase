@@ -11,10 +11,6 @@ export function calculatePrice(programId: typeof programIds[number], allocated: 
   if (programId === 'aws-cloud') return { cents: base, type: 'standard' };
   if (alumni && programId === 'fintech-blockchain') return { cents: 15000, type: 'alumni' };
   if (allocated < 20) return { cents: base * 85 / 100, type: 'early_bird' };
-<<<<<<< HEAD
   if (now < new Date('2027-01-04T23:00:00Z')) return { cents: base * 90 / 100, type: 'holiday' };
-=======
-  if (now < new Date('2027-01-06T23:00:00Z')) return { cents: base * 90 / 100, type: 'holiday' };
->>>>>>> 558781a51593a5e0bc4746c3df015a5340be980a
   return { cents: base, type: 'standard' };
 }

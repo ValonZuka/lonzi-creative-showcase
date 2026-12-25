@@ -11,16 +11,11 @@ const translations: Record<string, string> = {
   "Kosovo · Remote": "Kosovë · Në distancë",
   "Practical online courses with live labs & Polygon certification": "Kurse praktike online me laboratorë interaktivë dhe certifikim Polygon",
   "Learn by building: weekly hands-on labs in our interactive platform, with nine live tools, weekly assignments, and a final project presentation.": "Mëso duke ndërtuar: laboratorë praktikë çdo javë në platformën tonë interaktive, me nëntë mjete live, detyra javore dhe prezantim të projektit final.",
-<<<<<<< HEAD
   "Reserve your place (Early Bird)": "Rezervo vendin (Early Bird)",
-=======
-  "Reserve your place (Early Bird)": "Apliko në Akademi",
->>>>>>> 558781a51593a5e0bc4746c3df015a5340be980a
   "Apply to Academy": "Apliko në Akademi",
   "Apply for this program": "Apliko për këtë program",
   "Applications open": "Aplikimet janë hapur",
   "Standard price": "Çmimi standard",
-<<<<<<< HEAD
   "Early Bird · 15% off · first 20 applications": "Early Bird · 15% zbritje · 20 aplikimet e para",
   "Early Bird is full · 10% off until 4 January 2027": "Early Bird u mbush · 10% zbritje deri më 4 janar 2027",
   "After the 20 places are filled: {price} (10% off) until 4 January 2027.": "Pasi të mbushen 20 vendet: {price} (10% zbritje) deri më 4 janar 2027.",
@@ -55,11 +50,6 @@ const translations: Record<string, string> = {
   "Send": "Dërgo",
   "Cancel": "Anulo",
   "Your message is delivered through FormSubmit.": "Mesazhi dërgohet përmes FormSubmit.",
-=======
-  "Early Bird: €297.50 (15% off) for the first 20 accepted applications. Once all 20 places are filled, the 10% Holiday Discount (€315) applies through 6 January 2027.": "Early Bird: €297.50 (15% zbritje) për 20 aplikimet e para të pranuara. Pasi të plotësohen 20 vendet, aplikohet zbritja Holiday 10% (€315) deri më 6 janar 2027.",
-  "Early Bird: €212.50 (15% off) for the first 20 accepted applications. Once all 20 places are filled, the 10% Holiday Discount (€225) applies through 6 January 2027.": "Early Bird: €212.50 (15% zbritje) për 20 aplikimet e para të pranuara. Pasi të plotësohen 20 vendet, aplikohet zbritja Holiday 10% (€225) deri më 6 janar 2027.",
-  "Alumni special price: €150 · owner-verified; no additional discounts.": "Çmim special për Alumni: €150 · verifikohet nga administratori; pa zbritje shtesë.",
->>>>>>> 558781a51593a5e0bc4746c3df015a5340be980a
   "hours": "orë",
   "per course": "për kurs",
   "tools": "mjete",
