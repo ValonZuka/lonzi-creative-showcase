@@ -9,6 +9,7 @@ import { brand } from "@/lib/brand"
 import { cn } from "@/lib/utils"
 import { motion, useReducedMotion } from "motion/react"
 import { useLocale } from "@/lib/i18n"
+import { ConversationForm } from "@/components/aq/conversation-form"
 
 const channels = [
   {
@@ -127,7 +128,7 @@ export function Contact() {
               {channels.map(({ label, href, icon: Icon, external, desc }) => (
                 <RevealItem key={href} variant="fade-up" y={10}>
                   <motion.div
-                    className="group"
+                    className={label === brand.email ? "email-duo" : "group"}
                     whileHover={{ x: 4 }}
                     transition={{ type: "spring", stiffness: 400, damping: 17 }}
                   >
@@ -135,7 +136,7 @@ export function Contact() {
                       href={href}
                       target={external ? "_blank" : undefined}
                       rel={external ? "noopener noreferrer" : undefined}
-                      className="group relative flex min-w-0 flex-wrap items-center justify-between gap-4 border border-border p-5 transition-colors hover:border-foreground/30 hover:bg-secondary/60"
+                      className={cn("group relative flex min-w-0 flex-wrap items-center justify-between gap-4 border border-border p-5 transition-colors hover:border-foreground/30 hover:bg-secondary/60", label === brand.email && "email-main")}
                     >
                       <motion.div className="absolute left-0 top-0 bottom-0 w-1 origin-bottom scale-y-0 bg-brand transition-transform duration-500 group-hover:scale-y-100" />
                       <span className="relative inline-flex min-w-0 items-center gap-3 text-sm font-medium text-foreground">
@@ -163,11 +164,9 @@ export function Contact() {
                       </motion.span>
                     </Link>
                     {label === brand.email && (
-                      <a
-                        href="mailto:valonzuka1@gmail.com"
-                        className="mt-1 hidden text-right text-xs text-muted-foreground underline-offset-4 hover:text-foreground hover:underline group-hover:block group-focus-within:block"
-                      >
-                        valonzuka1@gmail.com
+                      <a href="mailto:valonzuka1@gmail.com" className="email-alt">
+                        <span className="min-w-0 [overflow-wrap:anywhere]">valonzuka1@gmail.com</span>
+                        <small>{t("Personal inbox")}</small>
                       </a>
                     )}
                   </motion.div>
@@ -211,20 +210,7 @@ export function Contact() {
             <h3 className="mt-3 text-2xl font-medium tracking-tight text-foreground md:text-3xl">
               {t("Send a brief — I'll reply with a plan and timeline within 24 hours.")}
             </h3>
-            <motion.div
-              className="mt-6 inline-flex"
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.98 }}
-              transition={{ type: "spring", stiffness: 400, damping: 17 }}
-            >
-              <Link
-                href={`mailto:${brand.email}?subject=Project%20Inquiry&body=Hi%20Valon%2C%0A%0AI%27d%20like%20to%20discuss%3A%0A%0A-%20Project%20type%3A%20%5Bwebsite%20%2F%20web%20app%20%2F%20POS%20%2F%20API%20%2F%20security%20review%20%2F%20other%5D%0A-%20Timeline%3A%20%5Basap%20%2F%201%20month%20%2F%20flexible%5D%0A-%20Budget%20range%3A%20%5Boptional%5D%0A%0AThanks!`}
-                className="inline-flex items-center gap-2 px-6 py-3 bg-brand text-brand-foreground rounded-lg font-medium hover:bg-brand/90 transition-colors"
-              >
-                {t("Start a conversation")}
-                <ArrowUpRight className="size-4" />
-              </Link>
-            </motion.div>
+            <ConversationForm />
           </div>
         </Reveal>
       </Container>

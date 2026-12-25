@@ -2,13 +2,17 @@ export type Course = {
   id: string
   code: string
   title: string
-  status: "Enrolling · Jan 2027" | "Coming Next" | "Planned"
+  status: "Applications open" | "Coming Next" | "Planned"
   enrollmentOpen: boolean
   duration: string
   hours: number
   format: string
   price: string
-  earlyBird?: string
+  standardPrice?: string
+  specialPrice?: string
+  holidayPrice?: string
+  /** Set to true once 20 applications are in: the card switches to the 10% offer by itself. */
+  earlyBirdFull?: boolean
   summary: string
   highlights: string[]
 }
@@ -25,13 +29,15 @@ export const courses: Course[] = [
     id: "blockchain-fundamentals",
     code: "01",
     title: "Blockchain Fundamentals",
-    status: "Enrolling · Jan 2027",
+    status: "Applications open",
     enrollmentOpen: true,
     duration: "10 weeks · 20 sessions",
     hours: 40,
     format: "100% Online · Theory + Lab",
-    price: "315 €",
-    earlyBird: "297.50 € Early Bird · first 20 applicants",
+    price: "297.50 €",
+    standardPrice: "350 €",
+    holidayPrice: "315 €",
+    earlyBirdFull: false,
     summary:
       "From cryptography and UTXO to Solidity, OpenZeppelin, smart contract security, and testnet deployment in our interactive lab platform.",
     highlights: [
@@ -44,13 +50,16 @@ export const courses: Course[] = [
     id: "fintech-blockchain",
     code: "02",
     title: "Blockchain Applications in FinTech",
-    status: "Enrolling · Jan 2027",
+    status: "Applications open",
     enrollmentOpen: true,
     duration: "6 weeks · 12 sessions",
     hours: 24,
     format: "100% Online · Theory + Lab",
-    price: "225 €",
-    earlyBird: "10% offer · standard 250 € · until 4 Jan 2027 · 20 Early Bird places",
+    price: "212.50 €",
+    standardPrice: "250 €",
+    holidayPrice: "225 €",
+    earlyBirdFull: false,
+    specialPrice: "Alumni special price: €150 · owner-verified; no additional discounts.",
     summary:
       "Digital payments, open banking (PSD2), stablecoins, CBDC, DeFi (AMM & lending), RWA tokenization, KYC/AML, and the MiCA framework.",
     highlights: [
@@ -69,7 +78,6 @@ export const courses: Course[] = [
     hours: 40,
     format: "100% Online · Theory + Lab",
     price: "400 €",
-    earlyBird: "340 € Early Bird",
     summary:
       "AWS infrastructure from fundamentals to production: EC2, S3, VPC, IAM, RDS, Docker, GitHub Actions CI/CD and blockchain architecture in the cloud.",
     highlights: [

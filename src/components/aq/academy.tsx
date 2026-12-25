@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react"
 import { Container, Section } from "@/components/aq/layout";
 
 import Link from "@/components/aq/link"
@@ -12,6 +13,8 @@ import { BrandWordmark } from "@/components/aq/brand-wordmark"
 import { cn } from "@/lib/utils"
 import { AnimatedCounter } from "@/components/aq/animated-counter"
 import { useLocale } from "@/lib/i18n"
+import { offerStage } from "@/lib/offer"
+import { ApplyChooser } from "@/components/aq/apply-chooser"
 
 const courseIcons = [
   { icon: BookOpen, color: "text-brand", note: "Get certified." },
@@ -57,10 +60,7 @@ export function Academy() {
 
             <Reveal delay={0.18} variant="slide-up" className="shrink-0 md:mt-0">
               <MagneticButton>
-                <Button variant="outline" render={<Link href="#contact" />} nativeButton={false} ripple>
-                  {t("Reserve your place (Early Bird)")}
-                  <ArrowUpRight className="size-4" data-icon="inline-end" />
-                </Button>
+                <ApplyButton />
               </MagneticButton>
             </Reveal>
           </div>
@@ -105,6 +105,7 @@ export function Academy() {
           ))}
         </RevealGroup>
 
+
         {/* Bundles + 2-Tier Certification Callout */}
         <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-12">
           <Reveal className="lg:col-span-7 lg:self-start" variant="fade-up" delay={0.1}>
@@ -120,7 +121,7 @@ export function Academy() {
               </TextReveal>
               <RevealGroup className="mt-6 flex flex-col gap-6" stagger={0.08}>
                 {bundles.map((bundle, i) => (
-                  <RevealItem key={bundle.name} delay={i * 0.05} variant="slide-left" y={10}>
+                  <RevealItem key={t(bundle.name)} delay={i * 0.05} variant="slide-left" y={10}>
                     <motion.div
                       whileHover={{ x: 4, y: -2 }}
                       transition={{ type: "spring", stiffness: 400, damping: 17 }}
@@ -128,7 +129,7 @@ export function Academy() {
                     >
                       <div>
                         <p className="text-sm font-medium text-foreground group-hover:text-brand transition-colors">
-                          {bundle.name}
+                          {t(bundle.name)}
                         </p>
                         <p className="mt-1 font-mono text-xs text-muted-foreground">{t(bundle.savings)}</p>
                       </div>
@@ -172,9 +173,9 @@ export function Academy() {
                 className="mt-1 pr-9 text-xl font-bold leading-[0.95]"
                 style={{ fontFamily: '"Caveat", cursive' }}
               >
-                Two-tier
+                {t("Two-tier")}
                 <br />
-                certification
+                {t("certification")}
               </p>
               <span
                 aria-hidden="true"
@@ -196,9 +197,7 @@ export function Academy() {
                   {t("Verifiable on Polygon PoS")}
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                  <strong>Standard (≥50%):</strong> Completion certificate with a final project.{" "}
-                  <strong>Polygon Verified Honors (≥80%):</strong> Soulbound smart contract on
-                  Polygon with a public verification link for employers.
+                  {t("Standard (≥50%): Completion certificate with a final project. Polygon Verified Honors (≥80%): Soulbound smart contract on Polygon with a public verification link for employers.")}
                 </p>
                 <motion.aside
                   aria-label="Illustrative certificate verification flow"
@@ -279,11 +278,11 @@ export function Academy() {
                   </div>
                   <p className="mt-3 border-t border-brand/15 pt-2 text-center font-mono text-[10px] text-muted-foreground">
                     Explorer: <span className="text-foreground">PolygonScan</span>
-                    {" · public proof link"}
+                    {" · "}{t("public proof link")}
                   </p>
                 </motion.aside>
                 <p className="mt-5 font-mono text-xs text-muted-foreground">
-                  Min. 75% attendance · Final project (40%) + Labs (25%) + Exam (15%)
+                  {t("Min. 75% attendance · Final project (40%) + Labs (25%) + Exam (15%)")}
                 </p>
               </div>
             </div>
@@ -300,13 +299,13 @@ export function Academy() {
               as="p"
               className="font-mono text-xs tracking-[0.18em] text-muted-foreground uppercase"
             >
-              Platform Directories
+              {t("Platform Directories")}
             </TextReveal>
             <h3 className="mt-2 text-xl font-medium tracking-tight text-foreground md:text-2xl">
-              Growing the Academy ecosystem
+              {t("Growing the Academy ecosystem")}
             </h3>
             <p className="mt-4 text-pretty leading-relaxed text-muted-foreground">
-              New learning paths and verification tools under development.
+              {t("New learning paths and verification tools under development.")}
             </p>
           </div>
 
@@ -320,7 +319,7 @@ export function Academy() {
                 icon: Cloud,
               },
               {
-                name: "Blockchain Applications in FinTech",
+                name: "FinTech & Blockchain",
                 desc: "Follow-up to Blockchain Fundamentals — DeFi protocols, stablecoins, tokenization, and MiCA compliance.",
                 status: "In progress",
                 statusColor: "bg-warning/10 text-warning",
@@ -334,7 +333,7 @@ export function Academy() {
                 icon: BadgeCheck,
               },
             ].map((directory, i) => (
-              <RevealItem key={directory.name} delay={i * 0.08} variant="fade-up" y={20}>
+              <RevealItem key={t(directory.name)} delay={i * 0.08} variant="fade-up" y={20}>
                 <motion.article
                   className="group relative flex h-full flex-col border border-border p-7 transition-all duration-300 hover:border-foreground/25 hover:shadow-lg hover:shadow-brand/5"
                   whileHover={{ y: -6 }}
@@ -348,14 +347,14 @@ export function Academy() {
                       <directory.icon className="size-5" />
                     </span>
                     <Badge variant="secondary" className={cn("font-mono text-[11px]", directory.statusColor)}>
-                      {directory.status}
+                      {t(directory.status)}
                     </Badge>
                   </div>
                   <h3 className="text-xl font-medium tracking-tight text-foreground group-hover:text-brand transition-colors">
-                    {directory.name}
+                    {t(directory.name)}
                   </h3>
                   <p className="mt-3 text-pretty text-sm leading-relaxed text-muted-foreground">
-                    {directory.desc}
+                    {t(directory.desc)}
                   </p>
                 </motion.article>
               </RevealItem>
@@ -453,11 +452,10 @@ function CourseCard({
 
       <div className="relative z-10 mt-7 flex flex-col items-start gap-2 border-t border-border pt-5">
         <div>
-          <p className="text-2xl font-medium tracking-tight text-foreground">
-            {course.price}
-          </p>
-          {course.earlyBird && (
-            <p className="font-mono text-xs text-muted-foreground">{t(course.earlyBird)}</p>
+          <CoursePrice course={course} />
+          {course.specialPrice && <p className="mt-2 text-xs leading-relaxed text-muted-foreground">{t(course.specialPrice)}</p>}
+          {course.enrollmentOpen && (
+            <ApplyButton courseTitle={course.title} />
           )}
         </div>
 
@@ -496,5 +494,67 @@ function MagneticLink({
     >
       {children}
     </motion.a>
+  )
+}
+
+function CoursePrice({ course }: { course: (typeof courses)[number] }) {
+  const { t } = useLocale()
+  const full = course.earlyBirdFull ?? false
+  // Start from a fixed date so server and browser render the same, then apply today's date.
+  const [stage, setStage] = useState(() => offerStage(full, new Date(0)))
+  useEffect(() => setStage(offerStage(full, new Date())), [full])
+  const offered = Boolean(course.holidayPrice)
+  const price = !offered
+    ? course.price
+    : stage === "early_bird"
+      ? course.price
+      : stage === "holiday"
+        ? course.holidayPrice
+        : course.standardPrice
+  return (
+    <>
+      {offered && stage !== "standard" && (
+        <p className="mb-2 inline-block rounded-full border border-brand/40 bg-brand/10 px-3 py-1 text-xs font-medium text-brand">
+          {t(stage === "early_bird" ? "Early Bird · 15% off · first 20 applications" : "Early Bird is full · 10% off until 4 January 2027")}
+        </p>
+      )}
+      <div className="flex items-baseline gap-2">
+        <p className="text-2xl font-medium tracking-tight text-foreground">{price}</p>
+        {offered && stage !== "standard" && (
+          <span className="font-mono text-xs text-muted-foreground line-through">{course.standardPrice}</span>
+        )}
+      </div>
+      {offered && stage === "early_bird" && (
+        <p className="mt-2 max-w-sm text-xs leading-relaxed text-muted-foreground">
+          {t("After the 20 places are filled: {price} (10% off) until 4 January 2027.").replace("{price}", course.holidayPrice ?? "")}
+        </p>
+      )}
+      {!course.enrollmentOpen && (
+        <p className="mt-2 text-xs font-medium text-muted-foreground">{t("In progress · applications are not open yet")}</p>
+      )}
+    </>
+  )
+}
+
+/** "Apply" opens a chooser (Gmail, Outlook, Yahoo, mail app, copy) instead of forcing the system mail app. */
+function ApplyButton({ courseTitle }: { courseTitle?: string }) {
+  const { t } = useLocale()
+  const [open, setOpen] = useState(false)
+  const what = courseTitle ?? "AQUILYNX Academy"
+  return (
+    <>
+      <Button variant="outline" className={courseTitle ? "mt-4" : ""} onClick={() => setOpen(true)}>
+        {t(courseTitle ? "Apply for this program" : "Apply to Academy")}
+        <ArrowUpRight className="size-4" data-icon="inline-end" />
+      </Button>
+      {open && (
+        <ApplyChooser
+          heading={t(what)}
+          subject={courseTitle ? `Academy application - ${courseTitle}` : "Academy application"}
+          body={`Hello AQUILYNX Academy,\n\nI would like to apply ${courseTitle ? `for ${courseTitle}` : "to AQUILYNX Academy"}.\n\nFull name: {MUST FILL}\nEmail:        {MUST FILL}`}
+          onClose={() => setOpen(false)}
+        />
+      )}
+    </>
   )
 }
