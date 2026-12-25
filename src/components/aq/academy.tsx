@@ -60,7 +60,14 @@ export function Academy() {
 
             <Reveal delay={0.18} variant="slide-up" className="shrink-0 md:mt-0">
               <MagneticButton>
+<<<<<<< HEAD
                 <ApplyButton />
+=======
+                <Button variant="outline" render={<Link href="mailto:contact@aquilynx.tech?subject=Academy%20application" />} nativeButton={false} ripple>
+                  {t("Apply to Academy")}
+                  <ArrowUpRight className="size-4" data-icon="inline-end" />
+                </Button>
+>>>>>>> 558781a51593a5e0bc4746c3df015a5340be980a
               </MagneticButton>
             </Reveal>
           </div>
@@ -452,10 +459,25 @@ function CourseCard({
 
       <div className="relative z-10 mt-7 flex flex-col items-start gap-2 border-t border-border pt-5">
         <div>
+<<<<<<< HEAD
           <CoursePrice course={course} />
           {course.specialPrice && <p className="mt-2 text-xs leading-relaxed text-muted-foreground">{t(course.specialPrice)}</p>}
           {course.enrollmentOpen && (
             <ApplyButton courseTitle={course.title} />
+=======
+          <div className="flex items-baseline gap-2"><p className="text-2xl font-medium tracking-tight text-foreground">{course.price}</p>{course.standardPrice && <span className="font-mono text-xs text-muted-foreground line-through">{course.standardPrice}</span>}</div>
+          {course.earlyBird && <p className="mt-2 max-w-sm text-xs leading-relaxed text-muted-foreground">{t(course.earlyBird)}</p>}
+          {course.specialPrice && <p className="mt-2 text-xs leading-relaxed text-muted-foreground">{t(course.specialPrice)}</p>}
+          {course.enrollmentOpen && (
+            <Button
+              variant="outline"
+              className="mt-4"
+              render={<Link href={`mailto:contact@aquilynx.tech?subject=Academy%20application%20-%20${encodeURIComponent(course.title)}&body=Hello%20AQUILYNX%20Academy%2C%0A%0AI%20would%20like%20to%20apply%20for%20${encodeURIComponent(course.title)}.%0A%0AFull%20name%3A%0AEmail%3A`} />}
+              nativeButton={false}
+            >
+              {t("Apply for this program")}
+            </Button>
+>>>>>>> 558781a51593a5e0bc4746c3df015a5340be980a
           )}
         </div>
 

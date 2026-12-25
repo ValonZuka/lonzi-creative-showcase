@@ -9,10 +9,15 @@ export type Course = {
   format: string
   price: string
   standardPrice?: string
+<<<<<<< HEAD
   specialPrice?: string
   holidayPrice?: string
   /** Set to true once 20 applications are in: the card switches to the 10% offer by itself. */
   earlyBirdFull?: boolean
+=======
+  earlyBird?: string
+  specialPrice?: string
+>>>>>>> 558781a51593a5e0bc4746c3df015a5340be980a
   summary: string
   highlights: string[]
 }
@@ -36,8 +41,12 @@ export const courses: Course[] = [
     format: "100% Online · Theory + Lab",
     price: "297.50 €",
     standardPrice: "350 €",
+<<<<<<< HEAD
     holidayPrice: "315 €",
     earlyBirdFull: false,
+=======
+    earlyBird: "Early Bird: €297.50 (15% off) for the first 20 accepted applications. Once all 20 places are filled, the 10% Holiday Discount (€315) applies through 6 January 2027.",
+>>>>>>> 558781a51593a5e0bc4746c3df015a5340be980a
     summary:
       "From cryptography and UTXO to Solidity, OpenZeppelin, smart contract security, and testnet deployment in our interactive lab platform.",
     highlights: [
@@ -57,8 +66,12 @@ export const courses: Course[] = [
     format: "100% Online · Theory + Lab",
     price: "212.50 €",
     standardPrice: "250 €",
+<<<<<<< HEAD
     holidayPrice: "225 €",
     earlyBirdFull: false,
+=======
+    earlyBird: "Early Bird: €212.50 (15% off) for the first 20 accepted applications. Once all 20 places are filled, the 10% Holiday Discount (€225) applies through 6 January 2027.",
+>>>>>>> 558781a51593a5e0bc4746c3df015a5340be980a
     specialPrice: "Alumni special price: €150 · owner-verified; no additional discounts.",
     summary:
       "Digital payments, open banking (PSD2), stablecoins, CBDC, DeFi (AMM & lending), RWA tokenization, KYC/AML, and the MiCA framework.",
