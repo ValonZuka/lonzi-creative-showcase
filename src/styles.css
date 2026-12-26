@@ -550,15 +550,33 @@ html::-webkit-scrollbar-thumb:hover { background: var(--accent); }
 .hero-section { padding-top: 104px; }
 .hero-section > [data-mascot] { display: none; }
 .hero-intro-grid { display: grid; min-width: 0; }
-.hero-art { min-width: 0; margin: 1.5rem 0 0; text-align: center; }
+.hero-art { min-width: 0; width: 100%; max-width: 56rem; margin: 2rem auto 0; text-align: center; }
+.hero-video-frame {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  padding: 8px;
+  border: 1px solid rgb(217 160 48 / 48%);
+  border-radius: 0.72rem;
+  background: linear-gradient(145deg, rgb(217 160 48 / 12%), rgb(7 7 7 / 94%) 28%, rgb(7 7 7 / 94%) 72%, rgb(217 160 48 / 10%));
+  box-shadow: 0 14px 38px rgb(212 160 48 / 13%), inset 0 0 0 1px rgb(255 238 190 / 5%);
+}
+.hero-video-frame::before {
+  position: absolute;
+  z-index: 2;
+  inset: 3px;
+  border: 1px solid rgb(255 218 142 / 17%);
+  border-radius: 0.48rem;
+  content: "";
+  pointer-events: none;
+}
 .hero-art video {
   display: block;
   width: 100%;
   aspect-ratio: 16 / 9;
   max-height: 28rem;
   object-fit: contain;
-  border: 1px solid rgb(217 160 48 / 30%);
-  border-radius: 0.5rem;
+  border-radius: 0.38rem;
   background: #070707;
   filter: drop-shadow(0 12px 30px rgb(212 160 48 / 12%));
 }
@@ -589,11 +607,12 @@ html.dark .hero-art video { mix-blend-mode: screen; }
   .hero-pillars { order: 6; }
   .hero-intro-grid .hero-art { max-width: 38rem; width: 100%; justify-self: center; margin-top: 0; }
   .hero-intro-grid .hero-art { order: 3; }
+  .hero-video-frame { padding: 6px; }
 }
 @media (min-width: 1024px) {
   .hero-intro-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 2rem; align-items: start; }
   .hero-intro-grid h1 { font-size: clamp(3.5rem, 6.2vw, 6.5rem); }
-  .hero-art { align-self: start; margin-top: clamp(9rem, 14vw, 13rem); }
+  .hero-art { align-self: start; margin-top: 2rem; }
 }
 @media (min-width: 768px) { .hero-section { padding-top: 128px; } }
 .aq-nav { isolation: isolate; background: color-mix(in srgb, var(--background) 96%, transparent); backdrop-filter: blur(18px); }
@@ -1393,6 +1412,8 @@ html.aq-shaking .nav-shake-letter {
     font-size: 0.62rem;
     letter-spacing: 0.14em;
   }
+  .hero-art { transform: none; }
+  .hero-video-frame { padding: 5px; }
 }
 
 
@@ -1440,3 +1461,381 @@ html.aq-shaking .nav-shake-letter {
 .email-duo:has(.email-alt:hover) .email-main { opacity: .4; filter: brightness(.55) saturate(.4); transform: scale(.98); }
 .email-duo .email-alt:hover { border-style: solid; transform: scale(1.04); background: color-mix(in oklab, var(--brand) 14%, var(--background)); box-shadow: 0 14px 30px -12px color-mix(in oklab, var(--brand) 70%, transparent); }
 @media (hover: none) { .email-alt { max-height: 80px; opacity: 1; padding: 12px 16px; border-color: var(--border); } }
+
+
+/* Premium email chooser */
+.apply-chooser-panel { backdrop-filter: blur(24px); }
+.apply-mail-mark { display: inline-flex; width: 2.6rem; height: 2.6rem; flex: 0 0 auto; align-items: center; justify-content: center; border: 1px solid rgb(255 255 255 / 12%); border-radius: .8rem; background: rgb(255 255 255 / 7%); font-family: var(--font-mono); font-size: 1rem; font-weight: 700; }
+.apply-mail-mark-gmail { color: #f2a29a; }
+.apply-mail-mark-outlook { color: #8dc4ff; }
+.apply-mail-mark-yahoo { color: #c7a6ff; }
+
+/* ---- Light theme: white / silver logo instead of gold (dark theme unchanged) ---- */
+html.light .hero-art video { filter: grayscale(1) brightness(1.35) contrast(1.08); }
+html.light .hero-video-frame { background: #070707; box-shadow: 0 16px 40px rgb(15 23 42 / 22%), inset 0 0 0 1px rgb(255 255 255 / 10%); }
+html.light .hero-video-frame::before { border-color: rgb(255 255 255 / 18%); }
+html.light .hero-art figcaption { color: #334155; }
+html.light .aq-wordmark-y { background-image: linear-gradient(110deg, #475569 0%, #cbd5e1 45%, #475569 100%); }
+@media (prefers-color-scheme: light) {
+html:not(.dark) .hero-art video { filter: grayscale(1) brightness(1.35) contrast(1.08); }
+html:not(.dark) .hero-video-frame { background: #070707; box-shadow: 0 16px 40px rgb(15 23 42 / 22%), inset 0 0 0 1px rgb(255 255 255 / 10%); }
+html:not(.dark) .hero-video-frame::before { border-color: rgb(255 255 255 / 18%); }
+html:not(.dark) .hero-art figcaption { color: #334155; }
+html:not(.dark) .aq-wordmark-y { background-image: linear-gradient(110deg, #475569 0%, #cbd5e1 45%, #475569 100%); }
+}
+
+/* ---- Luxury Winter / Christmas hero theme ---- */
+.hw-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.hero-section > :not(.hw-backdrop):not([data-mascot]) {
+  position: relative;
+  z-index: 1;
+}
+.hw-snow-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.hw-aurora {
+  position: absolute;
+  border-radius: 999px;
+  filter: blur(78px);
+  opacity: 0.34;
+  will-change: transform, opacity;
+  animation: hw-aurora-drift 18s ease-in-out infinite alternate;
+}
+.hw-aurora-1 {
+  top: -18%;
+  left: -8%;
+  width: clamp(320px, 46vw, 680px);
+  height: clamp(240px, 34vw, 460px);
+  background: radial-gradient(ellipse at center, rgb(56 168 235 / 42%), rgb(18 90 120 / 16%) 55%, transparent 75%);
+}
+.hw-aurora-2 {
+  top: 4%;
+  right: -10%;
+  width: clamp(320px, 44vw, 660px);
+  height: clamp(260px, 36vw, 480px);
+  background: radial-gradient(ellipse at center, rgb(240 194 90 / 28%), rgb(38 128 96 / 22%) 52%, transparent 76%);
+  animation-delay: -6s;
+  animation-duration: 22s;
+}
+.hw-aurora-3 {
+  bottom: -22%;
+  left: 28%;
+  width: clamp(300px, 48vw, 720px);
+  height: clamp(200px, 28vw, 380px);
+  background: radial-gradient(ellipse at center, rgb(125 198 255 / 22%), rgb(214 54 73 / 10%) 55%, transparent 75%);
+  animation-delay: -11s;
+  animation-duration: 25s;
+}
+@keyframes hw-aurora-drift {
+  0% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.28; }
+  50% { transform: translate3d(26px, -14px, 0) scale(1.08); opacity: 0.4; }
+  100% { transform: translate3d(-20px, 12px, 0) scale(0.96); opacity: 0.3; }
+}
+html.light .hw-aurora { opacity: 0.22; }
+@media (prefers-color-scheme: light) {
+  html:not(.dark) .hw-aurora { opacity: 0.22; }
+}
+
+/* Frosted winter cinema frame around VIDEO.mp4 */
+.hero-video-winter {
+  padding: 10px;
+  border-color: rgb(225 196 122 / 55%);
+  background: linear-gradient(155deg, rgb(14 22 34 / 96%) 0%, rgb(7 10 16 / 98%) 55%, rgb(16 20 26 / 96%) 100%);
+  box-shadow:
+    0 24px 60px -12px rgb(0 0 0 / 60%),
+    0 0 42px -6px rgb(120 195 255 / 22%),
+    0 0 26px -4px rgb(240 194 90 / 18%),
+    inset 0 1px 0 rgb(255 255 255 / 22%),
+    inset 0 0 28px rgb(150 210 255 / 7%);
+  transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.55s ease;
+}
+.hero-video-winter:hover {
+  transform: translateY(-3px);
+  box-shadow:
+    0 30px 72px -12px rgb(0 0 0 / 66%),
+    0 0 58px -4px rgb(135 208 255 / 32%),
+    0 0 34px -2px rgb(245 206 112 / 28%),
+    inset 0 1px 0 rgb(255 255 255 / 30%),
+    inset 0 0 34px rgb(165 220 255 / 11%);
+}
+.hero-video-winter::before {
+  inset: 4px;
+  border-color: rgb(210 235 255 / 22%);
+}
+@property --hs-angle { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+.hero-video-frame::after {
+  content: "";
+  position: absolute;
+  z-index: 5;
+  inset: 0;
+  padding: 1.5px;
+  border-radius: inherit;
+  pointer-events: none;
+  background: conic-gradient(
+    from var(--hs-angle),
+    transparent 0 52%,
+    rgb(138 210 255 / 85%) 64%,
+    rgb(255 247 214 / 95%) 74%,
+    rgb(240 194 90 / 90%) 82%,
+    rgb(224 72 92 / 55%) 90%,
+    transparent 100%
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  animation: hs-run 7.5s linear infinite;
+}
+@keyframes hs-run { to { --hs-angle: 360deg; } }
+
+.hw-frame-decor {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+}
+.hw-frame-glow {
+  position: absolute;
+  inset: -14px;
+  z-index: -1;
+  border-radius: 1.25rem;
+  background: radial-gradient(ellipse at 50% 0%, rgb(175 224 255 / 18%), transparent 62%),
+              radial-gradient(ellipse at 50% 100%, rgb(240 194 90 / 15%), transparent 60%);
+  filter: blur(18px);
+}
+.hw-snowcap {
+  position: absolute;
+  top: -11px;
+  left: 0;
+  width: 100%;
+  height: 30px;
+  overflow: visible;
+  filter: drop-shadow(0 3px 6px rgb(15 35 60 / 32%));
+}
+.hw-berry-garland {
+  position: absolute;
+  top: -36px;
+  left: -18px;
+  width: calc(100% + 36px);
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 6px 10px rgb(0 0 0 / 42%));
+  z-index: 2;
+}
+.hw-lights {
+  position: absolute;
+  top: -16px;
+  left: -6px;
+  width: calc(100% + 12px);
+  height: 44px;
+  overflow: visible;
+  z-index: 3;
+}
+.hw-light-bulb {
+  animation: hw-twinkle 2.4s ease-in-out infinite;
+}
+@keyframes hw-twinkle {
+  0%, 100% { opacity: 0.62; }
+  50% { opacity: 1; }
+}
+.hw-corner {
+  position: absolute;
+  width: clamp(44px, 6vw, 66px);
+  height: clamp(44px, 6vw, 66px);
+  overflow: visible;
+  filter: drop-shadow(0 2px 6px rgb(0 0 0 / 38%));
+}
+.hw-corner-tl { top: -8px; left: -8px; }
+.hw-corner-tr { top: -8px; right: -8px; transform: scaleX(-1); }
+.hw-corner-bl { bottom: -8px; left: -8px; transform: scaleY(-1); }
+.hw-corner-br { bottom: -8px; right: -8px; transform: scale(-1, -1); }
+
+/* Tiny twinkling starlight sparks around the bezel */
+.hw-sparkle {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: radial-gradient(circle, #fff 0%, #c8e9ff 45%, transparent 75%);
+  border-radius: 999px;
+  box-shadow: 0 0 8px 1px rgb(185 228 255 / 75%);
+  animation: hw-sparkle-pulse 3.6s ease-in-out infinite;
+}
+.hw-sparkle-1 { top: -6px; left: 26%; animation-delay: 0s; }
+.hw-sparkle-2 { top: 22%; right: -5px; animation-delay: -1.1s; width: 5px; height: 5px; }
+.hw-sparkle-3 { bottom: -4px; left: 64%; animation-delay: -2.2s; background: radial-gradient(circle, #fff8dc 0%, #f5c962 50%, transparent 75%); box-shadow: 0 0 8px 1px rgb(245 201 98 / 75%); }
+.hw-sparkle-4 { bottom: 28%; left: -5px; animation-delay: -0.7s; width: 5px; height: 5px; }
+@keyframes hw-sparkle-pulse {
+  0%, 100% { transform: scale(0.45); opacity: 0.25; }
+  50% { transform: scale(1.25); opacity: 1; }
+}
+
+/* Light theme refinement for the winter frame */
+html.light .hero-video-winter {
+  background: linear-gradient(155deg, #0d1522 0%, #070a10 100%);
+  border-color: rgb(148 184 220 / 60%);
+  box-shadow:
+    0 22px 48px -12px rgb(15 23 42 / 34%),
+    0 0 28px -4px rgb(110 175 235 / 26%),
+    inset 0 1px 0 rgb(255 255 255 / 26%);
+}
+@media (prefers-color-scheme: light) {
+  html:not(.dark) .hero-video-winter {
+    background: linear-gradient(155deg, #0d1522 0%, #070a10 100%);
+    border-color: rgb(148 184 220 / 60%);
+    box-shadow:
+      0 22px 48px -12px rgb(15 23 42 / 34%),
+      0 0 28px -4px rgb(110 175 235 / 26%),
+      inset 0 1px 0 rgb(255 255 255 / 26%);
+  }
+}
+
+/* Winter badge + centered slogan + architectural alpine horizon */
+.hero-under-video {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 1.15rem;
+}
+.hero-under-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.55rem;
+}
+.hw-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.28rem 0.78rem;
+  border-radius: 999px;
+  border: 1px solid rgb(185 222 255 / 32%);
+  background: linear-gradient(135deg, rgb(255 255 255 / 8%) 0%, rgb(135 198 255 / 10%) 100%);
+  backdrop-filter: blur(10px);
+  color: #cfe7ff;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  box-shadow: 0 4px 18px rgb(0 0 0 / 16%), inset 0 1px 0 rgb(255 255 255 / 16%);
+}
+.hw-badge-icon {
+  width: 0.85rem;
+  height: 0.85rem;
+  color: #a9dbff;
+  animation: hw-spin-slow 16s linear infinite;
+}
+.hw-badge-dot {
+  width: 0.34rem;
+  height: 0.34rem;
+  border-radius: 999px;
+  background: #f0c25a;
+  box-shadow: 0 0 8px #f0c25a;
+}
+@keyframes hw-spin-slow {
+  to { transform: rotate(360deg); }
+}
+html.light .hw-badge {
+  color: #1e3a5f;
+  border-color: rgb(30 58 95 / 18%);
+  background: linear-gradient(135deg, rgb(255 255 255 / 82%) 0%, rgb(219 234 254 / 72%) 100%);
+  box-shadow: 0 4px 14px rgb(15 23 42 / 8%);
+}
+html.light .hw-badge-icon { color: #2b6cb0; }
+@media (prefers-color-scheme: light) {
+  html:not(.dark) .hw-badge {
+    color: #1e3a5f;
+    border-color: rgb(30 58 95 / 18%);
+    background: linear-gradient(135deg, rgb(255 255 255 / 82%) 0%, rgb(219 234 254 / 72%) 100%);
+    box-shadow: 0 4px 14px rgb(15 23 42 / 8%);
+  }
+  html:not(.dark) .hw-badge-icon { color: #2b6cb0; }
+}
+.hero-under-video figcaption {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  text-align: center;
+  text-wrap: balance;
+}
+.hero-under-video figcaption::before,
+.hero-under-video figcaption::after {
+  content: "";
+  width: 84px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, currentColor, transparent);
+  opacity: 0.55;
+}
+/* Original animated Christmas tree and hopping gift boxes */
+.holiday-scene {
+  width: clamp(136px, 17vw, 215px);
+  height: auto;
+  flex: none;
+  margin-top: 0.25rem;
+  overflow: visible;
+  filter: drop-shadow(0 8px 16px rgb(0 0 0 / 28%));
+}
+.hs-bulb { animation: hs-twinkle 1.8s ease-in-out infinite; }
+@keyframes hs-twinkle { 0%, 100% { opacity: .55; filter: none; } 50% { opacity: 1; filter: drop-shadow(0 0 5px currentColor); } }
+.hs-star { transform-box: fill-box; transform-origin: center; animation: hs-star 2.6s ease-in-out infinite; }
+@keyframes hs-star { 0%, 100% { transform: scale(1); filter: drop-shadow(0 0 3px #ffd45c); } 50% { transform: scale(1.18); filter: drop-shadow(0 0 10px #ffd45c); } }
+.hs-gift { animation: hs-hop 3.6s ease-in-out infinite; }
+@keyframes hs-hop { 0%, 78%, 100% { transform: translateY(0); } 86% { transform: translateY(-7px); } 94% { transform: translateY(0); } }
+.hs-snow { fill: color-mix(in srgb, var(--foreground) 45%, transparent); animation: hs-snow 6.5s linear infinite; }
+@keyframes hs-snow { 0% { transform: translateY(-12px); opacity: 0; } 20% { opacity: 1; } 100% { transform: translateY(70px); opacity: 0; } }
+@media (min-width: 1024px) {
+  .hero-under-video {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.25rem;
+    padding-inline: 0.35rem;
+  }
+  .hero-under-copy {
+    flex: 1;
+    min-width: 0;
+    align-items: center;
+  }
+}
+
+/* ---- Contact emblem: gold on black (dark theme), clean white card with ink emblem (light theme) ---- */
+.contact-fusion { --fusion-ink: #111827; --fusion-eyes: #ffffff; --fusion-bg: #ffffff; --fusion-line: rgb(15 23 42 / 14%); }
+.fusion-ink { color: var(--fusion-ink); filter: drop-shadow(0 6px 10px rgb(0 0 0 / 18%)); }
+.fusion-glow { background: color-mix(in srgb, var(--fusion-ink) 12%, transparent); }
+.fusion-spark { background: var(--fusion-ink); }
+.fusion-card { background: var(--fusion-bg); border: 1px solid var(--fusion-line); box-shadow: 0 14px 34px rgb(15 23 42 / 12%); }
+.fusion-ring { border: 1px solid var(--fusion-line); }
+.fusion-emblem { fill: var(--fusion-ink); }
+.fusion-emblem .fusion-eyes { fill: var(--fusion-eyes); }
+.dark .contact-fusion { --fusion-ink: #f0c25a; --fusion-eyes: #0a0a0a; --fusion-bg: #000; --fusion-line: rgb(240 194 90 / 45%); }
+.dark .hero-under-video figcaption .hero-slogan-shine { background-image: linear-gradient(105deg, #b8862a 0%, #f0c25a 38%, #fff2bd 50%, #f0c25a 62%, #b8862a 100%); }
+@media (prefers-color-scheme: dark) {
+:root:not(.light) .contact-fusion { --fusion-ink: #f0c25a; --fusion-eyes: #0a0a0a; --fusion-bg: #000; --fusion-line: rgb(240 194 90 / 45%); }
+:root:not(.light) .hero-under-video figcaption .hero-slogan-shine { background-image: linear-gradient(105deg, #b8862a 0%, #f0c25a 38%, #fff2bd 50%, #f0c25a 62%, #b8862a 100%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hw-aurora,
+  .hw-light-bulb,
+  .hw-sparkle,
+  .hw-badge-icon,
+  .hs-bulb,
+  .hs-star,
+  .hs-gift,
+  .hs-snow,
+  .hero-video-frame::after {
+    animation: none;
+  }
+}

@@ -1,5 +1,6 @@
 import { Container, Section } from "@/components/aq/layout";
 
+import { HolidayBackdrop, HolidayBadge, HolidayFrameOverlay, HolidayScene } from "@/components/aq/holiday-scene"
 import Link from "@/components/aq/link"
 import { ArrowRight, MapPin } from "lucide-react"
 import { motion, useScroll, useTransform, useReducedMotion } from "motion/react"
@@ -25,6 +26,9 @@ export function Hero() {
 
   return (
     <Section id="top" data-mood="cool" className="hero-section relative overflow-hidden border-b border-border">
+      {/* Luxury winter aurora + multi-depth snowfall */}
+      <HolidayBackdrop />
+
       {/* Ambient background glow */}
       <motion.div
         className="absolute inset-0 -z-10 pointer-events-none"
@@ -159,7 +163,19 @@ export function Hero() {
               <Reveal delay={0.28} variant="slide-up" y={8} className="hero-cta">
                 <div className="mt-9 flex flex-wrap items-center gap-3">
                   <MagneticButton>
-                    <Button size="lg" render={<Link href="#academy" />} nativeButton={false}>
+                    <Button
+                      size="lg"
+                      render={<Link href="#academy" onClick={(event) => {
+                        event.preventDefault()
+                        const target = document.getElementById("academy")
+                        if (!target) return
+                        if (window.location.hash) {
+                          window.history.replaceState(window.history.state, "", `${window.location.pathname}${window.location.search}`)
+                        }
+                        target.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" })
+                      }} />}
+                      nativeButton={false}
+                    >
                       {t("Explore Academy")}
                       <ArrowRight className="size-4" data-icon="inline-end" />
                     </Button>
@@ -234,18 +250,27 @@ export function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
         >
-          <video
-            className="hero-brand-video"
-            aria-label={`${brand.name} logo animation`}
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="metadata"
-          >
-            <source src="/images/VIDEO.mp4" type="video/mp4" />
-          </video>
-          <figcaption className="hero-slogan-shine">{t(brand.heroSlogan)}</figcaption>
+          <div className="hero-video-frame hero-video-winter">
+            <HolidayFrameOverlay />
+            <video
+              className="hero-brand-video"
+              aria-label={`${brand.name} logo animation`}
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="metadata"
+            >
+              <source src="/images/VIDEO.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <div className="hero-under-video">
+            <div className="hero-under-copy">
+              <HolidayBadge />
+              <figcaption className="hero-slogan-shine">{t(brand.heroSlogan)}</figcaption>
+            </div>
+            <HolidayScene />
+          </div>
         </motion.figure>
         </div>
       </Container>

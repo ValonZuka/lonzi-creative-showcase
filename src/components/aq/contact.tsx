@@ -243,7 +243,7 @@ function ContactFusion({ reduced }: { reduced: boolean | null }) {
   return (
     <figure
       aria-label="AQUILYNX logo fusion animation"
-      className="relative mt-8 flex h-60 w-full max-w-sm items-center justify-center overflow-hidden"
+      className="contact-fusion relative mt-8 flex h-60 w-full max-w-sm items-center justify-center overflow-hidden"
     >
       <motion.span
         aria-hidden="true"
@@ -251,7 +251,7 @@ function ContactFusion({ reduced }: { reduced: boolean | null }) {
         whileInView={reduced ? {} : { scale: [0.7, 1.2, 0.85], opacity: [0.2, 0.65, 0.25] }}
         viewport={{ once: false, amount: 0.6 }}
         transition={{ duration: 2.4, repeat: reduced ? 0 : Infinity, ease: "easeInOut" }}
-        className="absolute left-1/2 top-1/2 size-40 -translate-x-1/2 -translate-y-1/2 rounded-full bg-amber-400/10 blur-2xl"
+        className="absolute left-1/2 top-1/2 size-40 -translate-x-1/2 -translate-y-1/2 rounded-full fusion-glow blur-2xl"
       />
 
       {!reduced && (
@@ -270,7 +270,7 @@ function ContactFusion({ reduced }: { reduced: boolean | null }) {
             transition={{ duration: 3.8, ease: [0.16, 1, 0.3, 1] }}
             className="absolute left-1/2 top-1/2 z-10 -translate-x-1/2 -translate-y-1/2"
           >
-            <EagleArtwork className="w-32 text-amber-300 drop-shadow-lg" />
+            <EagleArtwork className="fusion-ink w-32" />
           </motion.span>
           <motion.span
             aria-hidden="true"
@@ -286,7 +286,7 @@ function ContactFusion({ reduced }: { reduced: boolean | null }) {
             transition={{ duration: 3.8, ease: [0.16, 1, 0.3, 1] }}
             className="absolute left-1/2 top-1/2 z-10 -translate-x-1/2 -translate-y-1/2"
           >
-            <LynxArtwork className="w-28 text-amber-200 drop-shadow-lg" />
+            <LynxArtwork className="fusion-ink w-28" />
           </motion.span>
           {fusionSparks.map(([x, y], index) => (
             <motion.span
@@ -296,7 +296,7 @@ function ContactFusion({ reduced }: { reduced: boolean | null }) {
               whileInView={{ x, y, scale: [0, 1.4, 0], opacity: [0, 1, 0] }}
               viewport={{ once: true, amount: 0.6 }}
               transition={{ duration: 1.1, delay: 3.1 + index * 0.06, ease: "easeOut" }}
-              className="absolute left-1/2 top-1/2 size-2 rounded-full bg-amber-300 shadow-lg shadow-amber-400/70"
+              className="absolute left-1/2 top-1/2 size-2 rounded-full fusion-spark"
             />
           ))}
         </>
@@ -309,7 +309,7 @@ function ContactFusion({ reduced }: { reduced: boolean | null }) {
         }
         viewport={{ once: true, amount: 0.6 }}
         transition={{ duration: 1.2, delay: 3.8, ease: [0.16, 1, 0.3, 1] }}
-        className="absolute left-1/2 top-1/2 z-20 flex h-40 w-64 -translate-x-1/2 -translate-y-1/2 items-center justify-center overflow-hidden rounded-lg border border-amber-300/40 bg-black shadow-[0_0_24px_rgba(245,190,70,0.2)]"
+        className="absolute left-1/2 top-1/2 z-20 flex h-40 w-64 -translate-x-1/2 -translate-y-1/2 items-center justify-center overflow-hidden fusion-card rounded-lg"
       >
         <motion.span
           aria-hidden="true"
@@ -325,17 +325,12 @@ function ContactFusion({ reduced }: { reduced: boolean | null }) {
           }
           viewport={{ once: true, amount: 0.6 }}
           transition={{ duration: 1.5, delay: 3.7, ease: "easeOut" }}
-          className="absolute size-36 rounded-full border border-amber-300/70 shadow-[0_0_30px_rgba(251,191,36,0.25)]"
+          className="absolute size-36 fusion-ring rounded-full"
         />
-        <img
-          src="/images/png-crops/aquilynx-full-logo.webp"
-          alt="AQUILYNX logo"
-          width="1344"
-          height="756"
-          loading="lazy"
-          decoding="async"
-          className="relative z-10 w-full object-contain drop-shadow-[0_0_18px_rgba(245,190,70,0.6)]"
-        />
+        <svg viewBox="608 8 454 450" role="img" aria-label="AQUILYNX emblem" className="fusion-emblem relative z-10 h-32 w-32">
+          <path d="M697 25L782 128L822 232L825 440L622 282ZM970 25L888 128L848 232L845 440L1045 282ZM782 122H888L835 212Z" />
+          <path className="fusion-eyes" d="M705 230Q750 224 790 265Q740 268 705 230ZM965 230Q920 224 880 265Q930 268 965 230Z" />
+        </svg>
       </motion.div>
     </figure>
   )
