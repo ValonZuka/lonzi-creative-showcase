@@ -1839,3 +1839,22 @@ html.light .hw-badge-icon { color: #2b6cb0; }
     animation: none;
   }
 }
+
+/* Mobile Desktop Notice - White Pulsing Border */
+@keyframes notice-pulse-glow {
+  0%, 100% {
+    border-color: rgba(255, 255, 255, 0.95);
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.45), 0 0 0 0 rgba(255, 255, 255, 0.65);
+  }
+  50% {
+    border-color: rgba(255, 255, 255, 0.45);
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.45), 0 0 0 6px rgba(255, 255, 255, 0);
+  }
+}
+
+.mobile-notice-pulse {
+  border: 1.5px solid #ffffff;
+  background: rgba(12, 16, 24, 0.92);
+  color: #f8fafc;
+  animation: notice-pulse-glow 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}

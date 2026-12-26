@@ -246,7 +246,7 @@ export function HolidayBadge() {
   return (
     <span className="hw-badge" aria-label="Winter Holiday Edition">
       <SnowflakeMark className="hw-badge-icon" />
-      <span className="hw-badge-text">Winter Edition · 2026</span>
+      <span className="hw-badge-text">Winter Season · 2027</span>
       <span className="hw-badge-dot" aria-hidden="true" />
     </span>
   )
