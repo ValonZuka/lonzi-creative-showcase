@@ -1,5 +1,5 @@
-/** Holiday offer closes at the end of 4 January 2027, Kosovo time (UTC+1). */
-export const HOLIDAY_ENDS = new Date("2027-01-04T23:00:00Z")
+/** Holiday offer closes at the end of 8 January 2027, Kosovo time (UTC+1). */
+export const HOLIDAY_ENDS = new Date("2027-01-08T23:00:00Z")
 
 export type OfferStage = "early_bird" | "holiday" | "standard"
 

@@ -6,7 +6,7 @@ Extend the existing Academy in place. Preserve the site’s design, course descr
 ## Confirmed current state
 - The site uses TanStack Start, React, Tailwind and the existing AQUILYNX components under `src/components/aq/`. Content belongs in `src/lib/brand.ts` and `src/lib/courses.ts`; theme presentation uses CSS variables and section attributes.
 - `academy.tsx` renders three courses and three bundles. Its “Reserve your place (Early Bird)” link goes to Contact, not an application form.
-- Course data is static: Blockchain displays €315 with a €297.50 note for the first 20 applicants. FinTech displays €225 with an outdated 4 January 2027 offer note. AWS displays €400 but also advertises €340 Early Bird despite being planned and closed.
+- Course data is static: Blockchain displays €315 with a €297.50 note for the first 20 applicants. FinTech displays €225 with an outdated 8 January 2027 offer note. AWS displays €400 but also advertises €340 Early Bird despite being planned and closed.
 - Both open courses have “Enrolling · Jan 2027” status labels. The hero also contains an Academy cohort/start-month promotion. Remove these start-date references in both languages; keep course durations and the discount deadline.
 - There is no Alumni price or accepted-application counter in the inspected Academy/course code.
 - Contact contains email/telephone/social links and a prefilled `mailto:` inquiry, not a stored form submission flow. Keep this general contact behavior unchanged.
@@ -24,8 +24,8 @@ Store money as integer euro cents and format through the active locale.
 | AWS Cloud | €400 | None | None | — |
 
 - Each open program has its own capacity of 20 accepted Early Bird places; pending submissions do not consume places.
-- When that program’s Early Bird capacity is filled, use its Holiday price through the end of 6 January 2027, then standard price.
-- Use Europe/Prishtina local time for the inclusive holiday deadline, with standard pricing beginning at 00:00 on 7 January 2027. No scheduled job is needed: the server checks time whenever it supplies or stores a price.
+- When that program’s Early Bird capacity is filled, use its Holiday price through the end of 8 January 2027, then standard price.
+- Use Europe/Prishtina local time for the inclusive holiday deadline, with standard pricing beginning at 00:00 on 9 January 2027. No scheduled job is needed: the server checks time whenever it supplies or stores a price.
 - Keep the FinTech Alumni price separate from all discount calculations. Never stack another discount onto €150.
 - AWS remains visible as planned, €400, with no application option and no discount advertising.
 - Final precedence after the deadline and binding-quote timing depend on the decisions below. Do not silently settle them in implementation.
@@ -94,7 +94,7 @@ Use an application-ID-based email idempotency key. A mail failure must not erase
 1. **Binding quote:** Is the submitted quote guaranteed, or may it remain an immutable provisional snapshot with the final price assigned on acceptance? Guaranteeing every pending Early Bird quote conflicts with a strict cap of 20 accepted discounted places unless reservation or repricing rules change.
 2. **Acceptance:** Should Valon accept/reject applications in a protected in-site review screen? Recommended: owner-only review, first successful acceptance claims the next slot, and an already allocated accepted place is not recycled after cancellation. Confirm who has authority and whether cancelled places should reopen.
 3. **Alumni eligibility:** Who qualifies for €150, and how is this verified? Recommended: owner-verified eligibility, not an unchecked public checkbox; Alumni-priced applications do not consume Early Bird places.
-4. **Early Bird expiry:** If a program still has fewer than 20 accepted Early Bird applications after 6 January 2027, does its 15% offer continue until filled, or do all discounts end then? The holiday deadline is clear; the unfilled Early Bird deadline needs confirmation.
+4. **Early Bird expiry:** If a program still has fewer than 20 accepted Early Bird applications after 8 January 2027, does its 15% offer continue until filled, or do all discounts end then? The holiday deadline is clear; the unfilled Early Bird deadline needs confirmation.
 
 ## Deferred work
 The earlier pillar layout is outside this Academy plan. No new pillar scroll logic or unrelated redesign is proposed. Continue application implementation only after these decisions and Build approval.

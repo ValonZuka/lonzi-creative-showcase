@@ -515,7 +515,7 @@ function CoursePrice({ course }: { course: (typeof courses)[number] }) {
     <>
       {offered && stage !== "standard" && (
         <p className="mb-2 inline-block rounded-full border border-brand/40 bg-brand/10 px-3 py-1 text-xs font-medium text-brand">
-          {t(stage === "early_bird" ? "Early Bird · 15% off · first 20 applications" : "Early Bird is full · 10% off until 4 January 2027")}
+          {t(stage === "early_bird" ? "Early Bird · 15% off · first 20 applications" : "Early Bird is full · 10% off until 8 January 2027")}
         </p>
       )}
       <div className="flex items-baseline gap-2">
@@ -526,7 +526,7 @@ function CoursePrice({ course }: { course: (typeof courses)[number] }) {
       </div>
       {offered && stage === "early_bird" && (
         <p className="mt-2 max-w-sm text-xs leading-relaxed text-muted-foreground">
-          {t("After the 20 places are filled: {price} (10% off) until 4 January 2027.").replace("{price}", course.holidayPrice ?? "")}
+          {t("After the 20 places are filled: {price} (10% off) until 8 January 2027.").replace("{price}", course.holidayPrice ?? "")}
         </p>
       )}
       {!course.enrollmentOpen && (
