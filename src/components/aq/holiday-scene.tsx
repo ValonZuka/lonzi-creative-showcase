@@ -123,7 +123,7 @@ export function HolidayBackdrop() {
       const rect = canvas.parentElement?.getBoundingClientRect()
       width = rect?.width ?? window.innerWidth
       height = rect?.height ?? 720
-      dpr = Math.min(window.devicePixelRatio || 1, 2)
+      dpr = Math.min(window.devicePixelRatio || 1, 1.25)
       canvas.width = Math.round(width * dpr)
       canvas.height = Math.round(height * dpr)
       canvas.style.width = `${width}px`
@@ -132,17 +132,43 @@ export function HolidayBackdrop() {
       buildFlakes()
     }
 
+    // Soft flake drawn once per theme, then reused (no new gradient per flake per frame).
+    const sprite = document.createElement("canvas")
+    sprite.width = sprite.height = 32
+    let spriteDark: boolean | null = null
+    const paintSprite = (dark: boolean) => {
+      const s = sprite.getContext("2d")
+      if (!s) return
+      spriteDark = dark
+      const rgb = dark ? ["255, 250, 240", "191, 224, 255"] : ["120, 155, 200", "160, 190, 225"]
+      const grad = s.createRadialGradient(16, 16, 0, 16, 16, 16)
+      grad.addColorStop(0, `rgba(${rgb[0]}, ${dark ? 1 : 0.85})`)
+      grad.addColorStop(dark ? 0.55 : 0.6, `rgba(${rgb[1]}, ${dark ? 0.45 : 0.3})`)
+      grad.addColorStop(1, `rgba(${rgb[1]}, 0)`)
+      s.clearRect(0, 0, 32, 32)
+      s.fillStyle = grad
+      s.fillRect(0, 0, 32, 32)
+    }
+
+    let lastDraw = 0
     const renderFrame = (time: number) => {
+      // 30 fps is enough for snow; movement below is doubled to keep the same speed.
+      if (!reduced && time && time - lastDraw < 32) {
+        rafId = requestAnimationFrame(renderFrame)
+        return
+      }
+      lastDraw = time
       const dark = isDarkTheme()
+      if (dark !== spriteDark) paintSprite(dark)
       const t = time * 0.001
       ctx.clearRect(0, 0, width, height)
 
       for (let i = 0; i < flakes.length; i++) {
         const f = flakes[i]!
         if (!reduced) {
-          f.y += f.speed
-          f.x += Math.sin(t * 0.8 + f.phase) * f.drift
-          f.rot += f.rotSpeed
+          f.y += f.speed * 2
+          f.x += Math.sin(t * 0.8 + f.phase) * f.drift * 2
+          f.rot += f.rotSpeed * 2
           if (f.y > height + 16) {
             f.y = -14
             f.x = Math.random() * width
@@ -158,20 +184,9 @@ export function HolidayBackdrop() {
           const stroke = dark ? "#e9f4ff" : "#5678a3"
           drawCrystal(ctx, f.x, f.y, f.r, f.rot, stroke, alpha)
         } else if (f.kind === "bokeh") {
-          const grad = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, f.r)
-          if (dark) {
-            grad.addColorStop(0, `rgba(255, 250, 240, ${alpha})`)
-            grad.addColorStop(0.55, `rgba(191, 224, 255, ${alpha * 0.45})`)
-            grad.addColorStop(1, "rgba(191, 224, 255, 0)")
-          } else {
-            grad.addColorStop(0, `rgba(120, 155, 200, ${alpha * 0.85})`)
-            grad.addColorStop(0.6, `rgba(160, 190, 225, ${alpha * 0.3})`)
-            grad.addColorStop(1, "rgba(160, 190, 225, 0)")
-          }
-          ctx.fillStyle = grad
-          ctx.beginPath()
-          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2)
-          ctx.fill()
+          ctx.globalAlpha = alpha
+          ctx.drawImage(sprite, f.x - f.r, f.y - f.r, f.r * 2, f.r * 2)
+          ctx.globalAlpha = 1
         } else {
           ctx.save()
           ctx.globalAlpha = alpha
@@ -190,6 +205,29 @@ export function HolidayBackdrop() {
 
     resize()
     renderFrame(0)
+    cancelAnimationFrame(rafId)
+
+    // Off-screen or hidden tab: stop the snow, the hero video and the hero CSS animations.
+    const section = canvas.closest("section")
+    const video = section?.querySelector("video")
+    let inView = false
+    const sync = () => {
+      const active = inView && !document.hidden
+      cancelAnimationFrame(rafId)
+      section?.toggleAttribute("data-offscreen", !active)
+      if (active) {
+        video?.play()?.catch(() => {})
+        if (!reduced) rafId = requestAnimationFrame(renderFrame)
+      } else {
+        video?.pause()
+      }
+    }
+    const io = new IntersectionObserver(([entry]) => {
+      inView = !!entry?.isIntersecting
+      sync()
+    })
+    io.observe(canvas)
+    document.addEventListener("visibilitychange", sync)
 
     const onResize = () => {
       resize()
@@ -208,6 +246,8 @@ export function HolidayBackdrop() {
     return () => {
       cancelAnimationFrame(rafId)
       window.removeEventListener("resize", onResize)
+      document.removeEventListener("visibilitychange", sync)
+      io.disconnect()
       observer.disconnect()
     }
   }, [])

@@ -30,7 +30,7 @@ export function SkillsMarquee() {
       <Section className="skills-marquee-section overflow-hidden border-b border-border" aria-label="Skills">
         <div className="flex w-full flex-wrap justify-center gap-2 px-4 md:px-8" role="list">
           {skills.map((skill) => (
-            <span key={skill} role="listitem" className="rounded-full border border-border bg-background/50 px-3 py-1 font-mono text-sm text-muted-foreground backdrop-blur-sm">
+            <span key={skill} role="listitem" className="rounded-full border border-border bg-background/80 px-3 py-1 font-mono text-sm text-muted-foreground">
               {skill}
             </span>
           ))}
@@ -52,20 +52,13 @@ export function SkillsMarquee() {
               willChange: "transform",
             }}
           >
-            {skills.map((skill) => (
+            {/* Listed twice so the loop has no gap; the second copy is hidden from screen readers. */}
+            {[...skills, ...skills].map((skill, i) => (
               <span
-                key={skill}
+                key={i}
                 role="listitem"
-                className="flex items-center gap-2 whitespace-nowrap rounded-full border border-border/50 bg-background/60 px-3 py-1 font-mono text-sm text-foreground/80 backdrop-blur-sm transition-colors duration-300 hover:border-brand/30 hover:bg-brand/10 hover:text-brand"
-              >
-                {skill}
-              </span>
-            ))}
-            {skills.map((skill) => (
-              <span
-                key={`${skill}-duplicate`}
-                role="listitem"
-                className="flex items-center gap-2 whitespace-nowrap rounded-full border border-border/50 bg-background/60 px-3 py-1 font-mono text-sm text-foreground/80 backdrop-blur-sm transition-colors duration-300 hover:border-brand/30 hover:bg-brand/10 hover:text-brand"
+                aria-hidden={i >= skills.length}
+                className="flex items-center gap-2 whitespace-nowrap rounded-full border border-border/50 bg-background/80 px-3 py-1 font-mono text-sm text-foreground/80 transition-colors duration-300 hover:border-brand/30 hover:bg-brand/10 hover:text-brand"
               >
                 {skill}
               </span>

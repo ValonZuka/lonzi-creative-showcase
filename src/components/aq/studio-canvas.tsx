@@ -18,7 +18,7 @@ type Packet = {
   kind: "red" | "blue"
 }
 
-const MAX_NODES = 40
+const MAX_NODES = 28
 const LINK_DISTANCE = 185
 
 export function StudioNetworkCanvas() {
@@ -58,7 +58,7 @@ export function StudioNetworkCanvas() {
       const rect = parent.getBoundingClientRect()
       width = Math.max(1, rect.width)
       height = Math.max(1, rect.height)
-      dpr = Math.min(window.devicePixelRatio || 1, 1.5)
+      dpr = Math.min(window.devicePixelRatio || 1, 1.25)
       canvas.width = Math.floor(width * dpr)
       canvas.height = Math.floor(height * dpr)
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
@@ -77,8 +77,8 @@ export function StudioNetworkCanvas() {
 
       if (animate) {
         for (const n of nodes) {
-          n.x += n.vx
-          n.y += n.vy
+          n.x += n.vx * 2
+          n.y += n.vy * 2
           if (n.x < 8 || n.x > width - 8) n.vx *= -1
           if (n.y < 8 || n.y > height - 8) n.vy *= -1
         }
@@ -110,12 +110,15 @@ export function StudioNetworkCanvas() {
               b.kind === "red" ? `rgba(239, 68, 68, ${alpha})` : `rgba(59, 130, 246, ${alpha})`,
             )
             ctx.strokeStyle = grad
-            ctx.lineWidth = 1.15
-            ctx.shadowBlur = 8
-            ctx.shadowColor = a.kind === "red" ? "rgba(239, 68, 68, 0.45)" : "rgba(59, 130, 246, 0.45)"
             ctx.beginPath()
             ctx.moveTo(a.x, a.y)
             ctx.lineTo(b.x, b.y)
+            // Wide faint pass = glow, much cheaper than shadowBlur.
+            ctx.globalAlpha = 0.25
+            ctx.lineWidth = 5
+            ctx.stroke()
+            ctx.globalAlpha = 1
+            ctx.lineWidth = 1.15
             ctx.stroke()
           }
         }
@@ -123,7 +126,7 @@ export function StudioNetworkCanvas() {
       ctx.restore()
 
       // Spawn & advance packets along links
-      if (animate && activeLinks.length > 0 && packets.length < 18 && Math.random() < 0.22) {
+      if (animate && activeLinks.length > 0 && packets.length < 18 && Math.random() < 0.44) {
         const link = activeLinks[Math.floor(Math.random() * activeLinks.length)]
         const fromNode = link ? nodes[link[0]] : undefined
         if (link && fromNode) {
@@ -141,16 +144,18 @@ export function StudioNetworkCanvas() {
         ctx.save()
         const nextPackets: Packet[] = []
         for (const p of packets) {
-          p.t += p.speed
+          p.t += p.speed * 2
           if (p.t >= 1) continue
           const a = nodes[p.from]
           const b = nodes[p.to]
           if (!a || !b) continue
           const px = a.x + (b.x - a.x) * p.t
           const py = a.y + (b.y - a.y) * p.t
+          ctx.fillStyle = p.kind === "red" ? "rgba(239, 68, 68, 0.25)" : "rgba(59, 130, 246, 0.25)"
+          ctx.beginPath()
+          ctx.arc(px, py, 6, 0, Math.PI * 2)
+          ctx.fill()
           ctx.fillStyle = p.kind === "red" ? "rgba(248, 113, 113, 0.95)" : "rgba(96, 165, 250, 0.95)"
-          ctx.shadowBlur = 10
-          ctx.shadowColor = p.kind === "red" ? "rgba(239, 68, 68, 0.85)" : "rgba(59, 130, 246, 0.85)"
           ctx.beginPath()
           ctx.arc(px, py, 2.2, 0, Math.PI * 2)
           ctx.fill()
@@ -165,11 +170,11 @@ export function StudioNetworkCanvas() {
       for (const n of nodes) {
         const half = n.size / 2
         const isRed = n.kind === "red"
+        ctx.fillStyle = isRed ? "rgba(239, 68, 68, 0.14)" : "rgba(59, 130, 246, 0.14)"
+        ctx.fillRect(n.x - half - 4, n.y - half - 4, n.size + 8, n.size + 8)
         ctx.fillStyle = isRed ? "rgba(239, 68, 68, 0.28)" : "rgba(59, 130, 246, 0.28)"
         ctx.strokeStyle = isRed ? "rgba(248, 113, 113, 0.72)" : "rgba(96, 165, 250, 0.72)"
         ctx.lineWidth = 1.2
-        ctx.shadowBlur = 12
-        ctx.shadowColor = isRed ? "rgba(239, 68, 68, 0.45)" : "rgba(59, 130, 246, 0.45)"
         ctx.beginPath()
         ctx.roundRect(n.x - half, n.y - half, n.size, n.size, 2)
         ctx.fill()
@@ -178,12 +183,17 @@ export function StudioNetworkCanvas() {
       ctx.restore()
     }
 
-    const tick = () => {
+    let lastDraw = 0
+    const tick = (time: number) => {
       if (!inView || document.hidden || reduced) {
         rafId = 0
         return
       }
-      drawFrame(true)
+      // 30 fps; movement is doubled above to keep the same speed.
+      if (time - lastDraw >= 32) {
+        lastDraw = time
+        drawFrame(true)
+      }
       rafId = requestAnimationFrame(tick)
     }
 

@@ -42,6 +42,18 @@ export function Companions() {
     tiltTarget: { x: 0, y: 0 },
   });
 
+  const domCache = useRef(new Map<string, HTMLElement>());
+  /** querySelector once; look again only if the element left the page. */
+  const find = useCallback((selector: string) => {
+    let el = domCache.current.get(selector) ?? null;
+    if (!el?.isConnected) {
+      el = document.querySelector<HTMLElement>(selector);
+      if (el) domCache.current.set(selector, el);
+    }
+    return el;
+  }, []);
+
+  // `find` never changes, so tick stays stable too.
   const tick = useCallback((now: number) => {
     const s = sim.current;
     s.raf = 0;
@@ -56,7 +68,7 @@ export function Companions() {
     const max = document.documentElement.scrollHeight - vh;
     const p = max > 0 ? clamp01(window.scrollY / max) : 0;
     const inExperience = document.documentElement.dataset["experienceDomain"] === "true";
-    const experience = inExperience ? document.getElementById("experience") : null;
+    const experience = inExperience ? find("#experience") : null;
     const experienceProgress = experience
       ? clamp01((vh - experience.getBoundingClientRect().top) / (vh + experience.offsetHeight))
       : 0;
@@ -65,7 +77,7 @@ export function Companions() {
     // How engaged the pillars section is (0 = away, 1 = standing on capitals) and how far down the shafts we are.
     let wTarget = 0;
     let descend = 0;
-    const pillars = document.querySelector<HTMLElement>("[data-pillars]");
+    const pillars = find("[data-pillars]");
     if (pillars && pillars.dataset["landed"] === "true") {
       const r = pillars.getBoundingClientRect();
       const enter = clamp01((vh * 0.9 - r.top) / (vh * 0.3));
@@ -95,7 +107,7 @@ export function Companions() {
       const w = wrap.offsetWidth;
       const h = wrap.offsetHeight;
       const messageDrawer = messagePerchActive && who === "eagle"
-        ? document.getElementById("companion-message-drawer")
+        ? find("#companion-message-drawer")
         : null;
 
       // Side / corner resting position
@@ -133,8 +145,8 @@ export function Companions() {
       let x = b.x;
       let y = b.y;
       const key = who === "lynx" ? "lynx" : stacked ? "eagle-m" : "eagle";
-      const cap = document.querySelector<HTMLElement>(`[data-perch="${key}"]`);
-      const base = document.querySelector<HTMLElement>(`[data-perch-base="${key}"]`);
+      const cap = find(`[data-perch="${key}"]`);
+      const base = find(`[data-perch-base="${key}"]`);
       if (!messageDrawer && cap && base && s.pillarW > 0.001) {
         const cr = cap.getBoundingClientRect();
         const br = base.getBoundingClientRect();
@@ -292,7 +304,9 @@ function Character(props: {
   const { who, alt, wrapRef, leanRef, hop, onTap, onDone } = props;
   const [hover, setHover] = useState(false);
   const [rings, setRings] = useState<number[]>([]);
-  const glow = `drop-shadow(0 18px 24px var(--companion-shadow)) drop-shadow(0 0 ${hover ? 22 : 0}px var(--brand))`;
+  const glow = hover
+    ? "drop-shadow(0 18px 24px var(--companion-shadow)) drop-shadow(0 0 22px var(--brand))"
+    : "drop-shadow(0 18px 24px var(--companion-shadow))";
   return (
     <div ref={wrapRef} className="fixed top-0 left-0 will-change-transform" style={{ opacity: 0 }}>
       <button

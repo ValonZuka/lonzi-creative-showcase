@@ -233,7 +233,9 @@ section[data-theme] {
 body { font-family: var(--font-body); }
 h1, h2, h3, h4, h5, h6 { font-family: var(--font-head); }
 
-body { background-image: radial-gradient(60rem 40rem at 85% -10%, var(--mood-glow, transparent), transparent 70%), radial-gradient(50rem 36rem at -10% 40%, var(--mood-glow, transparent), transparent 70%); background-attachment: fixed; transition: background-color 700ms ease, color 700ms ease; }
+body { transition: background-color 700ms ease, color 700ms ease; }
+/* Fixed glow on its own layer: same look as background-attachment: fixed, without repainting on scroll. */
+body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background-image: radial-gradient(60rem 40rem at 85% -10%, var(--mood-glow, transparent), transparent 70%), radial-gradient(50rem 36rem at -10% 40%, var(--mood-glow, transparent), transparent 70%); }
 @layer base {
   * {
     @apply border-border outline-ring/50;
@@ -619,18 +621,16 @@ html.dark .hero-art video { mix-blend-mode: screen; }
 /* Brand characters: ink by default (follows light/dark), recoloured per page theme */
 [data-mascot] .companion-art { color: var(--foreground); }
 [data-mood="edu"] [data-mascot] .companion-art { color: #1d2b4f; filter: drop-shadow(1px 2px 0 rgba(29, 43, 79, .25)) !important; }
-[data-mood="achievement"] [data-mascot] .companion-art { color: var(--accent, #ffd23f); filter: drop-shadow(3px 0 0 #000) drop-shadow(-3px 0 0 #000) drop-shadow(0 3px 0 #000) drop-shadow(0 -3px 0 #000) !important; }
-[data-mood="blockchain"] [data-mascot="lynx"] .companion-art { color: #19e6ff; filter: drop-shadow(0 0 7px #19e6ff) drop-shadow(0 0 22px #19e6ff) !important; animation: lynx-charge 2.4s ease-in-out infinite; }
-[data-mood="blockchain"] [data-mascot="eagle"] .companion-art { color: #ff254d; filter: drop-shadow(0 0 7px #ff254d) drop-shadow(0 0 24px #ff254d) !important; animation: eagle-charge 2.4s ease-in-out infinite; }
+[data-mood="achievement"] [data-mascot] .companion-art { color: var(--accent, #ffd23f); filter: none !important; }
+[data-mood="achievement"] [data-mascot] .companion-art path { stroke: #000; stroke-width: 6px; paint-order: stroke; vector-effect: non-scaling-stroke; }
+[data-mood="blockchain"] [data-mascot="lynx"] .companion-art { color: #19e6ff; animation: lynx-charge 2.4s ease-in-out infinite; }
+[data-mood="blockchain"] [data-mascot="eagle"] .companion-art { color: #ff254d; animation: eagle-charge 2.4s ease-in-out infinite; }
 [data-mood="blockchain"] [data-mascot="lynx"] .companion-art,
 [data-mood="blockchain"] [data-mascot="eagle"] .companion-art {
   stroke: currentColor;
   stroke-width: 1.2px;
   paint-order: stroke fill;
-  filter:
-    drop-shadow(0 0 2px currentColor)
-    drop-shadow(0 0 8px currentColor)
-    drop-shadow(0 0 18px currentColor) !important;
+  filter: drop-shadow(0 0 8px currentColor) !important;
 }
 [data-mood="edu"]:not(.dark) { background-image: repeating-linear-gradient(0deg, transparent 0 31px, color-mix(in srgb, var(--brand) 9%, transparent) 32px), linear-gradient(var(--background),var(--background)); }
 .course-grid > * { height: 100%; }
@@ -1506,7 +1506,6 @@ html:not(.dark) .aq-wordmark-y { background-image: linear-gradient(110deg, #4755
 .hw-aurora {
   position: absolute;
   border-radius: 999px;
-  filter: blur(78px);
   opacity: 0.34;
   will-change: transform, opacity;
   animation: hw-aurora-drift 18s ease-in-out infinite alternate;
@@ -1516,14 +1515,14 @@ html:not(.dark) .aq-wordmark-y { background-image: linear-gradient(110deg, #4755
   left: -8%;
   width: clamp(320px, 46vw, 680px);
   height: clamp(240px, 34vw, 460px);
-  background: radial-gradient(ellipse at center, rgb(56 168 235 / 42%), rgb(18 90 120 / 16%) 55%, transparent 75%);
+  background: radial-gradient(closest-side, rgb(56 168 235 / 42%), rgb(18 90 120 / 16%) 55%, transparent);
 }
 .hw-aurora-2 {
   top: 4%;
   right: -10%;
   width: clamp(320px, 44vw, 660px);
   height: clamp(260px, 36vw, 480px);
-  background: radial-gradient(ellipse at center, rgb(240 194 90 / 28%), rgb(38 128 96 / 22%) 52%, transparent 76%);
+  background: radial-gradient(closest-side, rgb(240 194 90 / 28%), rgb(38 128 96 / 22%) 52%, transparent);
   animation-delay: -6s;
   animation-duration: 22s;
 }
@@ -1532,7 +1531,7 @@ html:not(.dark) .aq-wordmark-y { background-image: linear-gradient(110deg, #4755
   left: 28%;
   width: clamp(300px, 48vw, 720px);
   height: clamp(200px, 28vw, 380px);
-  background: radial-gradient(ellipse at center, rgb(125 198 255 / 22%), rgb(214 54 73 / 10%) 55%, transparent 75%);
+  background: radial-gradient(closest-side, rgb(125 198 255 / 22%), rgb(214 54 73 / 10%) 55%, transparent);
   animation-delay: -11s;
   animation-duration: 25s;
 }
@@ -1596,6 +1595,10 @@ html.light .hw-aurora { opacity: 0.22; }
   animation: hs-run 7.5s linear infinite;
 }
 @keyframes hs-run { to { --hs-angle: 360deg; } }
+
+/* Set by HolidayBackdrop while the hero is off-screen. */
+.hero-section[data-offscreen] *,
+.hero-section[data-offscreen] *::after { animation-play-state: paused !important; }
 
 .hw-frame-decor {
   position: absolute;

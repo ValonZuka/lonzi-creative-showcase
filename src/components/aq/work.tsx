@@ -456,7 +456,7 @@ export function Work() {
               <RevealItem key={client.name} delay={i * 0.08} variant="fade-up" y={20}>
                 <motion.article
                   data-chain-node
-                  className="project-card group relative z-0 flex h-full flex-col border border-border bg-card/85 p-7 backdrop-blur-xs transition-all duration-300 hover:border-brand/50 hover:shadow-xl hover:shadow-brand/10"
+                  className="project-card group relative z-0 flex h-full flex-col border border-border bg-card/95 p-7 transition-all duration-300 hover:border-brand/50 hover:shadow-xl hover:shadow-brand/10"
                   whileHover={{ y: -8, scale: 1.015, zIndex: 5 }}
                   whileTap={{ scale: 0.99 }}
                   transition={{ type: "spring", stiffness: 320, damping: 22 }}
@@ -512,7 +512,7 @@ export function Work() {
               <RevealItem key={product.name} delay={(i + 3) * 0.08} variant="fade-up" y={20}>
                 <motion.article
                   data-chain-node
-                  className="project-card group relative z-0 flex h-full flex-col border border-border bg-card/85 p-7 backdrop-blur-xs transition-all duration-300 hover:border-brand/50 hover:shadow-xl hover:shadow-brand/10"
+                  className="project-card group relative z-0 flex h-full flex-col border border-border bg-card/95 p-7 transition-all duration-300 hover:border-brand/50 hover:shadow-xl hover:shadow-brand/10"
                   whileHover={{ y: -8, scale: 1.015, zIndex: 5 }}
                   whileTap={{ scale: 0.99 }}
                   transition={{ type: "spring", stiffness: 320, damping: 22 }}
